@@ -12,17 +12,26 @@ modules:
       function: on-comment
       events:
         - avi:jira:commented:issue
+    - key: page-trigger
+      function: on-page
+      events:
+        - avi:confluence:created:page
+        - avi:confluence:updated:page
   function:
     - key: resolver
       handler: index.handler
     - key: on-comment
       handler: index.onComment
+    - key: on-page
+      handler: index.onPage
 resources:
   - key: main
     path: src/frontend/index.jsx
 permissions:
   scopes:
     - read:jira-work
+    - read:confluence-content.summary
+    - read:page:confluence
 app:
   runtime:
     name: nodejs24.x
