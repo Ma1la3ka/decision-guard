@@ -1,0 +1,21 @@
+modules:
+  jira:issuePanel:
+    - key: decision-guard-hello-world-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: decision-guard
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/546c0e76-2d8e-4f03-9ee5-39257eb99cdf
