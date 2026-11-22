@@ -7,12 +7,22 @@ modules:
       render: native
       title: decision-guard
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  trigger:
+    - key: comment-trigger
+      function: on-comment
+      events:
+        - avi:jira:commented:issue
   function:
     - key: resolver
       handler: index.handler
+    - key: on-comment
+      handler: index.onComment
 resources:
   - key: main
     path: src/frontend/index.jsx
+permissions:
+  scopes:
+    - read:jira-work
 app:
   runtime:
     name: nodejs24.x
