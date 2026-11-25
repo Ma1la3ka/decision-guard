@@ -1,0 +1,74 @@
+[
+  {
+    "id": "amara-okafor",
+    "name": "Amara Okafor",
+    "role": "Product Manager, Payments",
+    "team": "PAY",
+    "jiraHandle": "amara.okafor",
+    "joined": "2024-02-05",
+    "voice": "Organised and polite. Writes short structured notes, ends threads with a summary of who does what. Says 'pls', 'kindly confirm', 'as discussed on the call', 'circling back'. Tags people with @. Asks clarifying questions before committing. Occasional 'abeg' when stressed, never swears."
+  },
+  {
+    "id": "tunde-bakare",
+    "name": "Tunde Bakare",
+    "role": "Engineering Lead, Backend",
+    "team": "PAY",
+    "jiraHandle": "tunde.bakare",
+    "joined": "2023-06-12",
+    "voice": "Terse, mostly lowercase, decisive. 'ok lets not do X, too pricey', 'not worth it', 'ship it'. Gives the reason in one clause and moves on. Dislikes meetings, mentions 'as discussed on the call' sarcastically. Light pidgin now and then ('this one na wahala', 'abeg')."
+  },
+  {
+    "id": "ngozi-eze",
+    "name": "Ngozi Eze",
+    "role": "Engineering Lead, Mobile",
+    "team": "MOB",
+    "jiraHandle": "ngozi.eze",
+    "joined": "2023-09-18",
+    "voice": "Careful, complete sentences, precise about versions and devices. 'FWIW', 'to be clear', 'my concern is'. Documents her reasoning. Pushes back politely but firmly. No pidgin."
+  },
+  {
+    "id": "ibrahim-sule",
+    "name": "Ibrahim Sule",
+    "role": "Security and Compliance",
+    "team": "AUTH",
+    "jiraHandle": "ibrahim.sule",
+    "joined": "2024-01-15",
+    "voice": "Formal and exact. Numbered points. Cites NDPR, CBN guidelines, auditors and the DPA by name. 'From a compliance standpoint', 'this needs written sign-off', 'please note'. Rarely jokes. Never uses slang or pidgin."
+  },
+  {
+    "id": "chidi-nwosu",
+    "name": "Chidi Nwosu",
+    "role": "Data Engineer",
+    "team": "DATA",
+    "jiraHandle": "chidi.nwosu",
+    "joined": "2024-05-20",
+    "voice": "Numbers-first and slightly rushed, with occasional typos ('teh', 'recieve', 'adn'). 'quick q', 'tbh', 'fwiw the volumes are ~40k rows/day'. Asks what the schema or volume is before opinions. Light pidgin, e.g. 'no wahala'."
+  },
+  {
+    "id": "fatima-bello",
+    "name": "Fatima Bello",
+    "role": "Product Designer",
+    "team": "MOB",
+    "jiraHandle": "fatima.bello",
+    "joined": "2024-08-01",
+    "voice": "Friendly and user-focused. 'from a UX side', 'users will be confused if', 'can we sanity check the copy'. Posts design links as 'Figma link to follow'. An occasional emoji. Hedges less than she asks questions."
+  },
+  {
+    "id": "kelechi-adeyemi",
+    "name": "Kelechi Adeyemi",
+    "role": "Backend Developer (new joiner)",
+    "team": "PAY",
+    "jiraHandle": "kelechi.adeyemi",
+    "joined": "2026-04-06",
+    "voice": "Newer to the company, tentative and eager. 'sorry if this was discussed already', 'not sure if I'm missing context but', 'happy to take this'. Sometimes proposes shortcuts without knowing the history. Polite, a bit over-explains."
+  },
+  {
+    "id": "sam-ortiz",
+    "name": "Sam Ortiz",
+    "role": "QA Engineer (contract)",
+    "team": "MOB",
+    "jiraHandle": "sam.ortiz",
+    "joined": "2025-11-03",
+    "voice": "Dry, factual, repro-focused. 'Steps to reproduce:', 'Expected / Actual', 'cant repro on Pixel 6, repro on Tecno Spark 8'. Attaches device and build numbers. Few opinions on architecture, many on edge cases. International, so no pidgin."
+  }
+]

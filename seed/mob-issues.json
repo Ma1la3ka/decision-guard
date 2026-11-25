@@ -1,0 +1,473 @@
+[
+  {
+    "seedId": "MOB-S01",
+    "project": "MOB",
+    "type": "Task",
+    "summary": "Set up CI for Android and iOS (build, tests, beta distribution)",
+    "description": "Pipelines for both apps: build on every PR, run unit tests, and push beta builds to the internal testers group on merge to main. Signing keys in the CI secret store.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["infra", "ci"],
+    "createdOrder": 200,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S01-C1",
+        "author": "Ngozi Eze",
+        "body": "Android pipeline is green. iOS signing is being a pain, I will sort it tomorrow."
+      },
+      {
+        "seedCommentId": "MOB-S01-C2",
+        "author": "Sam Ortiz",
+        "body": "Can I get beta access for both platforms? I only receive Android builds right now."
+      },
+      {
+        "seedCommentId": "MOB-S01-C3",
+        "author": "Ngozi Eze",
+        "body": "iOS fixed, added you to both tester groups."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S02",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Onboarding flow: phone number, BVN entry and result screens",
+    "description": "Build the onboarding screens: phone number entry, BVN/NIN entry, and the result states (match, mismatch, provider error). The check itself is done by the identity service, the app only calls our backend.\n\nAC:\n- all three result states have a screen\n- input validation for BVN (11 digits)\n- works on screens down to 5 inch",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["onboarding", "kyc", "ui"],
+    "createdOrder": 430,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S02-C1",
+        "author": "Fatima Bello",
+        "body": "Screens are ready. For provider error the copy is: 'We could not verify you right now. Please try again in a few minutes.' Figma link to follow"
+      },
+      {
+        "seedCommentId": "MOB-S02-C2",
+        "author": "Ngozi Eze",
+        "body": "Copy is fine. For the mismatch screen, do we tell the user which field did not match? Compliance might not like that."
+      },
+      {
+        "seedCommentId": "MOB-S02-C3",
+        "author": "Ibrahim Sule",
+        "body": "Please do not show which field mismatched. A generic message only."
+      },
+      {
+        "seedCommentId": "MOB-S02-C4",
+        "author": "Sam Ortiz",
+        "body": "Tested all three states with the mock backend, all render correctly. Build 0.9.1."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S03",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Home screen: wallet balance and group list",
+    "description": "Home screen shows the total wallet balance (from the wallet API) and the list of the user's groups with the next payout date. Pull to refresh.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["home", "ui"],
+    "createdOrder": 760,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S03-C1",
+        "author": "Fatima Bello",
+        "body": "From a UX side we need pull-to-refresh and a clear empty state for new users with no groups."
+      },
+      {
+        "seedCommentId": "MOB-S03-C2",
+        "author": "Ngozi Eze",
+        "body": "Added both. Balance is fetched on open and on pull to refresh."
+      },
+      {
+        "seedCommentId": "MOB-S03-C3",
+        "author": "Sam Ortiz",
+        "body": "Verified on Pixel 6 and iPhone 12. On Tecno Spark 8 the group list takes about 3s to appear. Not blocking, noting it."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S04",
+    "project": "MOB",
+    "type": "Bug",
+    "summary": "Group invite link opens browser instead of the app on Samsung devices",
+    "description": "Tapping a group invite link on Samsung phones opens Samsung Internet and shows the install page, even when the app is installed.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "deeplink", "android"],
+    "createdOrder": 1110,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S04-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Send an invite link via WhatsApp\n2. Open it on a Samsung A13\n3. Tap the link\nExpected: opens the app. Actual: opens Samsung Internet then the install page. Pixel 6 is fine. Build 1.2.0."
+      },
+      {
+        "seedCommentId": "MOB-S04-C2",
+        "author": "Ngozi Eze",
+        "body": "App link verification fails on Samsung because assetlinks.json only lists the debug fingerprint. The release fingerprint needs to be added."
+      },
+      {
+        "seedCommentId": "MOB-S04-C3",
+        "author": "Tunde Bakare",
+        "body": "added the release fingerprint to assetlinks on the api domain. give it a few mins for the cache"
+      },
+      {
+        "seedCommentId": "MOB-S04-C4",
+        "author": "Sam Ortiz",
+        "body": "Verified on A13 and A54, link opens the app now. Closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S05",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Contribution history list with pagination",
+    "description": "Show a user's contribution history per group, newest first, with infinite scroll. Each row: amount, date, status, reference.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["history", "ui"],
+    "createdOrder": 1260,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S05-C1",
+        "author": "Fatima Bello",
+        "body": "Added an empty state for groups with no contributions yet. Figma link to follow"
+      },
+      {
+        "seedCommentId": "MOB-S05-C2",
+        "author": "Ngozi Eze",
+        "body": "Page size is 20 with infinite scroll. The API already supports cursors."
+      },
+      {
+        "seedCommentId": "MOB-S05-C3",
+        "author": "Sam Ortiz",
+        "body": "Scrolled through 200+ items on Tecno Spark 8, smooth. Amounts match the web admin. Build 2.0.1."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S06",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Offline contribution queue",
+    "description": "Many members are in areas with patchy data. Let them record a contribution while offline, hold it in a local queue for up to 7 days, and sync it automatically when the network returns, even if the app is in the background.\n\nOpen points:\n- queue storage (encrypted local DB)\n- handling when the group state changed in the meantime\n- background sync on Android (WorkManager) and iOS (BGTaskScheduler)\n- authenticating the sync call when it happens later (TBD)",
+    "status": "Backlog",
+    "priority": "Medium",
+    "labels": ["offline", "sync", "contributions"],
+    "createdOrder": 1600,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S06-C1",
+        "author": "Ngozi Eze",
+        "body": "Rough estimate is 3 weeks. The biggest unknown is auth for the delayed sync. With 15 minute sessions the token will be long gone by the time the network comes back, and I do not have a good answer for that yet."
+      },
+      {
+        "seedCommentId": "MOB-S06-C2",
+        "author": "Fatima Bello",
+        "body": "From a UX side we need a visible 'waiting to sync' state, or users will tap pay again and create duplicates."
+      },
+      {
+        "seedCommentId": "MOB-S06-C3",
+        "author": "Amara Okafor",
+        "body": "Pilot groups in Ikorodu and Kano keep asking for this. Parking in backlog until Q4 planning, pls re-estimate then."
+      },
+      {
+        "seedCommentId": "MOB-S06-C4",
+        "author": "Sam Ortiz",
+        "body": "Test plan: airplane mode flows, killing the app mid-queue, and low storage. I will need a way to fake time passing for the 7 day limit."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S07",
+    "project": "MOB",
+    "type": "Bug",
+    "summary": "App crashes when sharing a receipt on Android 12 (legacy-receipts)",
+    "description": "Sharing a receipt as PDF crashes the app on Android 12 and above. The crash is in the legacy-receipts module (Java), caused by passing a raw file URI to the share intent.\n\nFix: add a small Java helper, ReceiptShareHelper.java, inside the legacy-receipts module that builds the share intent with a FileProvider URI, and call it from ReceiptActivity.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["bug", "android", "legacy-receipts"],
+    "createdOrder": 1810,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S07-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Open any receipt\n2. Tap Share\nExpected: share sheet. Actual: crash (FileUriExposedException). Samsung A13, Android 12, build 2.0.4. Pixel 6 on Android 13 also crashes."
+      },
+      {
+        "seedCommentId": "MOB-S07-C2",
+        "author": "Ngozi Eze",
+        "body": "Root cause is the raw file URI. The fix is small, a FileProvider URI instead."
+      },
+      {
+        "seedCommentId": "MOB-S07-C3",
+        "author": "Sam Ortiz",
+        "body": "Dumb q - RFC-006 says new Android code is Kotlin. Is a Java helper ok here?"
+      },
+      {
+        "seedCommentId": "MOB-S07-C4",
+        "author": "Ngozi Eze",
+        "body": "It is a legacy module and patching those in place is fine. It is a helper inside the existing module, not a new module. Merging."
+      },
+      {
+        "seedCommentId": "MOB-S07-C5",
+        "author": "Sam Ortiz",
+        "body": "Verified on Pixel 6 (Android 13) and Samsung A13 (Android 12), build 2.1.0. Share sheet opens."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S08",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Instant 'payment confirmed' screen",
+    "description": "After the user pays, show a full-screen 'Payment confirmed' with the amount and reference as soon as the confirmation arrives, instead of leaving them on 'pending' with a small banner. Target: under 2 seconds from the confirmation reaching us. Designs are ready.\n\nAC:\n- full-screen confirmed state with receipt link\n- shown once per payment\n- works when the app is in the foreground or opened from the push",
+    "status": "In Progress",
+    "priority": "High",
+    "labels": ["payments", "ux", "checkout"],
+    "createdOrder": 1960,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S08-C1",
+        "author": "Fatima Bello",
+        "body": "Designs are done: calm, green tick, amount and reference. Figma link to follow"
+      },
+      {
+        "seedCommentId": "MOB-S08-C2",
+        "author": "Ngozi Eze",
+        "body": "Prototype is on the beta channel. It reacts to the status push and opens the screen."
+      },
+      {
+        "seedCommentId": "MOB-S08-C3",
+        "author": "Sam Ortiz",
+        "body": "Tested the prototype on staging with 12 payments. The confirmed screen showed within 2s for 9 of them. Twice it appeared twice for the same payment (screens stacked). Once the payment went through in the processor sandbox but the app stayed on pending. Build 2.3.0-beta2."
+      },
+      {
+        "seedCommentId": "MOB-S08-C4",
+        "author": "Ngozi Eze",
+        "body": "The double screen is easy to guard against on our side. The missing one I cannot explain from the app, I will keep digging."
+      },
+      {
+        "seedCommentId": "MOB-S08-C5",
+        "author": "Amara Okafor",
+        "body": "It is rare, so let's ship the screen. Pls keep an eye on it."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S09",
+    "project": "MOB",
+    "type": "Bug",
+    "summary": "Remove balance cache from home screen",
+    "description": "On launch the home screen briefly shows the balance from the previous session (a cache layer carried over from the v1 home repository) before the fresh value loads. Users complain that the number jumps.\n\nRemove the cached balance from the home screen and show a skeleton until the live balance arrives. Clear any stored value on upgrade.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "home", "balance"],
+    "createdOrder": 2100,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S09-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Receive a ₦5,000 payment\n2. Kill the app and reopen\nExpected: current balance. Actual: the old balance for about 1s, then it updates. Build 2.3.0."
+      },
+      {
+        "seedCommentId": "MOB-S09-C2",
+        "author": "Fatima Bello",
+        "body": "Can we use a skeleton loader instead, so users never see a stale number? Figma link to follow"
+      },
+      {
+        "seedCommentId": "MOB-S09-C3",
+        "author": "Ngozi Eze",
+        "body": "Yes. This is what RFC-006 asks for anyway, we should not have a balance cache at all. I am removing the cache layer from the home repo and clearing the stored value on upgrade."
+      },
+      {
+        "seedCommentId": "MOB-S09-C4",
+        "author": "Sam Ortiz",
+        "body": "Verified on 2.4.0: skeleton shows, no stale value. Checked the app storage, no balance is stored."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S10",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Biometric unlock (fingerprint / Face ID) when reopening the app",
+    "description": "Optional setting to require fingerprint or Face ID when the app is reopened after being in the background for more than 60 seconds. This is purely local (the OS biometric prompt). It does not log the user in, create a session or hold any token, and it does not replace passkey login.",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["security", "biometric", "settings"],
+    "createdOrder": 2240,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S10-C1",
+        "author": "Fatima Bello",
+        "body": "Setting goes under Security: 'Lock app with fingerprint / Face ID'. Figma link to follow"
+      },
+      {
+        "seedCommentId": "MOB-S10-C2",
+        "author": "Ngozi Eze",
+        "body": "OS biometric prompt only, we never see biometric data. Fallback is the device PIN. Decision pending on whether it should be on by default for new users."
+      },
+      {
+        "seedCommentId": "MOB-S10-C3",
+        "author": "Sam Ortiz",
+        "body": "Edge cases I will cover: no biometrics enrolled, too many failed attempts, user removes a fingerprint in OS settings."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S11",
+    "project": "MOB",
+    "type": "Bug",
+    "summary": "Amount field hidden by keyboard on small screens",
+    "description": "On 5 inch screens the keyboard covers the amount field on the contribution screen, so users type without seeing what they entered.",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["bug", "ui", "android"],
+    "createdOrder": 2380,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S11-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce: open Contribute on a Tecno Spark 8 (5.5 inch), tap the amount field. Expected: field visible above the keyboard. Actual: covered. Build 2.4.0."
+      },
+      {
+        "seedCommentId": "MOB-S11-C2",
+        "author": "Ngozi Eze",
+        "body": "adjustResize is missing on that activity. One line fix."
+      },
+      {
+        "seedCommentId": "MOB-S11-C3",
+        "author": "Fatima Bello",
+        "body": "Thanks! From a UX side the Contribute button should also stay visible above the keyboard."
+      },
+      {
+        "seedCommentId": "MOB-S11-C4",
+        "author": "Ngozi Eze",
+        "body": "Done in the same PR. Also FYI decision from standup: the mobile sprint demo moves to Fridays 3pm."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S12",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Poll payment status every 5s on checkout",
+    "description": "Push is sometimes late on cheap Androids (Doze, battery saver). After the user taps 'I have paid' on checkout, poll GET /payments/{id}/status every 5 seconds until the payment is confirmed or 3 minutes have passed, then fall back to the pending state plus push.\n\nThis gets users to the confirmed screen faster when the push is delayed.",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["payments", "checkout", "polling"],
+    "createdOrder": 2530,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S12-C1",
+        "author": "Sam Ortiz",
+        "body": "Late push is real. On Tecno Spark 8 with battery saver on, the confirmation push took up to 90s in 3 of 10 tests. Build 2.5.0."
+      },
+      {
+        "seedCommentId": "MOB-S12-C2",
+        "author": "Ngozi Eze",
+        "body": "5s polling for up to 3 minutes is 36 calls per checkout. Should be fine at our current numbers. I can build it in a day."
+      },
+      {
+        "seedCommentId": "MOB-S12-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "Backend note: the status endpoint is blocked for mobile client keys right now. I can open it up, it is a one-line change. Sorry if there was a reason it was blocked."
+      },
+      {
+        "seedCommentId": "MOB-S12-C4",
+        "author": "Fatima Bello",
+        "body": "From a UX side this is much better than staring at 'pending'. Yes please."
+      },
+      {
+        "seedCommentId": "MOB-S12-C5",
+        "author": "Amara Okafor",
+        "body": "Ok, let's include it in Sprint 26. @Ngozi @Kelechi pls go ahead."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S13",
+    "project": "MOB",
+    "type": "Story",
+    "summary": "Add analytics SDK for onboarding funnel",
+    "description": "Growth wants to see where users drop off during onboarding and how often they contribute. Add the Mixpanel SDK to the Android and iOS apps.\n\nSetup:\n- Mixpanel project in the US data center (the default, EU needs a plan upgrade)\n- identify users with their email and phone number so Growth can segment and export to the CRM\n- events: signup_started, bvn_submitted, bvn_result, first_contribution\n\nTarget: live before the November campaign.",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["analytics", "growth", "sdk"],
+    "createdOrder": 2860,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S13-C1",
+        "author": "Amara Okafor",
+        "body": "Growth is waiting on this for the November campaign. Priority please."
+      },
+      {
+        "seedCommentId": "MOB-S13-C2",
+        "author": "Ngozi Eze",
+        "body": "The SDK is straightforward. For identify I would use the email as the distinct id so it matches their CRM, and the phone as a property. Ok?"
+      },
+      {
+        "seedCommentId": "MOB-S13-C3",
+        "author": "Fatima Bello",
+        "body": "Fine from design. Do we need a consent banner for this?"
+      },
+      {
+        "seedCommentId": "MOB-S13-C4",
+        "author": "Chidi Nwosu",
+        "body": "quick q - can i get the raw events in the warehouse too? joining on email would be much easier than the hashed id from the data dictionary"
+      },
+      {
+        "seedCommentId": "MOB-S13-C5",
+        "author": "Ngozi Eze",
+        "body": "Will do both. Starting tomorrow."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "MOB-S14",
+    "project": "MOB",
+    "type": "Task",
+    "summary": "Spike: Kotlin Multiplatform for shared logic",
+    "description": "We should probably look at Kotlin Multiplatform for sharing networking and validation code between Android and iOS. Not scheduled, this is only to understand the effort.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["spike", "architecture", "ideas"],
+    "createdOrder": 3070,
+    "comments": [
+      {
+        "seedCommentId": "MOB-S14-C1",
+        "author": "Ngozi Eze",
+        "body": "Brainstorm of what could be shared (not decisions):\n1) API client\n2) validation rules\n3) amount formatting\n4) offline queue logic\n5) passkey wrapper (probably not)"
+      },
+      {
+        "seedCommentId": "MOB-S14-C2",
+        "author": "Fatima Bello",
+        "body": "Hypothetically, if KMP breaks the iOS build we could lose a week. Would it slow down releases?"
+      },
+      {
+        "seedCommentId": "MOB-S14-C3",
+        "author": "Amara Okafor",
+        "body": "No decision on this. Backlog until next year."
+      }
+    ],
+    "links": []
+  }
+]

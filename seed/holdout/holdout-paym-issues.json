@@ -1,0 +1,483 @@
+[
+  {
+    "seedId": "H-PAYM-S01",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "M-Pesa Daraja sandbox: STK push collections and B2C payouts",
+    "description": "Set up the Safaricom Daraja sandbox and wire the two flows we need.\n\n- STK push so a shipper can pay freight from their phone\n- B2C so we can pay drivers\n- transaction status query for the cases where the result never reaches us\n\nAC:\n- STK push to a test number returns success or failure to our result URL\n- B2C payout to a test number works\n- every request and result is stored with the M-Pesa transaction code",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["mpesa", "daraja", "integration"],
+    "createdOrder": 281,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S01-C1",
+        "author": "Brian Otieno",
+        "body": "sandbox keys are in vault. stk push works, b2c works. production paybill and b2c shortcode take 2-3 weeks on safaricoms side"
+      },
+      {
+        "seedCommentId": "H-PAYM-S01-C2",
+        "author": "Priya Raghavan",
+        "body": "FYI the paybill and B2C shortcode applications went in yesterday with all documents. Please note the production B2C limit is KSh 250,000 per transaction, so bigger payouts will need bank EFT."
+      },
+      {
+        "seedCommentId": "H-PAYM-S01-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: STK push KSh 1 to the sandbox test number, then B2C KSh 1 back.\nExpected: success on both. Actual: success on both, codes stored. Staging build 0.2.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S02",
+    "project": "PAYM",
+    "type": "Bug",
+    "summary": "STK push times out for dual-SIM phones",
+    "description": "Shippers on dual-SIM phones sometimes never see the M-Pesa prompt and the payment times out after 60 seconds.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "mpesa", "stk-push"],
+    "createdOrder": 553,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S02-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: dual-SIM Tecno Spark 8 with M-Pesa on SIM 2, tap Pay in the shipper app.\nExpected: prompt on the M-Pesa SIM. Actual: no prompt, times out after 60 s. Works when the M-Pesa number is on SIM 1. Staging build 0.8.6."
+      },
+      {
+        "seedCommentId": "H-PAYM-S02-C2",
+        "author": "Brian Otieno",
+        "body": "we send the push to whatever number is on the shipper profile. if thats the airtel line nothing arrives. need to ask which number has mpesa"
+      },
+      {
+        "seedCommentId": "H-PAYM-S02-C3",
+        "author": "Lena Fischer",
+        "body": "Add an 'M-Pesa number' field on the pay screen, pre-filled from the profile, with helper text: 'The number that will receive the M-Pesa prompt'. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-PAYM-S02-C4",
+        "author": "Tomás Herrera",
+        "body": "Verified with the M-Pesa number set to the SIM 2 line, prompt arrives in under 5 s. Build 0.9.1, closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S03",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Escrow: hold shipper freight until POD is verified",
+    "description": "Shippers pay the freight into escrow when the booking is confirmed. Escrow is a separate bank account from our operating account.\n\n- funds are released only when dispatch marks the load POD_VERIFIED\n- release pays the driver (minus platform fee and any fuel advance) and moves our fee to operating\n- a dispute freezes the release\n- shippers in their first 90 days pay 100% of the freight into escrow at booking\n\nAC:\n- escrow balance per load is visible in the admin\n- release is automatic on POD_VERIFIED\n- frozen loads show who froze them and why",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["escrow", "payments", "marketplace-rules"],
+    "createdOrder": 634,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S03-C1",
+        "author": "Priya Raghavan",
+        "body": "The escrow account is opened with the bank, separate from our operating account. Releases only happen on instruction from the platform."
+      },
+      {
+        "seedCommentId": "H-PAYM-S03-C2",
+        "author": "Brian Otieno",
+        "body": "release job runs when the load goes to pod_verified. a dispute flag freezes it"
+      },
+      {
+        "seedCommentId": "H-PAYM-S03-C3",
+        "author": "Daniel Kiprop",
+        "body": "Please note the 90 day rule from the Marketplace Integrity Rules: a new shipper pays 100% into escrow and has no credit terms. The system needs to know the shipper's start date."
+      },
+      {
+        "seedCommentId": "H-PAYM-S03-C4",
+        "author": "Brian Otieno",
+        "body": "shipper created date is there already. will add a flag on the booking"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S04",
+    "project": "PAYM",
+    "type": "Task",
+    "summary": "Driver payout rules: when are drivers paid?",
+    "description": "We need to settle when drivers get their money before the release job is built.\n\nOptions:\n(a) 50% when the pickup is scanned, the rest after delivery (what most competitors do)\n(b) everything after the proof of delivery is verified\n(c) a weekly batch\n\nEach option needs a different release job so please weigh in this week.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["payouts", "rules", "finance"],
+    "createdOrder": 712,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S04-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Drivers want the money early, that is what the competitors give them. I am open to whatever finance decides."
+      },
+      {
+        "seedCommentId": "H-PAYM-S04-C2",
+        "author": "Brian Otieno",
+        "body": "whatever you pick tell me before i build the release job. each option is a different job"
+      },
+      {
+        "seedCommentId": "H-PAYM-S04-C3",
+        "author": "Daniel Kiprop",
+        "body": "Please note the Eldoret case from the pilot: ops paid a driver 50% on pickup, he took a 28 tonne maize load and was never seen again. SafeCover paid only part of the claim and we carried the rest."
+      },
+      {
+        "seedCommentId": "H-PAYM-S04-C4",
+        "author": "Priya Raghavan",
+        "body": "Thanks Daniel. On the numbers, that one load cost us about KSh 2.1M of which SafeCover covered KSh 1.2M, and in the pilot we paid early on roughly 140 loads and only one went wrong, but escrow only holds the shipper's side so any advance to a driver comes out of our own float, which is why, to close this out, drivers are paid after the POD is verified, full stop, and the only money that goes out before delivery is a fuel advance of at most KSh 8,000 per trip that is recovered from the payout, and that also keeps cash flow predictable for the daily run Brian is building. I will write it into the runbook and the fuel advance ticket follows."
+      },
+      {
+        "seedCommentId": "H-PAYM-S04-C5",
+        "author": "Wanjiru Kamau",
+        "body": "Noted. Retention will be the pushback from drivers, I will think about how we message it."
+      },
+      {
+        "seedCommentId": "H-PAYM-S04-C6",
+        "author": "Brian Otieno",
+        "body": "sawa. one release job after pod_verified, thats the simplest of the three"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S05",
+    "project": "PAYM",
+    "type": "Bug",
+    "summary": "Payout export shows long numbers in scientific notation in Excel",
+    "description": "Finance opens the payout CSV in Excel and the M-Pesa transaction codes and phone numbers turn into things like 2.54712E+11 or lose leading zeros. Reconciliation matches on those columns so it breaks.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "export", "finance"],
+    "createdOrder": 1054,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S05-C1",
+        "author": "Priya Raghavan",
+        "body": "FYI this cost me 20 minutes yesterday on a 60 row batch. The phone column is unusable as it is."
+      },
+      {
+        "seedCommentId": "H-PAYM-S05-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, can I force text format with a leading apostrophe on those columns, or should we export xlsx instead of csv?"
+      },
+      {
+        "seedCommentId": "H-PAYM-S05-C3",
+        "author": "Brian Otieno",
+        "body": "xlsx with text columns. apostrophes end up in the data when someone imports it back"
+      },
+      {
+        "seedCommentId": "H-PAYM-S05-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: export a 60 row batch and open in Excel 365 and LibreOffice.\nExpected: codes and phone numbers as text. Actual: both fine, leading zeros kept. Admin build 1.4.2."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S06",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Fuel advance: up to KSh 8,000 per trip, recovered at payout",
+    "description": "A driver can request a fuel advance once a load is ACCEPTED.\n\n- maximum KSh 8,000 per trip, one advance per trip\n- paid by M-Pesa B2C from the payout float\n- recovered automatically from the driver's payout for that trip\n- if the trip is cancelled or the payout is smaller than the advance, the remainder is recovered from the driver's next payouts\n\nThe cap is the one agreed in the driver payout rules ticket.\n\nAC:\n- advance shows on the driver's payout statement\n- a driver with an unrecovered advance cannot take a second advance",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["fuel-advance", "payouts", "mpesa"],
+    "createdOrder": 1172,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S06-C1",
+        "author": "Brian Otieno",
+        "body": "advance rows get netted when the payout is computed. if the payout is smaller the rest carries over"
+      },
+      {
+        "seedCommentId": "H-PAYM-S06-C2",
+        "author": "Amina Hassan",
+        "body": "In the driver app the 'Request fuel advance' button shows on accepted loads with a plain line: 'Up to KSh 8,000, deducted from your payout.'"
+      },
+      {
+        "seedCommentId": "H-PAYM-S06-C3",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, what happens if the driver never delivers at all? Do we ever write the advance off?"
+      },
+      {
+        "seedCommentId": "H-PAYM-S06-C4",
+        "author": "Priya Raghavan",
+        "body": "It carries over against their next payouts. Any write-off needs my approval in writing."
+      },
+      {
+        "seedCommentId": "H-PAYM-S06-C5",
+        "author": "Tomás Herrera",
+        "body": "Steps: take an advance of KSh 8,000 on a KSh 30,000 load, verify the POD.\nExpected: payout net of advance and fee. Actual: 30,000 - 2,400 fee - 8,000 = KSh 19,600 paid. Staging build 1.5.2."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S07",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Daily payout run at 15:00 EAT",
+    "description": "Implement the payout schedule from the April finance review.\n\n- one run a day at 15:00 EAT\n- includes loads that were POD_VERIFIED before 14:00\n- M-Pesa B2C up to KSh 250,000 per transaction, bank EFT above that\n- failed payouts are retried the next day and flagged to Finance\n- the manual payout button in the admin is restricted to the Finance lead\n\nAC:\n- run is logged with a batch ID and totals\n- payouts outside the run need the Finance lead's approval in the admin",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["payouts", "schedule", "mpesa"],
+    "createdOrder": 1464,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S07-C1",
+        "author": "Brian Otieno",
+        "body": "job runs at 15:00 eat. the manual payout button is finance lead only now"
+      },
+      {
+        "seedCommentId": "H-PAYM-S07-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if I am misremembering but I thought the finance review said payouts go out within an hour of the POD being verified?"
+      },
+      {
+        "seedCommentId": "H-PAYM-S07-C3",
+        "author": "Priya Raghavan",
+        "body": "No, one run a day at 15:00 for loads verified before 14:00. Anything later goes out the next day."
+      },
+      {
+        "seedCommentId": "H-PAYM-S07-C4",
+        "author": "Lena Fischer",
+        "body": "Driver app text: 'Paid daily at 3pm for deliveries verified before 2pm.' Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-PAYM-S07-C5",
+        "author": "Tomás Herrera",
+        "body": "Steps: verify 3 loads at 13:50 and 2 loads at 14:10 on staging.\nExpected: 3 paid at 15:00, 2 the next day. Actual: matches. Build 1.6.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S08",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Platform fee 8% with discount approval flow",
+    "description": "The platform fee is 8% of freight, deducted at payout.\n\nAccount managers can set a shipper discount between 6% and 8%. A fee below 6% needs written approval from Wanjiru and Priya, recorded in the admin before it takes effect.\n\nAC:\n- fee percentage stored per shipper with a default of 8%\n- setting below 6% creates an approval request for two named approvers\n- every fee change is logged",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["pricing", "fees", "approvals"],
+    "createdOrder": 1613,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S08-C1",
+        "author": "Priya Raghavan",
+        "body": "Per finance the floor is 6% without approval. Please note the approval must be from both Wanjiru and me, either one alone is not enough."
+      },
+      {
+        "seedCommentId": "H-PAYM-S08-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Two shippers already asked for 5%. I will send them the request form and we review together."
+      },
+      {
+        "seedCommentId": "H-PAYM-S08-C3",
+        "author": "Brian Otieno",
+        "body": "approval is an admin screen with two approvers. fee only changes when both sign off"
+      },
+      {
+        "seedCommentId": "H-PAYM-S08-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: set a shipper to 5% and approve with one approver only.\nExpected: still 8%. Actual: stayed 8% until the second approval. Admin build 1.7.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S09",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Credit limit approval flow for shippers older than 90 days",
+    "description": "Established shippers (more than 90 days since their first booking) can be given a credit limit by Finance. Bookings within the limit do not need freight paid into escrow up front, and are invoiced monthly on net 30 terms.\n\nAC:\n- admin screen to set a limit, the approver and the supporting document\n- shippers under 90 days cannot be given a limit\n- booking is blocked once the limit is reached\n- limit changes are logged",
+    "status": "In Progress",
+    "priority": "Medium",
+    "labels": ["credit", "shippers", "finance"],
+    "createdOrder": 1882,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S09-C1",
+        "author": "Priya Raghavan",
+        "body": "First candidates are three shippers with 4+ months of clean payment history. Requests come to me in writing."
+      },
+      {
+        "seedCommentId": "H-PAYM-S09-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, can we give a limit to a shipper in their first month if the CEO knows them personally?"
+      },
+      {
+        "seedCommentId": "H-PAYM-S09-C3",
+        "author": "Priya Raghavan",
+        "body": "No. 90 days minimum, then a written Finance approval."
+      },
+      {
+        "seedCommentId": "H-PAYM-S09-C4",
+        "author": "Brian Otieno",
+        "body": "the 90 day check uses the first booking date and is enforced on the admin screen, not just in the ui"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S10",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Per-stop partial payouts for multi-drop trips",
+    "description": "For multi-drop loads (up to 4 stops), release a share of the driver payout when each stop's POD is verified instead of one payout after the last stop.\n\n- freight split per stop is stored on the load\n- escrow releases per stop\n- platform fee deducted proportionally on each release\n- any fuel advance is recovered from the first release\n\nAC:\n- driver sees a payout line per stop on their statement\n- a disputed stop freezes only that stop's share",
+    "status": "Deprioritised",
+    "priority": "Medium",
+    "labels": ["payouts", "escrow", "deprioritised"],
+    "createdOrder": 2024,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S10-C1",
+        "author": "Priya Raghavan",
+        "body": "Estimate is 2 sprints because escrow releases today are one per load. I would not do this before multi-drop volumes are proven."
+      },
+      {
+        "seedCommentId": "H-PAYM-S10-C2",
+        "author": "Brian Otieno",
+        "body": "agree, park it. one load one payout works for now"
+      },
+      {
+        "seedCommentId": "H-PAYM-S10-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Ok, deprioritised until Q4 planning. Please keep the description so we do not lose it."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S11",
+    "project": "PAYM",
+    "type": "Story",
+    "summary": "Upfront 40% payout for Gold-tier drivers",
+    "description": "Gold tier = driver rating 4.8 or higher and at least 50 completed trips (about 100 drivers today).\n\nDrivers are leaving for competitors who pay on loading. Give Gold-tier drivers 40% of their payout when the pickup is scanned (AT_PICKUP) and the remaining 60% after the POD is verified. Paid by M-Pesa B2C. The platform fee is taken from the final payment.\n\nAC:\n- Gold drivers see 'Get 40% now' on loads after the pickup scan\n- the second payment is released after POD verification\n- Gold status is recalculated weekly",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["payouts", "drivers", "retention"],
+    "createdOrder": 2322,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S11-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Retention is our biggest problem with the top 100 drivers. Two of them moved to a competitor last month because they get paid on loading."
+      },
+      {
+        "seedCommentId": "H-PAYM-S11-C2",
+        "author": "Brian Otieno",
+        "body": "easy through b2c. new release trigger at at_pickup for gold drivers, 3 days"
+      },
+      {
+        "seedCommentId": "H-PAYM-S11-C3",
+        "author": "Kevin Mutua",
+        "body": "Happy to pick up the payout side. Sorry if there was a reason payouts only happen after delivery, I assumed it was just how it was built."
+      },
+      {
+        "seedCommentId": "H-PAYM-S11-C4",
+        "author": "Lena Fischer",
+        "body": "Gold badge on the driver card and the 'Get 40% now' button on the load screen. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-PAYM-S11-C5",
+        "author": "Wanjiru Kamau",
+        "body": "Priya is on leave until 14 Sep so the Finance review will follow when she is back. Let's plan it for September."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S12",
+    "project": "PAYM",
+    "type": "Bug",
+    "summary": "Payout to Airtel Money numbers fails",
+    "description": "Payouts to drivers who gave an Airtel number fail with 'invalid receiver' and the payout stays unpaid until Finance notices.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "payouts", "mpesa"],
+    "createdOrder": 2655,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S12-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: set a driver payout number to an Airtel Money line and run the payout on staging.\nExpected: error shown to ops before the run. Actual: payout fails inside the run with 'invalid receiver'. Admin build 1.9.3."
+      },
+      {
+        "seedCommentId": "H-PAYM-S12-C2",
+        "author": "Kevin Mutua",
+        "body": "I can validate the number against the M-Pesa receiver check when the driver saves it and ask for an M-Pesa number or bank details if it fails. Happy to pick this up."
+      },
+      {
+        "seedCommentId": "H-PAYM-S12-C3",
+        "author": "Priya Raghavan",
+        "body": "Please also list the 6 drivers affected so I can contact them for their M-Pesa numbers."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S13",
+    "project": "PAYM",
+    "type": "Task",
+    "summary": "Shipper invoice PDF: new layout and logo",
+    "description": "Refresh the monthly shipper invoice PDF: new Savanna logo, freight and platform fee as separate lines, VAT line, clear payment reference, and the shipper's company name and address.",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["invoices", "design", "shippers"],
+    "createdOrder": 2862,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S13-C1",
+        "author": "Lena Fischer",
+        "body": "New layout is ready: logo top left, lines table, totals on the right, payment reference in a box. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-PAYM-S13-C2",
+        "author": "Tomás Herrera",
+        "body": "Steps: generate a 12 line invoice with a long company name.\nExpected: name wraps and nothing overflows. Actual: name wraps, line 12 drops to page 2 with the header repeated. Looks right. Chrome and the Android PDF viewer, admin build 2.0.4."
+      },
+      {
+        "seedCommentId": "H-PAYM-S13-C3",
+        "author": "Priya Raghavan",
+        "body": "Approved. Also, finance standup moves to 8:30 every day, decision from Monday's meeting."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-PAYM-S14",
+    "project": "PAYM",
+    "type": "Task",
+    "summary": "Evaluate payout frequency: daily vs twice daily",
+    "description": "Drivers keep asking for their money sooner. We should consider adding a second payout run in the morning. This ticket is to evaluate the extra float needed and the extra reconciliation work. Nothing scheduled.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["payouts", "evaluation", "ideas"],
+    "createdOrder": 3073,
+    "comments": [
+      {
+        "seedCommentId": "H-PAYM-S14-C1",
+        "author": "Priya Raghavan",
+        "body": "Options so far (not decisions):\n1) keep the single 15:00 run\n2) add a 10:00 run for loads verified overnight\n3) paid-on-request instant payout where the driver covers a 1% fee\n4) a weekly bonus payout for Gold drivers\n5) pay on request with a daily cap"
+      },
+      {
+        "seedCommentId": "H-PAYM-S14-C2",
+        "author": "Brian Otieno",
+        "body": "a second run doubles the recon. not without more float and someone to do the recon"
+      },
+      {
+        "seedCommentId": "H-PAYM-S14-C3",
+        "author": "Priya Raghavan",
+        "body": "No decision for now. Backlog until we have the float numbers."
+      },
+      {
+        "seedCommentId": "H-PAYM-S14-C4",
+        "author": "Kevin Mutua",
+        "body": "Hypothetically if we automated the recon we could run payouts every hour? Not sure I have the full picture on how much work recon is."
+      }
+    ],
+    "links": []
+  }
+]

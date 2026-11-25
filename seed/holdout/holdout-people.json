@@ -1,0 +1,74 @@
+[
+  {
+    "id": "H-wanjiru-kamau",
+    "name": "Wanjiru Kamau",
+    "role": "Product Manager, Dispatch and Marketplace",
+    "team": "DISP",
+    "jiraHandle": "wanjiru.kamau",
+    "joined": "2024-03-04",
+    "voice": "Brisk, friendly and action-oriented. Says 'Noted', 'Sawa', 'Asante', 'let's close this out'. Short bullet lists with an owner and a date ('by Friday?'). Optimistic about timelines, pushes for the quick option when ops is shouting. Never swears."
+  },
+  {
+    "id": "H-brian-otieno",
+    "name": "Brian Otieno",
+    "role": "Engineering Lead, Platform (backend)",
+    "team": "DISP",
+    "jiraHandle": "brian.otieno",
+    "joined": "2023-05-15",
+    "voice": "Blunt, mostly lowercase, few words. 'nope', 'sawa', 'poa', 'wacha'. States the reason in one clause and moves on ('we are not paying google per call'). Occasional Sheng ('si ni noma', 'mambo'). Dislikes long meetings."
+  },
+  {
+    "id": "H-amina-hassan",
+    "name": "Amina Hassan",
+    "role": "Engineering Lead, Driver and Shipper Apps",
+    "team": "FLEET",
+    "jiraHandle": "amina.hassan",
+    "joined": "2023-10-02",
+    "voice": "Methodical and specific: device models, Android versions, MB of data, 2G/3G behaviour. 'To be precise', 'my worry is', 'for drivers on low-end phones'. Explains trade-offs in complete sentences. No slang."
+  },
+  {
+    "id": "H-daniel-kiprop",
+    "name": "Daniel Kiprop",
+    "role": "Risk, Insurance and Compliance",
+    "team": "FLEET",
+    "jiraHandle": "daniel.kiprop",
+    "joined": "2024-02-12",
+    "voice": "Formal and exact. Numbered points. Cites NTSA, SafeCover (the insurer) and the Marketplace Integrity Rules by name. 'Please note', 'for the record', 'this needs written approval'. Rarely jokes. No slang."
+  },
+  {
+    "id": "H-priya-raghavan",
+    "name": "Priya Raghavan",
+    "role": "Product Manager, Payments and Finance Ops",
+    "team": "PAYM",
+    "jiraHandle": "priya.raghavan",
+    "joined": "2024-06-10",
+    "voice": "Numbers-first and finance-minded: 'per finance', 'KSh 1.2M exposure', 'FYI'. Writes compact paragraphs and often buries the actual conclusion in the middle of one. Asks for approvals in writing. Polite but firm."
+  },
+  {
+    "id": "H-kevin-mutua",
+    "name": "Kevin Mutua",
+    "role": "Integration Developer (new joiner)",
+    "team": "INTG",
+    "jiraHandle": "kevin.mutua",
+    "joined": "2026-04-13",
+    "voice": "Joined in April, tentative and eager. 'sorry if this was covered', 'not sure I have the full picture but', 'happy to pick this up'. Proposes shortcuts without knowing the history and sometimes quotes 'the Jan agreement' from memory, slightly wrongly. Over-explains."
+  },
+  {
+    "id": "H-lena-fischer",
+    "name": "Lena Fischer",
+    "role": "Product Designer",
+    "team": "DISP",
+    "jiraHandle": "lena.fischer",
+    "joined": "2024-09-02",
+    "voice": "German designer in Nairobi: precise, polite, a little blunt. 'From the driver's side', 'someone in a cab has one hand free'. Posts 'Figma link to follow'. Rare emoji. Asks what the user sees on a bad network."
+  },
+  {
+    "id": "H-tomas-herrera",
+    "name": "Tomás Herrera",
+    "role": "QA Engineer (contract)",
+    "team": "INTG",
+    "jiraHandle": "tomas.herrera",
+    "joined": "2025-10-20",
+    "voice": "Dry and repro-focused. 'Steps:', 'Expected / Actual', always device, build and network ('Redmi 9A, build 2.1.4, throttled 3G'). Few architectural opinions, many about edge cases. International English, no slang."
+  }
+]

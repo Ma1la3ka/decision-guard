@@ -1,0 +1,512 @@
+[
+  {
+    "seedId": "PAY-S01",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Integrate processor sandbox: bank transfer + virtual account collections",
+    "description": "Set up the sandbox with the payment processor and wire up collections for ajo contributions.\n\nScope for v1:\n- dedicated virtual account per ajo group\n- inbound bank transfer notifications\n- payout to bank account (single and bulk)\n\nOut of scope for v1: card payments. Decided with Tunde - card fees (~1.4% + ₦100 per txn) plus chargeback fraud on contributions and the PCI scope are too much for the margin we are targeting right now. Revisit once we have fraud tooling.\n\nAC:\n- virtual account created on group creation\n- inbound transfer shows up in our system within 1 min\n- bulk payout of 50 recipients works in sandbox",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["processor", "integration", "v1"],
+    "createdOrder": 190,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S01-C1",
+        "author": "Tunde Bakare",
+        "body": "sandbox keys in vault. virtual acct creation works, inbound notif not firing yet, will chase processor"
+      },
+      {
+        "seedCommentId": "PAY-S01-C2",
+        "author": "Amara Okafor",
+        "body": "@Tunde kindly confirm ETA for inbound notifications, Support needs this for the Lagos pilot."
+      },
+      {
+        "seedCommentId": "PAY-S01-C3",
+        "author": "Tunde Bakare",
+        "body": "friday. they changed the payload without telling anyone, abeg"
+      },
+      {
+        "seedCommentId": "PAY-S01-C4",
+        "author": "Amara Okafor",
+        "body": "Noted. Will close once bulk payout is tested end to end."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S02",
+    "project": "PAY",
+    "type": "Bug",
+    "summary": "Virtual account creation fails when group name is longer than 30 chars",
+    "description": "Creating a group with a long name (e.g. 'Ikeja Market Women Weekly Thrift Cooperative') returns 422 from the processor and the user just sees 'Something went wrong'.\n\nExpected: group is created, virtual account name is truncated.\nActual: group creation fails.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "processor"],
+    "createdOrder": 280,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S02-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Create group named 'Ikeja Market Women Weekly Thrift Cooperative'\n2. Tap Create\nExpected: group created. Actual: generic error, 422 in logs. Staging build 0.8.2, cant repro with names <= 30 chars."
+      },
+      {
+        "seedCommentId": "PAY-S02-C2",
+        "author": "Tunde Bakare",
+        "body": "processor truncates at 30. just truncate on our side before sending, keep full name in our db"
+      },
+      {
+        "seedCommentId": "PAY-S02-C3",
+        "author": "Sam Ortiz",
+        "body": "Verified on staging 0.8.4. 31, 45 and 80 char names all work. Closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S03",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Enforce KYC tier limits on wallets and transfers",
+    "description": "We need to enforce CBN tiered KYC limits in the payments service. Tier 1 = phone + BVN, Tier 2 = + NIN and address, Tier 3 = full documents.\n\nLimits per tier to be confirmed with Ibrahim. Needs to be config driven if possible.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["compliance", "kyc", "limits"],
+    "createdOrder": 410,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S03-C1",
+        "author": "Amara Okafor",
+        "body": "@Ibrahim can you share the final numbers pls? Tunde needs them to start."
+      },
+      {
+        "seedCommentId": "PAY-S03-C2",
+        "author": "Ibrahim Sule",
+        "body": "Please note the following for implementation:\n1. Decision: CBN tiered KYC limits are enforced in code, not left to policy documents. A transaction that breaches a limit is rejected, not just flagged.\n2. Tier 1 (phone + BVN): maximum ₦50,000 per transaction, ₦300,000 cumulative per day, ₦300,000 maximum wallet balance.\n3. Tier 2 and Tier 3 limits per the CBN circular. I will send the exact figures separately.\nReason: this was in the pre-audit findings. Exceeding tier limits is a reportable breach."
+      },
+      {
+        "seedCommentId": "PAY-S03-C3",
+        "author": "Amara Okafor",
+        "body": "Thanks. Quick question, does the daily limit apply per member or per group wallet?"
+      },
+      {
+        "seedCommentId": "PAY-S03-C4",
+        "author": "Ibrahim Sule",
+        "body": "Per individual account. A group wallet is not a separate customer for KYC purposes."
+      },
+      {
+        "seedCommentId": "PAY-S03-C5",
+        "author": "Tunde Bakare",
+        "body": "ok will add the limit check in the payment service, config driven so we can change numbers without a deploy"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S04",
+    "project": "PAY",
+    "type": "Task",
+    "summary": "Ledger service: decide datastore for ledger entries",
+    "description": "Before we build the ledger service we need to settle where ledger entries live. Ledger entries = contributions, payouts, fees, reversals.\n\nOptions on the table:\n1. Postgres\n2. MongoDB (Chidi's suggestion, flexible event shape per group type)\n\nPlease weigh in by Friday so Tunde can start the schema.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["ledger", "architecture", "data"],
+    "createdOrder": 550,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S04-C1",
+        "author": "Chidi Nwosu",
+        "body": "quick q - is there a hard reason it must be relational? contribution events look different depending on group type (rotating / fixed / target) and mongo would let us iterate faster. tbh schema migrations on a ledger table scare me a bit"
+      },
+      {
+        "seedCommentId": "PAY-S04-C2",
+        "author": "Tunde Bakare",
+        "body": "pg. ledger needs real transactions and constraints, double entry. not negotiable imo"
+      },
+      {
+        "seedCommentId": "PAY-S04-C3",
+        "author": "Ibrahim Sule",
+        "body": "From a compliance standpoint, the auditors (pre-audit finding 4) expect ACID guarantees and a tamper-evident trail for financial records. A document store without multi-record transactions will not satisfy that. Please keep this in mind when deciding."
+      },
+      {
+        "seedCommentId": "PAY-S04-C4",
+        "author": "Amara Okafor",
+        "body": "Pasting from #eng-backend so it is on the ticket:\n\n[Slack #eng-backend, 25 Feb]\nChidi: ok so mongo for contributions is a no?\nTunde: yes. ledger entries = postgres only. no mongo, no dynamo, no 'temporary' second copy\nIbrahim: confirming. ledger entries means anything that records money movement - contributions, payouts, fees, reversals. ACID + auditors. Postgres is the only store.\nChidi: fine. what about analytics events (app opens, screen views)?\nTunde: not a ledger entry, put them wherever, not my problem\nIbrahim: as long as no PII goes in, per the NDPR page\nAmara: ok, moving on then"
+      },
+      {
+        "seedCommentId": "PAY-S04-C5",
+        "author": "Chidi Nwosu",
+        "body": "ok noted. will keep my event experiments off the ledger side. no wahala"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S05",
+    "project": "PAY",
+    "type": "Bug",
+    "summary": "Duplicate 'payout sent' emails",
+    "description": "Some group admins receive the 'Your payout has been sent' email twice. Happened for 4 of 30 payouts last week. Same content, 2-3 seconds apart.",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["bug", "notifications"],
+    "createdOrder": 650,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S05-C1",
+        "author": "Tunde Bakare",
+        "body": "double enqueue when the job retries. fixed, will go out thursday"
+      },
+      {
+        "seedCommentId": "PAY-S05-C2",
+        "author": "Amara Okafor",
+        "body": "Thanks Tunde. Will tell Support."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S06",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Show payment status in app after checkout",
+    "description": "After a user pays (transfer to the virtual account) the app should show confirmed / pending / failed. We need to settle how status gets from the processor to the app before mobile builds the screen.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["payments", "mobile", "status"],
+    "createdOrder": 890,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S06-C1",
+        "author": "Amara Okafor",
+        "body": "Do we want the app to poll a status endpoint after checkout? Ngozi's team asked. I am open to either."
+      },
+      {
+        "seedCommentId": "PAY-S06-C2",
+        "author": "Tunde Bakare",
+        "body": "ok lets not do polling. processor limits us to 60 req/min per key so a few hundred users polling every few secs will get us throttled, and it will kill battery on the cheap androids. webhook -> we update the ledger -> push to the app. thats it"
+      },
+      {
+        "seedCommentId": "PAY-S06-C3",
+        "author": "Ngozi Eze",
+        "body": "FWIW that works for us, push is already set up. My concern is the delay case: if the push comes late the user sees 'pending' for a while. We need a good pending state."
+      },
+      {
+        "seedCommentId": "PAY-S06-C4",
+        "author": "Fatima Bello",
+        "body": "from a UX side a clear pending state with 'we will notify you' is fine. will design it. Figma link to follow"
+      },
+      {
+        "seedCommentId": "PAY-S06-C5",
+        "author": "Tunde Bakare",
+        "body": "yes thats the point. status endpoint stays internal, not for the app"
+      },
+      {
+        "seedCommentId": "PAY-S06-C6",
+        "author": "Amara Okafor",
+        "body": "Noted, thanks all. I will update the runbook."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S07",
+    "project": "PAY",
+    "type": "Bug",
+    "summary": "Contribution summary total off by ₦0.01 for some groups",
+    "description": "Group admins on large groups report that the 'total collected' on the summary screen is off by a kobo or two compared to the sum of individual contributions. Seen on groups with 40+ members.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "money"],
+    "createdOrder": 1100,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S07-C1",
+        "author": "Kelechi Adeyemi",
+        "body": "sorry if this was discussed already - I traced it. The summary query casts the amounts to double before summing so we get drift on large groups. I changed the cast to BigDecimal locally, is that ok?"
+      },
+      {
+        "seedCommentId": "PAY-S07-C2",
+        "author": "Tunde Bakare",
+        "body": "good catch. bigdecimal is a band aid tho, dont merge it. fix the summary query properly. and general thing since it came up - money is integer kobo everywhere from now, db, api, events, no floats no decimals, rounding only happens at display. too many bugs from this already. pls open a task to move the remaining endpoints"
+      },
+      {
+        "seedCommentId": "PAY-S07-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "got it, will fix the query and open the migration task."
+      },
+      {
+        "seedCommentId": "PAY-S07-C4",
+        "author": "Sam Ortiz",
+        "body": "Retested with a 52 member group on staging 1.3.0. Total matches sum of contributions. Closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S08",
+    "project": "PAY",
+    "type": "Task",
+    "summary": "Webhook handler: retry and idempotency hardening",
+    "description": "Make the processor webhook handler safe under concurrent deliveries and failed downstream publishes.\n\n1. Idempotent insert (unique constraint on processor txn ref, upsert)\n2. Our own retry with exponential backoff when the status event publish fails\n3. Replay endpoint for Support so we stop doing manual replays from the processor dashboard\n\nKnown gap, see the webhook runbook.",
+    "status": "Deprioritised",
+    "priority": "Medium",
+    "labels": ["webhooks", "reliability", "tech-debt", "deprioritised"],
+    "createdOrder": 1320,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S08-C1",
+        "author": "Kelechi Adeyemi",
+        "body": "happy to take this one if no one has it."
+      },
+      {
+        "seedCommentId": "PAY-S08-C2",
+        "author": "Tunde Bakare",
+        "body": "park it. nightly recon catches the duplicates and no customer impact so far. settlement stuff before the pilot is more urgent. moving to deprioritised, revisit after Q3"
+      },
+      {
+        "seedCommentId": "PAY-S08-C3",
+        "author": "Amara Okafor",
+        "body": "Ok, noted. Kindly keep it on the radar though, Ops are not enjoying the manual replays."
+      },
+      {
+        "seedCommentId": "PAY-S08-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "ok. I will leave my branch unmerged for now."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S09",
+    "project": "PAY",
+    "type": "Bug",
+    "summary": "Settlement CSV import breaks on narration fields containing commas",
+    "description": "Daily recon CSV import fails (row count mismatch) when the narration column contains a comma, e.g. 'TRF FROM ADE, OLUWASEUN'. Happened twice this week.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "settlement", "recon"],
+    "createdOrder": 1390,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S09-C1",
+        "author": "Chidi Nwosu",
+        "body": "i hit this as well loading the recon csv, teh narration field isnt quoted properly by the processor. this one na wahala for manual recon"
+      },
+      {
+        "seedCommentId": "PAY-S09-C2",
+        "author": "Kelechi Adeyemi",
+        "body": "Fixed by switching to a proper CSV parser that handles quotes and a fallback for the unquoted case. PR is up."
+      },
+      {
+        "seedCommentId": "PAY-S09-C3",
+        "author": "Amara Okafor",
+        "body": "Thanks both. Tested with yesterday's file, loads fine."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S10",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Evaluate second payment processor",
+    "description": "We should probably consider adding a second processor for redundancy and possibly better rates. This is not a commitment, just gathering options and the rough cost of doing it.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["processor", "research"],
+    "createdOrder": 1590,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S10-C1",
+        "author": "Amara Okafor",
+        "body": "Ideas so far (not decisions):\n1) add Processor B for payouts only\n2) full failover for collections\n3) route by bank (GTB vs the rest)\n4) use B for lower-fee rails\n5) just negotiate rates with the current one\nThoughts?"
+      },
+      {
+        "seedCommentId": "PAY-S10-C2",
+        "author": "Tunde Bakare",
+        "body": "too early imo. what is the actual problem we are solving, uptime? we had 1 incident. lets see how recon goes first"
+      },
+      {
+        "seedCommentId": "PAY-S10-C3",
+        "author": "Ibrahim Sule",
+        "body": "Please note any new processor needs a vendor review, and must satisfy the NDPR data residency page, before anyone starts integration work."
+      },
+      {
+        "seedCommentId": "PAY-S10-C4",
+        "author": "Amara Okafor",
+        "body": "Agreed. Leaving this in backlog, no decision on a second processor yet."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S11",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Settlement reference format change (multi-processor ready)",
+    "description": "The current settlement reference is AJK-YYMMDD-NNNNNN (6 digit sequence, 2 digit year, no processor code). This will not hold up once volumes grow or a second processor is added.\n\nNew format: AJK-<PROC>-YYYYMMDD-NNNNNNNN\nExample: AJK-PRC1-20260916-00004821\n\n- sequence widened to 8 digits\n- 4 digit year\n- processor code added\n\nPlanned for Sprint 19 (starts 7 Sep). New format applies from the cutover date. Old references are not rewritten.",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["settlement", "sprint-19", "planned"],
+    "createdOrder": 1670,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S11-C1",
+        "author": "Amara Okafor",
+        "body": "Slotting this into Sprint 19. @Kelechi are you ok to take it?"
+      },
+      {
+        "seedCommentId": "PAY-S11-C2",
+        "author": "Kelechi Adeyemi",
+        "body": "Yes happy to. Quick q, is anything downstream reading the ref format? Just want to avoid breaking something."
+      },
+      {
+        "seedCommentId": "PAY-S11-C3",
+        "author": "Tunde Bakare",
+        "body": "shouldnt be. its just a string for bank statements and partner notices. nothing parses it afaik"
+      },
+      {
+        "seedCommentId": "PAY-S11-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "ok, proceeding then."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S12",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Opt-in SMS transaction alerts (debit/credit)",
+    "description": "Let users opt in (default OFF) to SMS alerts for money in and money out on their wallet. Push is unreliable on cheap Androids and a lot of members want an SMS they can show someone.\n\nCost is roughly ₦4.5-6 per SMS so we only send to users who turn it on. Alerts only. Nothing in this ticket touches login or authentication.",
+    "status": "In Progress",
+    "priority": "Medium",
+    "labels": ["notifications", "sms"],
+    "createdOrder": 1880,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S12-C1",
+        "author": "Fatima Bello",
+        "body": "settings copy: 'Get SMS alerts for money in and out' with a toggle, default off. Figma link to follow"
+      },
+      {
+        "seedCommentId": "PAY-S12-C2",
+        "author": "Ibrahim Sule",
+        "body": "Ok from my side. Please keep the SMS text free of balances and links."
+      },
+      {
+        "seedCommentId": "PAY-S12-C3",
+        "author": "Tunde Bakare",
+        "body": "cost is fine if its opt-in only. we will watch the spend"
+      },
+      {
+        "seedCommentId": "PAY-S12-C4",
+        "author": "Amara Okafor",
+        "body": "Ok. Planning it for Sprint 21."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S13",
+    "project": "PAY",
+    "type": "Task",
+    "summary": "Rotate processor API keys (quarterly)",
+    "description": "Quarterly rotation of processor API keys (live + sandbox). Update in vault, restart the webhook handler, confirm a test payment works.",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["security", "chore"],
+    "createdOrder": 2020,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S13-C1",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if I am misremembering, but iirc we agreed backend deploys are Mon-Thu? So I can do the rotation Wednesday evening?"
+      },
+      {
+        "seedCommentId": "PAY-S13-C2",
+        "author": "Tunde Bakare",
+        "body": "tue or thu, and no fridays. see the jan sync notes. rotation is config only tho so do it thursday morning"
+      },
+      {
+        "seedCommentId": "PAY-S13-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "Got it, Thursday. Done, test payment went through."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S14",
+    "project": "PAY",
+    "type": "Bug",
+    "summary": "Admin ledger view shows reversals with the wrong sign",
+    "description": "In the internal admin ledger view, reversal entries are displayed as positive amounts. Support thought a reversal was a duplicate credit.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "admin", "ledger"],
+    "createdOrder": 2230,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S14-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Open admin > ledger\n2. Find any reversal entry (type = REV)\nExpected: negative amount. Actual: positive. Build admin 2.4.1."
+      },
+      {
+        "seedCommentId": "PAY-S14-C2",
+        "author": "Tunde Bakare",
+        "body": "display only. ledger rows are fine. fix the view"
+      },
+      {
+        "seedCommentId": "PAY-S14-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "PR up. Sign is now taken from the entry direction instead of the amount."
+      },
+      {
+        "seedCommentId": "PAY-S14-C4",
+        "author": "Sam Ortiz",
+        "body": "Verified on admin 2.4.2. Reversals show negative."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "PAY-S15",
+    "project": "PAY",
+    "type": "Story",
+    "summary": "Partial refunds for failed group contributions",
+    "description": "When a group cycle fails (e.g. a member defaults), we need to refund contributions, possibly partially. The rules are not clear yet and Finance has not signed off. Design only for now.",
+    "status": "In Progress",
+    "priority": "High",
+    "labels": ["refunds", "ajo"],
+    "createdOrder": 2510,
+    "comments": [
+      {
+        "seedCommentId": "PAY-S15-C1",
+        "author": "Amara Okafor",
+        "body": "Open questions:\n1) Who gets the refund if a member exits mid-cycle?\n2) Do we deduct processing fees?\n3) Timeline, T+1 or faster?\nDecision pending on 2 with Finance."
+      },
+      {
+        "seedCommentId": "PAY-S15-C2",
+        "author": "Chidi Nwosu",
+        "body": "quick q - will refunds create new ledger rows or touch old ones? asking for the reporting side"
+      },
+      {
+        "seedCommentId": "PAY-S15-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "Hypothetically if Finance says fees are non-refundable we could just skip reversing the fee row? Not sure, depends on how they want to report it."
+      },
+      {
+        "seedCommentId": "PAY-S15-C4",
+        "author": "Tunde Bakare",
+        "body": "wait for finance before we build anything. i dont want to build this twice"
+      },
+      {
+        "seedCommentId": "PAY-S15-C5",
+        "author": "Amara Okafor",
+        "body": "Finance meeting is Thursday, will update here. Also FYI from this morning: sprint planning moves to Tuesday 10:00 from Monday."
+      }
+    ],
+    "links": []
+  }
+]

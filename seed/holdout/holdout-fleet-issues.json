@@ -1,0 +1,478 @@
+[
+  {
+    "seedId": "H-FLEET-S01",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Driver onboarding: licence, national ID and good conduct certificate",
+    "description": "A driver signs up in the driver app, uploads photos of their driving licence (class and expiry), national ID and a certificate of good conduct, and the ops team reviews and approves them in the admin.\n\nAC:\n- photos are compressed to under 300 KB before upload (3G)\n- ops can approve, reject with a reason, or ask for a re-upload\n- driver cannot receive loads until approved\n- licence class and expiry are stored as fields, not just as a photo",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["onboarding", "drivers", "documents"],
+    "createdOrder": 220,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S01-C1",
+        "author": "Amina Hassan",
+        "body": "To be precise, the app compresses to about 250 KB and retries the upload up to 3 times on a dropped connection. Tested on a Redmi 9A over throttled 3G."
+      },
+      {
+        "seedCommentId": "H-FLEET-S01-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please note the document rules for ops:\n1. The licence must be valid and of the right class for the truck (class C or CE for heavy trucks).\n2. Decision: a certificate of good conduct is required at onboarding and must be renewed every 12 months. A driver without a current certificate is suspended from receiving loads.\n3. Reason: SafeCover's driver conditions and the cargo theft cases we have seen in the sector."
+      },
+      {
+        "seedCommentId": "H-FLEET-S01-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Quick question: does the 12 months run from the certificate issue date or from the day we onboard them?"
+      },
+      {
+        "seedCommentId": "H-FLEET-S01-C4",
+        "author": "Daniel Kiprop",
+        "body": "From the certificate issue date."
+      },
+      {
+        "seedCommentId": "H-FLEET-S01-C5",
+        "author": "Tomás Herrera",
+        "body": "Steps: upload a 6 MB licence photo on throttled 3G.\nExpected: compressed and uploaded. Actual: takes about 40 s but succeeds. Redmi 9A, build 0.4.1."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S02",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Truck onboarding: logbook, insurance certificate and inspection certificate",
+    "description": "Fleet owners add trucks in the app or web portal.\n\nFields: registration plate, logbook photo (we read year of manufacture, GVW and owner), insurance certificate photo and expiry date, NTSA inspection certificate photo and expiry date.\n\nDecision (agreed with Daniel): trucks older than 20 years are not onboarded. SafeCover will not cover them and breakdown rates are far higher. Age comes from the year of manufacture in the logbook.\n\nAC:\n- a truck over 20 years old is rejected with a clear message\n- ops can approve or reject documents\n- expiry dates are stored as fields",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["onboarding", "trucks", "documents"],
+    "createdOrder": 360,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S02-C1",
+        "author": "Daniel Kiprop",
+        "body": "Please note that for now the insurance and inspection expiry dates are typed in by the fleet owner and checked by ops against the photo once, at onboarding."
+      },
+      {
+        "seedCommentId": "H-FLEET-S02-C2",
+        "author": "Amina Hassan",
+        "body": "The expiry fields use a date picker that defaults to 12 months from today. The owner can change it."
+      },
+      {
+        "seedCommentId": "H-FLEET-S02-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: onboard a 2005 Isuzu FRR.\nExpected: rejected with 'vehicle too old'. Actual: matches. Staging build 0.5.0, Pixel 6a."
+      },
+      {
+        "seedCommentId": "H-FLEET-S02-C4",
+        "author": "Wanjiru Kamau",
+        "body": "Fleet owners with 21 and 22 year old trucks will complain. @Daniel no exceptions?"
+      },
+      {
+        "seedCommentId": "H-FLEET-S02-C5",
+        "author": "Daniel Kiprop",
+        "body": "No exceptions. SafeCover will not cover them."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S03",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Require tracker and speed governor certificate before first trip (trucks over 3.5 t)",
+    "description": "Implement the vehicle rule from RFC-02, section 4.\n\nFor any truck over 3.5 tonnes GVW (taken from the logbook):\n- a tracker device ID must be recorded\n- a speed governor certificate must be uploaded with an expiry date\n- the truck cannot go online or receive loads until both are present and valid\n\nNo exceptions. The check applies to trucks over 3.5 t only.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["safety", "trackers", "rfc-02"],
+    "createdOrder": 771,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S03-C1",
+        "author": "Brian Otieno",
+        "body": "check is in the truck status service. no tracker id or no valid governor cert = truck cant go online"
+      },
+      {
+        "seedCommentId": "H-FLEET-S03-C2",
+        "author": "Amina Hassan",
+        "body": "App message for owners: 'Add your tracker and governor certificate to start taking loads.' With a button that opens the upload screen."
+      },
+      {
+        "seedCommentId": "H-FLEET-S03-C3",
+        "author": "Daniel Kiprop",
+        "body": "Please note the rule applies by the GVW in the logbook, not by how the owner describes the vehicle."
+      },
+      {
+        "seedCommentId": "H-FLEET-S03-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: onboard a 16t truck with a tracker ID but no governor certificate.\nExpected: cannot go online. Actual: blocked with the right message. Added the certificate, truck went online. Staging build 1.0.2."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S04",
+    "project": "FLEET",
+    "type": "Bug",
+    "summary": "Same truck plate accepted twice (KDA 123A vs KDA123A)",
+    "description": "Two fleet owners were able to register the same truck because the plate was saved exactly as typed, with and without a space. Ops found it during document review.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "trucks", "validation"],
+    "createdOrder": 911,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S04-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: add a truck as 'KDA 123A', then add another as 'KDA123A' from a different owner account.\nExpected: second one rejected as duplicate. Actual: both saved. Staging build 1.0.5."
+      },
+      {
+        "seedCommentId": "H-FLEET-S04-C2",
+        "author": "Amina Hassan",
+        "body": "We now strip spaces and dashes and uppercase the plate before saving and checking. A one-off script merged the existing duplicates."
+      },
+      {
+        "seedCommentId": "H-FLEET-S04-C3",
+        "author": "Tomás Herrera",
+        "body": "Retested 8 variants (lowercase, dashes, extra spaces), all rejected as duplicates. Build 1.0.7, closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S05",
+    "project": "FLEET",
+    "type": "Task",
+    "summary": "Driver app: report location every 30 s on trip and every 5 min when idle",
+    "description": "Implement RFC-04, section 4.\n\n- while a trip is active: location every 30 seconds\n- online but idle: every 5 minutes\n- offline or no trip: nothing\n\nThe interval is a remote config value but the defaults are the numbers above. Batch and retry pings when the connection drops.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["location", "driver-app", "rfc-04"],
+    "createdOrder": 1193,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S05-C1",
+        "author": "Amina Hassan",
+        "body": "Measured on a Redmi 9A over 3G: 30 s pings use about 0.2 MB an hour, a one-second stream used 6.1 MB. Battery over an 8 hour trip was 9% against 31%. My worry is drivers who turn off location to save battery, so the app now explains why we need it."
+      },
+      {
+        "seedCommentId": "H-FLEET-S05-C2",
+        "author": "Kevin Mutua",
+        "body": "Not sure I have the full picture but shippers keep asking for smoother truck movement on the tracking map. Could we send pings more often only while a shipper has the tracking page open?"
+      },
+      {
+        "seedCommentId": "H-FLEET-S05-C3",
+        "author": "Brian Otieno",
+        "body": "no. 30s on trip for everyone, thats the rfc. we can smooth the line on the map side"
+      },
+      {
+        "seedCommentId": "H-FLEET-S05-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: start a trip and log pings for 1 hour on 3 devices.\nExpected: about 120 pings. Actual: 118-121. Idle mode: one ping per 5 minutes. Build 1.3.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S06",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Pre-trip inspection checklist in the driver app",
+    "description": "Before starting each trip the driver completes a short inspection checklist in the app: tyres, lights, brakes, mirrors, load secured, fire extinguisher, warning triangle. The driver takes 2 photos (front and a tyre). Failed items are flagged to ops.\n\nAC:\n- checklist must be completed before the trip can start\n- photos compressed for 3G\n- ops can see failed items on the trip page\n- checklist items follow the NTSA pre-trip guidance",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["safety", "driver-app", "checklist"],
+    "createdOrder": 1393,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S06-C1",
+        "author": "Lena Fischer",
+        "body": "From the driver's side someone in a cab has one hand free and bad light, so one question per screen with big yes/no buttons. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-FLEET-S06-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please confirm that the checklist items match the NTSA guidance. I will review the final list before release."
+      },
+      {
+        "seedCommentId": "H-FLEET-S06-C3",
+        "author": "Amina Hassan",
+        "body": "The whole checklist takes about 90 seconds in my test. If a driver fails brakes or tyres the trip is flagged but not blocked, ops decides."
+      },
+      {
+        "seedCommentId": "H-FLEET-S06-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: fail the brakes item and start the trip.\nExpected: trip flagged for ops. Actual: flagged, ops page shows the red item. Build 2.0.1, Redmi 9A."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S07",
+    "project": "FLEET",
+    "type": "Bug",
+    "summary": "Tracker offline alerts fire for trucks parked in depots with no signal",
+    "description": "Ops gets 'tracker offline' alerts several times a day for trucks parked inside depots and warehouses where there is no signal. Real offline cases are getting lost in the noise.",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["bug", "alerts", "trackers"],
+    "createdOrder": 1521,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S07-C1",
+        "author": "Brian Otieno",
+        "body": "alert fires after 15 min with no ping regardless of state. idle trucks shouldnt count"
+      },
+      {
+        "seedCommentId": "H-FLEET-S07-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, I can suppress the alert when the last known position is inside a known depot area and the truck is not on a trip. Happy to pick this up."
+      },
+      {
+        "seedCommentId": "H-FLEET-S07-C3",
+        "author": "Tomás Herrera",
+        "body": "Verified on staging: parked truck at the Embakasi depot no longer alerts, a truck on a trip still alerts after 15 min. Build 2.1.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S08",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Auto-suspend trucks with expired insurance",
+    "description": "Trucks with an expired insurance certificate must not take loads. Today fleet owners type the expiry date themselves and some backdate it or reuse the date from an old certificate, so expired trucks keep going out. The June audit found 3 such trucks.\n\nBuild:\n- a daily job that suspends any truck whose insurance expiry date has passed\n- notify the owner 14 days and 3 days before expiry\n- unsuspend once a new certificate is verified\n- the expiry date the job uses must be current and not hand-entered by the owner\n\nPlanned for Sprint 19.",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["insurance", "compliance", "sprint-19"],
+    "createdOrder": 1802,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S08-C1",
+        "author": "Daniel Kiprop",
+        "body": "Please note this is a SafeCover condition: a truck on a trip without valid cover voids the cargo cover. The June audit found 3 trucks running on expired certificates, 2 of them with backdated expiry dates."
+      },
+      {
+        "seedCommentId": "H-FLEET-S08-C2",
+        "author": "Amina Hassan",
+        "body": "App side is the reminders and a suspended banner, small. My worry is the date itself: owners can still type whatever they like, so the job would only be as good as what is in the field."
+      },
+      {
+        "seedCommentId": "H-FLEET-S08-C3",
+        "author": "Brian Otieno",
+        "body": "daily job is easy. where the date comes from is a separate question, will think about it"
+      },
+      {
+        "seedCommentId": "H-FLEET-S08-C4",
+        "author": "Wanjiru Kamau",
+        "body": "Planning it for Sprint 19. Owners will shout when their trucks get suspended so we need good copy. @Lena pls."
+      },
+      {
+        "seedCommentId": "H-FLEET-S08-C5",
+        "author": "Lena Fischer",
+        "body": "Suspension banner and the 14-day reminder copy are drafted. Figma link to follow"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S09",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Show driver rating and trip count on the driver card (shipper app)",
+    "description": "Shippers see the driver on the booking screen. Show:\n- first name and photo\n- truck type and the last 3 characters of the plate\n- average rating (1-5) from shippers, with the number of ratings\n- number of completed trips\n\nRating is calculated after each delivered trip. A driver with fewer than 5 ratings shows 'New driver' instead of a number.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["ratings", "shipper-app", "driver-card"],
+    "createdOrder": 2013,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S09-C1",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, do brand new drivers with no trips show as 0 stars? That might put shippers off."
+      },
+      {
+        "seedCommentId": "H-FLEET-S09-C2",
+        "author": "Lena Fischer",
+        "body": "What about a 'New driver' badge until 5 ratings? Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-FLEET-S09-C3",
+        "author": "Amina Hassan",
+        "body": "Average is cached per driver and refreshed after each delivered trip. No extra load on the app."
+      },
+      {
+        "seedCommentId": "H-FLEET-S09-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: complete 5 trips with different ratings on staging.\nExpected: badge changes to the average after the 5th. Actual: matches (4.2). iPhone SE and Redmi 9A, build 2.3.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S10",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Driver profile card with phone number in the shipper booking flow",
+    "description": "Shippers who get a quote want to check the truck and talk to the driver before they confirm (is it a closed body? can it do a 6am pickup?). Today they phone Support, who have to find the driver.\n\nAdd the driver's phone number to the driver card in the shipper's booking flow so they can tap to call.\n\nShow on the card: first name, photo, truck type and plate, rating, trip count, and the driver's phone number (tap to call).\n\nAC:\n- tap to call opens the phone dialler on the shipper's phone\n- the number is visible as soon as the card is shown, before the shipper confirms the booking\n- works on the shipper app and the shipper web",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["driver-card", "shipper-app", "support"],
+    "createdOrder": 2301,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S10-C1",
+        "author": "Kevin Mutua",
+        "body": "Happy to take this. It should cut the Support calls a lot. Sorry if there was a reason the number was not shown on the card."
+      },
+      {
+        "seedCommentId": "H-FLEET-S10-C2",
+        "author": "Amina Hassan",
+        "body": "App side is a layout change and a tel: link, half a day. Web is the same."
+      },
+      {
+        "seedCommentId": "H-FLEET-S10-C3",
+        "author": "Lena Fischer",
+        "body": "Tap-to-call button under the rating, green. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-FLEET-S10-C4",
+        "author": "Wanjiru Kamau",
+        "body": "Ok, plan it for Sprint 19."
+      },
+      {
+        "seedCommentId": "H-FLEET-S10-C5",
+        "author": "Tomás Herrera",
+        "body": "I will test tap-to-call on a Redmi 9A and an iPhone SE. I need two test numbers that can receive calls."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S11",
+    "project": "FLEET",
+    "type": "Bug",
+    "summary": "Photo upload fails on Tecno Camon 18",
+    "description": "Drivers on Tecno Camon 18 phones cannot upload document photos. The upload spinner runs and then shows 'Upload failed'.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "driver-app", "android"],
+    "createdOrder": 2452,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S11-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: Tecno Camon 18, Android 11, build 2.4.1. Add a truck, upload the logbook photo.\nExpected: uploaded. Actual: 'Upload failed' every time. Works on Redmi 9A and Pixel 6a. Photos from the gallery work, photos from the camera do not."
+      },
+      {
+        "seedCommentId": "H-FLEET-S11-C2",
+        "author": "Amina Hassan",
+        "body": "The camera returns a very large image on that model and our compression runs out of memory. We now downscale while decoding."
+      },
+      {
+        "seedCommentId": "H-FLEET-S11-C3",
+        "author": "Tomás Herrera",
+        "body": "Verified on Camon 18 and a Camon 19, camera photos upload in about 8 s on 3G. Build 2.4.3, closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S12",
+    "project": "FLEET",
+    "type": "Story",
+    "summary": "Last-mile pilot: onboard boda and pickup couriers (under 1.5 t) with phone tracking",
+    "description": "Pilot in Nairobi with about 40 boda and pickup couriers for last-mile parcel loads (payload under 1.5 tonnes).\n\nVehicles this small do not carry a hardware tracker or a speed governor, so for the pilot:\n- onboarding skips the tracker and governor certificate steps\n- location comes from the driver's phone using the same ping rule as trucks\n- driver documents and the pre-trip checklist still apply\n\nAC:\n- vehicle class 'last-mile' (under 1.5 t) can be onboarded without tracker device ID\n- pilot couriers only see last-mile loads\n- ops can switch the pilot off with a flag",
+    "status": "In Progress",
+    "priority": "Medium",
+    "labels": ["pilot", "last-mile", "onboarding"],
+    "createdOrder": 2584,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S12-C1",
+        "author": "Wanjiru Kamau",
+        "body": "This is a pilot: 40 couriers in Westlands and Kilimani for 8 weeks. Success is 80% of parcels delivered same day."
+      },
+      {
+        "seedCommentId": "H-FLEET-S12-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please note that RFC-02 covers trucks over 3.5 tonnes only, and smaller vehicles are outside its scope. I will ask SafeCover about the pilot separately and for the record the driver document rules still apply."
+      },
+      {
+        "seedCommentId": "H-FLEET-S12-C3",
+        "author": "Kevin Mutua",
+        "body": "Hypothetically, if the pilot works, could we also skip the tracker for 3.5 tonne vans? Not sure I have the full picture but it would help small fleet owners."
+      },
+      {
+        "seedCommentId": "H-FLEET-S12-C4",
+        "author": "Amina Hassan",
+        "body": "Phone GPS on a boda drains battery faster, so my worry is the 30 s pings on old phones. I will measure on two models."
+      },
+      {
+        "seedCommentId": "H-FLEET-S12-C5",
+        "author": "Tomás Herrera",
+        "body": "Steps: onboard a 125cc boda as 'last-mile' with no tracker ID.\nExpected: can go online and see only last-mile loads. Actual: matches. Build 2.5.2, Redmi 9A."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S13",
+    "project": "FLEET",
+    "type": "Task",
+    "summary": "Spike: axle-load and bridge restriction data for Kenyan highways",
+    "description": "We should probably look at where to get axle-load limits and bridge or height restrictions for the main highways, so dispatch can avoid routes that a loaded truck cannot use. Not scheduled. This spike only collects options.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["spike", "routing", "ideas"],
+    "createdOrder": 2793,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S13-C1",
+        "author": "Amina Hassan",
+        "body": "Brainstorm of possible sources (not decisions):\n1) OpenStreetMap tags for weight and height limits\n2) published restrictions from the roads authority\n3) crowd-sourced reports from drivers in the app\n4) SafeCover claims data on bridge incidents\n5) weighbridge records from past trips"
+      },
+      {
+        "seedCommentId": "H-FLEET-S13-C2",
+        "author": "Brian Otieno",
+        "body": "osm tags are patchy on rural roads. need to see how patchy before we plan anything"
+      },
+      {
+        "seedCommentId": "H-FLEET-S13-C3",
+        "author": "Wanjiru Kamau",
+        "body": "No decision on any of this. Leaving it in the backlog until next year."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-FLEET-S14",
+    "project": "FLEET",
+    "type": "Task",
+    "summary": "Quarterly clean-up: deactivate drivers inactive for 90 days",
+    "description": "Q4 run. Deactivate (do not delete) driver accounts with no activity for 90 days so that they stop counting as available drivers in dispatch stats. They can reactivate by opening the app and confirming their documents are still valid.",
+    "status": "To Do",
+    "priority": "Low",
+    "labels": ["chore", "drivers", "quarterly"],
+    "createdOrder": 3004,
+    "comments": [
+      {
+        "seedCommentId": "H-FLEET-S14-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Which date do we use for inactive: last trip or last time they opened the app?"
+      },
+      {
+        "seedCommentId": "H-FLEET-S14-C2",
+        "author": "Amina Hassan",
+        "body": "Whichever is later. I will write the query and share the count before we run it."
+      },
+      {
+        "seedCommentId": "H-FLEET-S14-C3",
+        "author": "Daniel Kiprop",
+        "body": "Please keep the list of deactivated drivers for audit purposes."
+      }
+    ],
+    "links": []
+  }
+]

@@ -1,0 +1,409 @@
+[
+  {
+    "seedId": "H-INTG-S01",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Telematics integration: TrackIt GPS devices",
+    "description": "Receive truck positions and ignition status from TrackIt's device platform and tie each device to a truck.\n\n- TrackIt API key per Savanna account\n- map device ID to truck registration plate\n- store one position per minute for trip history\n- expose last position and ignition state to dispatch and the tracking map\n\nAC:\n- a truck with a TrackIt device shows its last position within 2 minutes\n- unknown device IDs are logged, not dropped\n- device removed from a truck stops updating it",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["telematics", "trackit", "integration"],
+    "createdOrder": 431,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S01-C1",
+        "author": "Brian Otieno",
+        "body": "trackit sends a position every 10s from the device, we keep one a minute for history. api key is in vault"
+      },
+      {
+        "seedCommentId": "H-INTG-S01-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Fleet owners keep asking if the devices they already have from other vendors will work. Can we support those too?"
+      },
+      {
+        "seedCommentId": "H-INTG-S01-C3",
+        "author": "Brian Otieno",
+        "body": "ok lets just do trackit first. other vendors after q3, we dont have the people for three integrations right now and trackit devices are cheap enough for owners to buy"
+      },
+      {
+        "seedCommentId": "H-INTG-S01-C4",
+        "author": "Daniel Kiprop",
+        "body": "Please note SafeCover has confirmed in writing that they accept TrackIt data for claims."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S02",
+    "project": "INTG",
+    "type": "Task",
+    "summary": "Stand up OSRM with an East Africa OpenStreetMap extract",
+    "description": "Implement the routing decision from RFC-04.\n\n- run OSRM on two small VMs behind our own API\n- load the East Africa OpenStreetMap extract (Kenya and Uganda first, Tanzania and Rwanda next)\n- endpoints for route, distance and a distance table\n- fixed time-of-day multiplier for Nairobi and Mombasa\n- weekly refresh of the map data\n\nAC:\n- route and distance endpoints available to the quote page and dispatch\n- Nairobi to Mombasa distance within 3% of the odometer reading\n- health check and alert if either VM is down",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["routing", "osrm", "rfc-04"],
+    "createdOrder": 1184,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S02-C1",
+        "author": "Brian Otieno",
+        "body": "osrm is up on two vms. kenya and uganda loaded, tz and rwanda next. route and table endpoints sit behind our own api"
+      },
+      {
+        "seedCommentId": "H-INTG-S02-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, the default profile lets a 28 tonne truck use any road a car can. Are we restricting by weight?"
+      },
+      {
+        "seedCommentId": "H-INTG-S02-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: request 5 sample routes (Nairobi-Mombasa, Nairobi-Nakuru, Nairobi-Kisumu, Mombasa-Malaba, Nairobi-Eldoret).\nExpected: distance within 3% of the known odometer reading. Actual: 1.2% to 2.6%. Staging build 0.3.2."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S03",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Quote page: distance and ETA from our routing service",
+    "description": "The shipper quote page shows the price from the rate card plus the distance and an estimated travel time. Distance and time come from the OSRM service. Show the ETA text under the price.\n\nAC:\n- distance in km on the quote\n- ETA shown under the price\n- quote loads in under 2 seconds on 3G",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["quote", "eta", "shipper-web"],
+    "createdOrder": 1252,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S03-C1",
+        "author": "Lena Fischer",
+        "body": "From the shipper's side a single ETA like '7h 13m' promises too much on roads like Nairobi-Nakuru. Can we show a range? Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-INTG-S03-C2",
+        "author": "Brian Otieno",
+        "body": "ok, range it is. ETA shown like '6-8 hrs', rounded to the hour, never a minute-accurate single number. we have no live traffic so anything more exact would be a lie"
+      },
+      {
+        "seedCommentId": "H-INTG-S03-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: request a quote for a 12t load, Nairobi to Kisumu.\nExpected: distance and an ETA range. Actual: 350 km, '6-8 hrs'. Chrome 125 and Redmi 9A, build 1.0.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S04",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Hosted map tiles for the tracking map",
+    "description": "Shippers and ops need to see trucks on a map.\n\nUse a hosted vector tile provider to draw the base map in the shipper web, the dispatcher board and the driver app. We only draw tiles, markers and the route line we already have. The provider is not used for routing, distance or ETA.\n\nAC:\n- base map renders on shipper web and in both apps\n- trucks and the route line are drawn on top\n- last map view is cached for poor connections",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["maps", "tiles", "tracking"],
+    "createdOrder": 1415,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S04-C1",
+        "author": "Amina Hassan",
+        "body": "Vector tiles in the apps add about 1.2 MB to the app size, and the last viewed area is cached so the map still shows when the signal drops."
+      },
+      {
+        "seedCommentId": "H-INTG-S04-C2",
+        "author": "Priya Raghavan",
+        "body": "FYI tile cost is about KSh 40k a month at pilot volume. Fine by me."
+      },
+      {
+        "seedCommentId": "H-INTG-S04-C3",
+        "author": "Brian Otieno",
+        "body": "display only. the route line still comes from our own osrm"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S05",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "SafeCover policy status feed for insured trucks",
+    "description": "SafeCover can tell us the status of each insured truck's policy: active, expiry date, cancelled. Receive that data and store it per truck plate as the source of truth for whether a truck is insured.\n\nAC:\n- daily import of policy status matched by plate\n- mismatches with what the owner entered are flagged to ops\n- cancelled policies recorded within 1 hour of SafeCover telling us\n\nSafeCover says a daily file is available now. A real-time connection is 8-10 weeks of work on their side and a KSh 120,000 set-up fee.",
+    "status": "Deprioritised",
+    "priority": "Medium",
+    "labels": ["insurance", "safecover", "deprioritised"],
+    "createdOrder": 1593,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S05-C1",
+        "author": "Kevin Mutua",
+        "body": "I spoke to SafeCover's tech contact. They can give us a daily file now, the real-time one is 8-10 weeks and KSh 120,000 to set up. Sorry if I am missing priorities, happy to pick it up whenever."
+      },
+      {
+        "seedCommentId": "H-INTG-S05-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please note this would be useful, but I am checking the trucks by hand during the June audit so it is not urgent from my side."
+      },
+      {
+        "seedCommentId": "H-INTG-S05-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Not this quarter. Moving it to deprioritised, we revisit at Q4 planning."
+      },
+      {
+        "seedCommentId": "H-INTG-S05-C4",
+        "author": "Brian Otieno",
+        "body": "agree, nobody free for it"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S06",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Kifaru Foods ERP sync: send load status updates to their SAP",
+    "description": "Kifaru Foods (about 400 loads a month, our largest shipper) wants every load status change in their SAP.\n\nBuild: on every status change send a message to their SAP endpoint with the load reference and a status code. Their SAP team gave us the mapping:\n\nPOSTED = 10\nOFFERED = 20\nACCEPTED = 30\nAT_PICKUP = 40\nIN_TRANSIT = 50\nDELIVERED = 60\nPOD_VERIFIED = 70\nCLOSED = 80\nCANCELLED = 90\n\nAC:\n- one message per status change\n- failed messages retried for 24 hours, then flagged to ops\n- go live on 1 Sep",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["erp", "sap", "kifaru-foods", "shipper-integration"],
+    "createdOrder": 1833,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S06-C1",
+        "author": "Kevin Mutua",
+        "body": "The mapping table is agreed with their SAP team. Each of our statuses maps to one of their codes, and anything not in the table is rejected on their side."
+      },
+      {
+        "seedCommentId": "H-INTG-S06-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Kifaru is our biggest shipper and 1 Sep is a promise we made to their logistics head. Asante Kevin."
+      },
+      {
+        "seedCommentId": "H-INTG-S06-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: move a staging load through every status.\nExpected: one message per change with codes 10 to 80. Actual: matches, and their sandbox accepted all of them. Build 2.2.0."
+      },
+      {
+        "seedCommentId": "H-INTG-S06-C4",
+        "author": "Kevin Mutua",
+        "body": "Live since 1 Sep. About 400 loads a month flowing and no rejected messages so far."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S07",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Masked calling relay for shipper-driver calls",
+    "description": "Shippers and drivers need to talk once a booking is on. Use CallBridge, a telephony provider that gives us a pool of virtual numbers.\n\n- a shipper taps 'Call driver' in the app, CallBridge rings both phones and bridges the call\n- neither side ever sees the other's real number\n- the button only exists after the booking is confirmed and the freight is in escrow\n- we keep call logs (time, duration, which booking) and no recordings\n\nAC:\n- caller ID on both phones shows the relay number\n- no real number appears in the app, the web or the logs shown to ops\n- call log is attached to the booking",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["calls", "callbridge", "marketplace-rules"],
+    "createdOrder": 1974,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S07-C1",
+        "author": "Brian Otieno",
+        "body": "callbridge gives us a pool of 50 virtual numbers. calls are bridged, neither side sees the others number, recording off"
+      },
+      {
+        "seedCommentId": "H-INTG-S07-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please note the call logs must be kept for 24 months and there must be no recordings."
+      },
+      {
+        "seedCommentId": "H-INTG-S07-C3",
+        "author": "Lena Fischer",
+        "body": "'Call driver' sits in the booking details after confirmation, with a line under it: 'Your number stays private.' Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-INTG-S07-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: confirm a booking, tap Call driver in the shipper app, answer on the driver phone.\nExpected: both phones ring, caller ID is the relay number. Actual: matches. Before confirmation the button is not shown. Build 2.3.1, Redmi 9A and iPhone SE."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S08",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Border wait-time feed (Malaba and Busia)",
+    "description": "Show the current estimated wait at the Malaba and Busia border posts on the dispatcher board and on loads that are heading to Uganda, using the BorderWatch public data feed.\n\nAC:\n- wait in hours per post, refreshed every 30 minutes\n- shown on the load page for cross-border loads\n- 'no data' state when the feed is down",
+    "status": "Done",
+    "priority": "Low",
+    "labels": ["border", "feed", "cross-border"],
+    "createdOrder": 2113,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S08-C1",
+        "author": "Kevin Mutua",
+        "body": "Feed is a JSON file refreshed by BorderWatch every 30 minutes. We read it on the same cycle and keep the last good value if it fails."
+      },
+      {
+        "seedCommentId": "H-INTG-S08-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Dispatchers will love this, the Malaba waits are what shippers call about."
+      },
+      {
+        "seedCommentId": "H-INTG-S08-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: load the board with the feed blocked.\nExpected: 'no data' state. Actual: shows 'no data' and the last value greyed out with a timestamp. Build 2.5.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S09",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Show customs inspection hold flag from the port feed",
+    "description": "The Mombasa port data feed includes a status for each container. When customs puts a container on inspection hold the pickup is delayed by days and our truck waits at the gate.\n\nShow an 'inspection hold' flag on the load page for container loads, and notify dispatch so they can hold the truck back.\n\nAC:\n- flag shown on the load page and the dispatcher board\n- notification to the assigned dispatcher\n- flag clears when the port feed shows the container released",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["customs", "port", "containers"],
+    "createdOrder": 2193,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S09-C1",
+        "author": "Kevin Mutua",
+        "body": "The port feed has a container status and a hold reason. I only surface the hold. Happy to add the release date if the feed gives one."
+      },
+      {
+        "seedCommentId": "H-INTG-S09-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Good. Two trucks sat at the port for 3 days last month. Please make the dispatcher notification loud."
+      },
+      {
+        "seedCommentId": "H-INTG-S09-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: feed a test container with a hold status.\nExpected: flag and dispatcher notification. Actual: both appear within 1 minute, flag clears on release. Build 2.5.4."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S10",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Traffic-aware ETA on the quote page via Google Maps Platform",
+    "description": "The ETA on the quote page comes from our own routing and has no traffic in it. Nairobi shippers say it is about 40% too optimistic at peak hours.\n\nSwitch the ETA on the quote page to the traffic-aware ETA from Google Maps Platform (based on departure time). Keep our own routing service for the route line on the map and for distances.\n\nAbout 3 Google calls per quote.\n\nAC:\n- quote ETA uses the Google traffic-aware duration for the chosen pickup time\n- ETA is still shown as a range\n- quote page still loads in under 2 seconds",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["eta", "quote", "traffic"],
+    "createdOrder": 2441,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S10-C1",
+        "author": "Kevin Mutua",
+        "body": "Happy to build this. The free monthly credit covers us at pilot volumes (about 2,000 quotes a day) so cost is not an issue for now. Not sure I have the full picture on the routing set-up but our own service stays for the line on the map."
+      },
+      {
+        "seedCommentId": "H-INTG-S10-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Shippers in Nairobi keep saying the ETA is too optimistic at peak. Yes please. Sawa."
+      },
+      {
+        "seedCommentId": "H-INTG-S10-C3",
+        "author": "Lena Fischer",
+        "body": "Keep the range display, just based on the traffic ETA. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-INTG-S10-C4",
+        "author": "Tomás Herrera",
+        "body": "Question: if the Google call fails or times out, should the quote fall back to our own ETA? I will write test cases for both."
+      },
+      {
+        "seedCommentId": "H-INTG-S10-C5",
+        "author": "Kevin Mutua",
+        "body": "Hypothetically, if we ever get to 40,000 quotes a day we could cache the ETA per route and hour. Not needed yet."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S11",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Shipper REST API: create and track loads",
+    "description": "Larger shippers want to create and track loads from their own systems.\n\nEndpoints:\n- create a load\n- get a load and its status\n- list loads\n- cancel a load. This works only before a driver has accepted. After acceptance the call returns an error and the shipper must contact dispatch, who cancel manually.\n\nAuth by API key per shipper, with a rate limit of 60 requests a minute.\n\nAC:\n- documented in the developer page\n- sandbox keys for shippers\n- every API call is logged with the shipper and key",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["api", "shippers", "developer"],
+    "createdOrder": 2673,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S11-C1",
+        "author": "Kevin Mutua",
+        "body": "API is live on sandbox with the four endpoints. Cancel returns 409 'load already accepted, contact dispatch' once a driver has accepted."
+      },
+      {
+        "seedCommentId": "H-INTG-S11-C2",
+        "author": "Brian Otieno",
+        "body": "keys are hashed in the db and shown once. rate limit is per key"
+      },
+      {
+        "seedCommentId": "H-INTG-S11-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: create, read, list and cancel a load with a sandbox key, then accept it and try cancel again.\nExpected: 409 on the second cancel. Actual: matches. Build 2.6.1, Postman."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S12",
+    "project": "INTG",
+    "type": "Bug",
+    "summary": "ERP sync fails for loads with commas in the cargo description",
+    "description": "Some status messages to the Kifaru Foods SAP are rejected and stay stuck in our retry queue. All the failing ones have a comma in the cargo description (for example 'Cooking oil, 20 L, 400 cartons').",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "erp", "kifaru-foods"],
+    "createdOrder": 2925,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S12-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: post a load with the description 'Cooking oil, 20 L, 400 cartons' and move it to ACCEPTED.\nExpected: message accepted by the sandbox. Actual: rejected with a field count error. Build 2.7.0."
+      },
+      {
+        "seedCommentId": "H-INTG-S12-C2",
+        "author": "Kevin Mutua",
+        "body": "Their parser splits on commas. I now quote the field properly and their SAP team confirmed they accept quoted fields. The 11 stuck messages are re-sent."
+      },
+      {
+        "seedCommentId": "H-INTG-S12-C3",
+        "author": "Tomás Herrera",
+        "body": "Retested 5 descriptions with commas and quotes, all accepted. Build 2.7.1, closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-INTG-S13",
+    "project": "INTG",
+    "type": "Story",
+    "summary": "Evaluate WhatsApp Business for load update notifications",
+    "description": "We should consider using WhatsApp Business messages for load updates, since almost every shipper and driver is on WhatsApp all day. This ticket is only to evaluate the options and the cost. Nothing scheduled.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["notifications", "whatsapp", "ideas"],
+    "createdOrder": 3133,
+    "comments": [
+      {
+        "seedCommentId": "H-INTG-S13-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Ideas so far (not decisions):\n1) shipper status updates (picked up, delivered)\n2) payout confirmations to drivers\n3) reminders to drivers before pickup\n4) delivery photo to the shipper\n5) a template for late-arrival warnings"
+      },
+      {
+        "seedCommentId": "H-INTG-S13-C2",
+        "author": "Brian Otieno",
+        "body": "priced per conversation. need the monthly cost for our volume before anything else"
+      },
+      {
+        "seedCommentId": "H-INTG-S13-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Agreed. No decision, leaving it in the backlog until we have the cost."
+      }
+    ],
+    "links": []
+  }
+]

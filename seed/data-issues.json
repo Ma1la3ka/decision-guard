@@ -1,0 +1,370 @@
+[
+  {
+    "seedId": "DATA-S01",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Analytics warehouse: pick an approach",
+    "description": "Analysts and the dashboards need somewhere to query without hitting prod. Options:\n1. Postgres read replica + dbt\n2. BigQuery\n3. Redshift\n\nCost and data residency both matter. Please comment by Friday so Chidi can start.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["warehouse", "architecture"],
+    "createdOrder": 260,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S01-C1",
+        "author": "Chidi Nwosu",
+        "body": "quick q - bigquery is the easy path for dashboards but cost scales with queries and its not in Nigeria. replica + dbt means we run it ourselves. tbh i would go with the replica if volumes stay under ~50M rows"
+      },
+      {
+        "seedCommentId": "DATA-S01-C2",
+        "author": "Tunde Bakare",
+        "body": "ok lets not do bigquery or redshift. too pricey for what we need and ibrahim will have a fit about residency. replica in lagos + dbt. revisit if we pass 100M rows"
+      },
+      {
+        "seedCommentId": "DATA-S01-C3",
+        "author": "Ibrahim Sule",
+        "body": "Agreed from a compliance standpoint. Please note that a replica holds the same PII as prod and must be access controlled in the same way."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S02",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Data dictionary: tables, columns and PII flags",
+    "description": "Document every table and column with an owner, a description, and whether it contains PII. Needed for the audit and for onboarding new people.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["documentation", "compliance", "pii"],
+    "createdOrder": 500,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S02-C1",
+        "author": "Ibrahim Sule",
+        "body": "Please also include the hashing scheme for any hashed identifiers, and mark which columns are retained for 7 years."
+      },
+      {
+        "seedCommentId": "DATA-S02-C2",
+        "author": "Chidi Nwosu",
+        "body": "done, 41 tables documented, PII columns tagged. link to follow"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S03",
+    "project": "DATA",
+    "type": "Bug",
+    "summary": "Nightly ETL fails when a group has zero members",
+    "description": "The nightly contribution-rate job fails with a division by zero error when a group has zero active members (e.g. everyone left). The job dies around 2am and the dashboards stay stale until someone reruns it.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "etl"],
+    "createdOrder": 710,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S03-C1",
+        "author": "Chidi Nwosu",
+        "body": "division by zero in the contribution rate calc. the job dies and teh dashboard stays stale until i rerun it manually"
+      },
+      {
+        "seedCommentId": "DATA-S03-C2",
+        "author": "Tunde Bakare",
+        "body": "guard it, nullif on the denominator. dont skip the group, show it as 0%"
+      },
+      {
+        "seedCommentId": "DATA-S03-C3",
+        "author": "Chidi Nwosu",
+        "body": "fixed and reran, all groups present now"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S04",
+    "project": "DATA",
+    "type": "Story",
+    "summary": "Group health dashboard (contribution rate, late payers, defaults)",
+    "description": "A dashboard for the ops and product team showing per group: contribution rate for the current cycle, number of late payers, defaults to date, and groups at risk of not covering the next payout.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["dashboard", "ops"],
+    "createdOrder": 1050,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S04-C1",
+        "author": "Amara Okafor",
+        "body": "Can we also flag groups where the amount collected is below the next payout? Ops would love that."
+      },
+      {
+        "seedCommentId": "DATA-S04-C2",
+        "author": "Chidi Nwosu",
+        "body": "added a risk column, simple rule for now: collected below 90% of the payout. can tune later"
+      },
+      {
+        "seedCommentId": "DATA-S04-C3",
+        "author": "Fatima Bello",
+        "body": "From a UX side pls use a colour-blind friendly palette for the risk colours. Figma link to follow"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S05",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "dbt tests on ledger-derived tables",
+    "description": "Add not-null, unique and relationship tests on the tables derived from the ledger, and a test that reconciles derived daily totals against ledger sums. Alert in #data-alerts on failure.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["dbt", "data-quality"],
+    "createdOrder": 1340,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S05-C1",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if this was discussed already: should the reconciliation test read the Postgres ledger directly or the replica?"
+      },
+      {
+        "seedCommentId": "DATA-S05-C2",
+        "author": "Chidi Nwosu",
+        "body": "replica, its what dbt reads anyway. lag is about 2 min so the test runs at 3am"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S06",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Backfill settled_at on the settlements table",
+    "description": "Settlements before 3 Mar have settled_at empty because the column was added late. Backfill it from the processor statements so reports can use it.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["settlement", "backfill", "data-quality"],
+    "createdOrder": 1680,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S06-C1",
+        "author": "Chidi Nwosu",
+        "body": "backfilled most of it from the processor CSVs. about 2k rows from Jan-Feb have no match. for those i will derive the date from the date part of settlements.ref"
+      },
+      {
+        "seedCommentId": "DATA-S06-C2",
+        "author": "Amara Okafor",
+        "body": "Ok, is that fine for the regulator report? @Ibrahim pls confirm."
+      },
+      {
+        "seedCommentId": "DATA-S06-C3",
+        "author": "Ibrahim Sule",
+        "body": "Acceptable for internal views. For regulator reports I need the numbers to tie out to the processor statements."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S07",
+    "project": "DATA",
+    "type": "Story",
+    "summary": "Automate the monthly regulator export",
+    "description": "Today Chidi builds the monthly regulator report by hand in a notebook (about half a day, error prone). Automate it as a scheduled job.\n\nInputs:\n- settlements table: settlement date taken from the date part of the reference (AJK-YYMMDD-NNNNNN) so old and new rows behave the same\n- ledger queries for totals by type\n- KYC tier counts\n\nOutput: the CBN return CSV plus a PDF summary for Ibrahim to review before submission.\n\nFirst automated run: the September report (due 5 Oct).",
+    "status": "In Progress",
+    "priority": "High",
+    "labels": ["regulatory", "reporting", "automation"],
+    "createdOrder": 2030,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S07-C1",
+        "author": "Chidi Nwosu",
+        "body": "Estimate is 1 week. The date logic is the fiddly bit, i parse it from the ref so it is consistent across old and new rows."
+      },
+      {
+        "seedCommentId": "DATA-S07-C2",
+        "author": "Ibrahim Sule",
+        "body": "Please note the regulator return has a fixed layout and a fixed deadline. I need to review the output before every submission."
+      },
+      {
+        "seedCommentId": "DATA-S07-C3",
+        "author": "Amara Okafor",
+        "body": "The September report is the first run so we have a few weeks. Thanks Chidi."
+      },
+      {
+        "seedCommentId": "DATA-S07-C4",
+        "author": "Chidi Nwosu",
+        "body": "draft job is running in staging, matches the Aug report to the kobo"
+      },
+      {
+        "seedCommentId": "DATA-S07-C5",
+        "author": "Ibrahim Sule",
+        "body": "Reviewed the August comparison, acceptable. Please keep the manual fallback for the first two months."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S08",
+    "project": "DATA",
+    "type": "Story",
+    "summary": "App analytics event store (screen views, taps)",
+    "description": "App analytics events (screen_view, button_tap, scroll depth) need somewhere to land. They are high volume, schema-light, and not financial data, so MongoDB suits them. Self-hosted in the Lagos cluster.\n\nUsers are keyed by the hashed user id only. No email, phone or names in the events.",
+    "status": "In Progress",
+    "priority": "Medium",
+    "labels": ["analytics", "events", "mongodb"],
+    "createdOrder": 2180,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S08-C1",
+        "author": "Tunde Bakare",
+        "body": "fine. its not a ledger thing, mongo is ok for this"
+      },
+      {
+        "seedCommentId": "DATA-S08-C2",
+        "author": "Ibrahim Sule",
+        "body": "Thank you for keeping it to hashed ids. Please confirm that no free text fields are collected."
+      },
+      {
+        "seedCommentId": "DATA-S08-C3",
+        "author": "Chidi Nwosu",
+        "body": "no free text. event name + hashed id + app version + screen, thats all"
+      },
+      {
+        "seedCommentId": "DATA-S08-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if this was discussed already - any reason not to use Postgres for these too? One less thing to run."
+      },
+      {
+        "seedCommentId": "DATA-S08-C5",
+        "author": "Chidi Nwosu",
+        "body": "volume is about 5M events a day, it would bloat the replica. mongo is cheaper for this"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S09",
+    "project": "DATA",
+    "type": "Bug",
+    "summary": "Duplicate rows in weekly retention report",
+    "description": "The weekly retention report shows some users twice, inflating the numbers by about 3%. Started after the last release.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "reporting"],
+    "createdOrder": 2370,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S09-C1",
+        "author": "Chidi Nwosu",
+        "body": "join fan-out on group_members when a user left and rejoined the same group. this one na small thing"
+      },
+      {
+        "seedCommentId": "DATA-S09-C2",
+        "author": "Chidi Nwosu",
+        "body": "fixed by deduping on (user, week). reran last 8 weeks"
+      },
+      {
+        "seedCommentId": "DATA-S09-C3",
+        "author": "Amara Okafor",
+        "body": "Numbers look right now, thanks."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S10",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Retention policy for raw event data",
+    "description": "How long do we keep raw app events? Storage is growing by roughly 150GB a month. Options: 13 months then aggregate, 24 months, or keep everything. Needs Ibrahim and legal.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["retention", "compliance"],
+    "createdOrder": 2580,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S10-C1",
+        "author": "Chidi Nwosu",
+        "body": "my suggestion: 13 months raw then daily aggregates. we should probably also move older data to cold storage, no idea about the cost though"
+      },
+      {
+        "seedCommentId": "DATA-S10-C2",
+        "author": "Ibrahim Sule",
+        "body": "Decision pending legal advice on NDPR retention requirements. Financial records are a separate matter (7 years) and are not affected."
+      },
+      {
+        "seedCommentId": "DATA-S10-C3",
+        "author": "Amara Okafor",
+        "body": "Parking until legal responds."
+      },
+      {
+        "seedCommentId": "DATA-S10-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "Hypothetically if legal says 24 months we could just double the disk? Not sure how that compares on cost."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S11",
+    "project": "DATA",
+    "type": "Story",
+    "summary": "Contribution event stream in MongoDB (prototype)",
+    "description": "We want near real-time group analytics (who contributed, how much, when) and a reconciliation view without querying the ledger tables.\n\nPrototype: stream every contribution event (member, group, amount in kobo, status, processor ref) into MongoDB. Chosen for faster prototyping: no migrations while the event shape is still changing. If it works we promote it to a proper store later.",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["prototype", "mongodb", "contributions"],
+    "createdOrder": 2650,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S11-C1",
+        "author": "Chidi Nwosu",
+        "body": "The prototype is easy: change stream from the contribution events straight into mongo. Schemaless so no migrations while Fatima keeps changing what we show. 2 days instead of 2 weeks."
+      },
+      {
+        "seedCommentId": "DATA-S11-C2",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if I am missing context, are these events the same data as the ledger entries? I just want to be sure we do not end up with two versions of the numbers."
+      },
+      {
+        "seedCommentId": "DATA-S11-C3",
+        "author": "Chidi Nwosu",
+        "body": "They come from the same payments yes, but the ledger stays in Postgres. This is only for the dashboards."
+      },
+      {
+        "seedCommentId": "DATA-S11-C4",
+        "author": "Amara Okafor",
+        "body": "Fine for a prototype if it speeds things up. Fatima needs the numbers for the group screens by end of month."
+      },
+      {
+        "seedCommentId": "DATA-S11-C5",
+        "author": "Fatima Bello",
+        "body": "From a UX side live numbers on the group screen would be great. Figma link to follow"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "DATA-S12",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Quarterly access review for warehouse users",
+    "description": "Review who has read access to the replica and the dashboards, remove leavers and contractors whose contracts ended. Ibrahim signs off.",
+    "status": "To Do",
+    "priority": "Low",
+    "labels": ["security", "chore", "access-review"],
+    "createdOrder": 3140,
+    "comments": [
+      {
+        "seedCommentId": "DATA-S12-C1",
+        "author": "Ibrahim Sule",
+        "body": "The user list is attached to the access register. Please confirm leavers by Friday."
+      },
+      {
+        "seedCommentId": "DATA-S12-C2",
+        "author": "Chidi Nwosu",
+        "body": "2 contractors to remove. will do this week"
+      }
+    ],
+    "links": []
+  }
+]

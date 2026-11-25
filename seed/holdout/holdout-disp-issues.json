@@ -1,0 +1,478 @@
+[
+  {
+    "seedId": "H-DISP-S01",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Load posting form v1 (shipper web)",
+    "description": "Shippers need to post a load from the web app.\n\nFields: origin town, destination town, cargo type (general, perishable, building materials, container), weight in tonnes, pickup window, and a price.\n\nAC:\n- form validates weight against the biggest truck class (28t)\n- pickup window must be at least 2 hours wide\n- price is shown before the shipper confirms\n- posted load appears on the dispatcher board within 5 seconds",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["shipper-web", "load-posting", "v1"],
+    "createdOrder": 190,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S01-C1",
+        "author": "Lena Fischer",
+        "body": "Draft of the form is ready. From the driver's side the cargo type needs to be big and obvious on the load card later, they decide in two seconds. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-DISP-S01-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Question for @Brian: does the shipper type their own price, or do we show the rate card price? Some shippers will want to haggle and some drivers will too."
+      },
+      {
+        "seedCommentId": "H-DISP-S01-C3",
+        "author": "Brian Otieno",
+        "body": "ok lets not do bidding or haggling in v1, too complex and drivers will undercut each other into the ground. fixed quote from the rate card only. revisit later if we have to"
+      },
+      {
+        "seedCommentId": "H-DISP-S01-C4",
+        "author": "Wanjiru Kamau",
+        "body": "Noted. Fixed quote from the rate card it is. Brian pls ticket the rate card table."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S02",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Auto-assign v1: nearest available truck within 25 km",
+    "description": "Per the 14 Jan ops sync. When a load is posted the system finds available trucks within 25 km (road distance) of the pickup that fit the cargo type and weight, picks the nearest one, assigns it and notifies the driver. Dispatchers can override from the board.\n\nAC:\n- only trucks that are online and not on a trip are candidates\n- cargo type and weight must fit the truck\n- driver can reject, rejection is recorded\n- dispatcher override is logged",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["dispatch", "auto-assign", "v1"],
+    "createdOrder": 341,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S02-C1",
+        "author": "Brian Otieno",
+        "body": "first cut is on staging. uses straight line distance for now, road distance once the routing service is up"
+      },
+      {
+        "seedCommentId": "H-DISP-S02-C2",
+        "author": "Daniel Kiprop",
+        "body": "Please note that drivers must still be able to reject an assignment. Three rejections in a month lowers their rating, as discussed in January."
+      },
+      {
+        "seedCommentId": "H-DISP-S02-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: post a 12t general cargo load in Nairobi with 5 test trucks online.\nExpected: nearest fitting truck assigned.\nActual: correct truck 9 of 10 times. Once a 7t truck was assigned to the 12t load.\nStaging build 0.6.2, Pixel 6a."
+      },
+      {
+        "seedCommentId": "H-DISP-S02-C4",
+        "author": "Brian Otieno",
+        "body": "weight check was off by one in the filter. fixed, thanks tomas"
+      },
+      {
+        "seedCommentId": "H-DISP-S02-C5",
+        "author": "Wanjiru Kamau",
+        "body": "Great. Rolling out to Nairobi dispatch on Monday, other regions after. Asante all."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S03",
+    "project": "DISP",
+    "type": "Task",
+    "summary": "Make auto-assign radius configurable per region (default 25 km)",
+    "description": "The 25 km radius is hard-coded in the assignment service. Move it to a per-region setting (Nairobi, Mombasa corridor, Nakuru, Western) with a default of 25 km for every region, as decided in January. Only admins can change it and every change is logged.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["dispatch", "auto-assign", "config"],
+    "createdOrder": 612,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S03-C1",
+        "author": "Brian Otieno",
+        "body": "config table done. default is 25 for every region per the jan decision. admin only"
+      },
+      {
+        "seedCommentId": "H-DISP-S03-C2",
+        "author": "Wanjiru Kamau",
+        "body": "Western Kenya has far fewer trucks so we may want a bigger radius there at some point. Not now, let's see the data first."
+      },
+      {
+        "seedCommentId": "H-DISP-S03-C3",
+        "author": "Tomás Herrera",
+        "body": "Steps: set Nakuru to 30 on staging, post a load with a truck 28 km out.\nExpected: truck assigned. Actual: assigned. Reset to 25, same truck skipped as expected. Staging build 0.9.0."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S04",
+    "project": "DISP",
+    "type": "Bug",
+    "summary": "Two trucks assigned to the same load when a dispatcher overrides at the same moment",
+    "description": "When auto-assign and a dispatcher override hit the same load within a second of each other, both succeed and two drivers get the same assignment. Seen twice in the Nairobi pilot this week.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["bug", "dispatch", "auto-assign"],
+    "createdOrder": 835,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S04-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: on staging, trigger auto-assign for a load and click Assign Manually within 1 second.\nExpected: one assignment, the other rejected. Actual: both truck A and truck B got the assignment. 4 of 10 tries. Build 0.9.4."
+      },
+      {
+        "seedCommentId": "H-DISP-S04-C2",
+        "author": "Brian Otieno",
+        "body": "no lock on the load row. adding a version check, second writer loses and the dispatcher sees 'already assigned'"
+      },
+      {
+        "seedCommentId": "H-DISP-S04-C3",
+        "author": "Tomás Herrera",
+        "body": "Retested 30 tries, never more than one assignment. Dispatcher message shows correctly. Build 0.9.6, closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S05",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Driver hours tracker and hard block (10 hours in rolling 24)",
+    "description": "Implement the driver hours rule from RFC-02.\n\n- track driving time per driver from trip start/end and location pings\n- when assigning, add the estimated driving time of the new trip (from the routing service) to the driver's last 24 hours\n- if the total would be over 10 hours the driver is not a candidate\n- no override flag, no warning-only mode\n\nThe 4.5 hour rest reminder is advisory and lives in the driver app.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["safety", "driver-hours", "rfc-02"],
+    "createdOrder": 853,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S05-C1",
+        "author": "Brian Otieno",
+        "body": "blocking happens in the assignment service. no override flag on purpose, the rfc says none"
+      },
+      {
+        "seedCommentId": "H-DISP-S05-C2",
+        "author": "Amina Hassan",
+        "body": "Driver app side: the 4.5 hour rest reminder is a notification only, with a 'got it' button. No lock-out, to be precise, because the lock is on the server."
+      },
+      {
+        "seedCommentId": "H-DISP-S05-C3",
+        "author": "Priya Raghavan",
+        "body": "FYI finance modelled the long Mombasa-Kampala runs on 12 hours of driving, so I assumed the limit was 12 for those. Can we make it configurable per route?"
+      },
+      {
+        "seedCommentId": "H-DISP-S05-C4",
+        "author": "Brian Otieno",
+        "body": "10. rfc section 3. no route exceptions"
+      },
+      {
+        "seedCommentId": "H-DISP-S05-C5",
+        "author": "Tomás Herrera",
+        "body": "Steps: seed a driver with 9h20 of driving in the last 24h, then assign a 1h30 trip.\nExpected: blocked. Actual: blocked, driver not listed as a candidate. Staging build 1.0.1."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S06",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Late cancellation fee: 15% of freight within 2 hours of pickup",
+    "description": "Per the 14 Jan ops sync: when a shipper cancels within 2 hours of the pickup time the shipper is charged 15% of the freight and the amount is paid to the driver as compensation.\n\nAC:\n- fee calculated at cancellation time and shown to the shipper before they confirm\n- charged from escrow, remainder refunded\n- driver sees the compensation on their next payout",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["cancellations", "fees"],
+    "createdOrder": 982,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S06-C1",
+        "author": "Priya Raghavan",
+        "body": "FYI the pricing sheet I have says 10% for late cancellations, so I will use 10% in the invoice template unless someone tells me otherwise."
+      },
+      {
+        "seedCommentId": "H-DISP-S06-C2",
+        "author": "Wanjiru Kamau",
+        "body": "It is 15% per the 14 Jan notes. Priya pls fix the sheet."
+      },
+      {
+        "seedCommentId": "H-DISP-S06-C3",
+        "author": "Priya Raghavan",
+        "body": "Corrected the sheet to 15%. Noted, thanks."
+      },
+      {
+        "seedCommentId": "H-DISP-S06-C4",
+        "author": "Lena Fischer",
+        "body": "Cancel screen copy: 'If you cancel within 2 hours of pickup, 15% of the freight goes to the driver.' Figma link to follow"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S07",
+    "project": "DISP",
+    "type": "Task",
+    "summary": "Remove 24h auto-cancel timer on accepted loads",
+    "description": "A legacy job cancels any ACCEPTED load that has no AT_PICKUP scan 24 hours after acceptance (see the load lifecycle runbook, known behaviour).\n\nRemove the job. Loads that sit in ACCEPTED with no pickup scan will instead raise a dispatcher alert at 12 hours, and the dispatcher decides what to do.\n\nAC:\n- no code path cancels a load automatically once a driver has accepted\n- alert at 12 hours shows in the dispatcher board\n- existing ACCEPTED loads are untouched when the job is removed",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["cancellations", "cleanup", "dispatch"],
+    "createdOrder": 1344,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S07-C1",
+        "author": "Brian Otieno",
+        "body": "runbook says we never auto cancel after accept so this timer is really a bug. removing the cron, adding the dispatcher alert at 12h"
+      },
+      {
+        "seedCommentId": "H-DISP-S07-C2",
+        "author": "Kevin Mutua",
+        "body": "Sorry if this was covered, what happens to the 4 loads that are sitting in ACCEPTED right now? Do they get cancelled when the job is deleted?"
+      },
+      {
+        "seedCommentId": "H-DISP-S07-C3",
+        "author": "Brian Otieno",
+        "body": "no. nothing gets cancelled, they stay accepted and show up in the alert list"
+      },
+      {
+        "seedCommentId": "H-DISP-S07-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: accept a load on staging, leave it with no pickup scan, time-shift 25 hours.\nExpected: still ACCEPTED, alert raised at 12h. Actual: matches. Staging build 2.0.3."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S08",
+    "project": "DISP",
+    "type": "Bug",
+    "summary": "Pickup window shows UTC (3 hours behind) on shipper web",
+    "description": "A shipper posts a load with a pickup window of 14:00-16:00 and then sees 11:00-13:00 on the load details page in the web app. The driver app shows the right time.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "shipper-web", "timezone"],
+    "createdOrder": 1603,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S08-C1",
+        "author": "Tomás Herrera",
+        "body": "Steps: post a load with pickup 14:00-16:00 EAT, open the details page.\nExpected: 14:00-16:00. Actual: 11:00-13:00. Chrome 125, web build 1.8.0. Driver app on Redmi 9A shows 14:00-16:00."
+      },
+      {
+        "seedCommentId": "H-DISP-S08-C2",
+        "author": "Brian Otieno",
+        "body": "web formats from the raw utc string, never converts. one line fix"
+      },
+      {
+        "seedCommentId": "H-DISP-S08-C3",
+        "author": "Lena Fischer",
+        "body": "Also FYI, decision from standup: the sprint demo moves to Thursdays at 4pm from Fridays."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S09",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Offer-to-top-3 dispatch with 4-minute accept window",
+    "description": "Per the 18 Jun dispatch review. Replace auto-assign with offers.\n\n- rank available trucks within 25 km\n- offer the load to the top 3 at the same time\n- first driver to accept wins, the other offers are withdrawn\n- offers expire after 4 minutes, then the next 3 are offered\n- after 2 rounds the load goes to the dispatcher queue (15 minute SLA)\n- the 10 hour driver hours check runs before an offer is sent\n\nRanking weights are not agreed yet. Use rating, then distance, as a placeholder. Cutover for all regions: 6 Jul.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["dispatch", "offers", "cutover"],
+    "createdOrder": 1731,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S09-C1",
+        "author": "Brian Otieno",
+        "body": "offer flow is on staging. ranking is rating then distance as a placeholder until the weights are agreed"
+      },
+      {
+        "seedCommentId": "H-DISP-S09-C2",
+        "author": "Lena Fischer",
+        "body": "Offer card is designed: big accept button, countdown ring. Which sound for a new offer is not decided, I will test two options with drivers. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-DISP-S09-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Ranking weights: decision pending, Brian and Lena to propose before the 16 Jul review. For the cutover we use the placeholder."
+      },
+      {
+        "seedCommentId": "H-DISP-S09-C4",
+        "author": "Tomás Herrera",
+        "body": "Steps: post a load with 6 trucks in range and let nobody accept.\nExpected: round 2 after 4 min, dispatcher queue after round 2. Actual: round 2 at 4:00, queue at 8:00. Build 2.2.1. On Redmi 9A with throttled 3G the offer card shows 3-5 s late."
+      },
+      {
+        "seedCommentId": "H-DISP-S09-C5",
+        "author": "Brian Otieno",
+        "body": "3g delay is the push delivery not us. cutover done 6 jul, all regions"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S10",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Multi-drop loads (up to 4 stops)",
+    "description": "FMCG shippers send one truck to several towns on a run (for example Nairobi - Nakuru - Kisumu - Kakamega). Today they post 3-4 separate loads and hope the same driver gets them.\n\nAllow one load with up to 4 delivery stops in a fixed sequence.\n\nAC:\n- shipper adds stops with weight per stop\n- driver app shows the next stop and captures a POD photo at each stop\n- load moves to DELIVERED after the last stop\n- payout is unchanged: one payout for the load, after the final POD is verified\n\nPlanned for Sprint 17 (starts 10 Aug).",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["multi-drop", "dispatch", "sprint-17"],
+    "createdOrder": 1952,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S10-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Putting this in Sprint 17. Three shippers asked for it this month. @Amina @Lena pls look at the driver flow."
+      },
+      {
+        "seedCommentId": "H-DISP-S10-C2",
+        "author": "Amina Hassan",
+        "body": "Per-stop POD capture is straightforward in the app. My worry is the driver experience: on a 4-stop trip from Nairobi to Kakamega the last POD can be 4-5 days after the first drop, and the driver is not paid for any of it until then."
+      },
+      {
+        "seedCommentId": "H-DISP-S10-C3",
+        "author": "Lena Fischer",
+        "body": "From the driver's side a progress strip at the top (stop 2 of 4) would help a lot. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-DISP-S10-C4",
+        "author": "Brian Otieno",
+        "body": "backend is a stops table plus sequence. one sprint. payout stays as is, one load one payout"
+      },
+      {
+        "seedCommentId": "H-DISP-S10-C5",
+        "author": "Tomás Herrera",
+        "body": "Question: is the weight limit per stop or only for the whole load? I will test both unless told otherwise."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S11",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Dispatcher override for the driver-hours block on perishable loads",
+    "description": "Raised by dispatch ops (Grace, dispatch supervisor).\n\nIn peak season the flower exporters to JKIA have 04:00 cargo cut-offs and fresh produce spoils quickly. Several times the only truck near the pickup was blocked because it was under an hour over the 10 hour limit, and the load missed the flight. A missed flight costs the shipper about KSh 150,000 per load.\n\nProposal: let a dispatcher override the driver-hours block for loads tagged 'perishable'. The dispatcher must pick a reason code, the override is logged, and the driver sees a rest reminder.\n\nAC:\n- override button only on perishable loads\n- reason code required (flight cut-off, spoilage risk, other)\n- every override is logged with dispatcher and driver",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["perishables", "driver-hours", "dispatch"],
+    "createdOrder": 2233,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S11-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Flower season starts in October and the exporters are already asking. These are about 2% of loads but they carry the highest freight."
+      },
+      {
+        "seedCommentId": "H-DISP-S11-C2",
+        "author": "Brian Otieno",
+        "body": "easy. override flag plus reason code on the assignment call, 2 days. the logging already exists"
+      },
+      {
+        "seedCommentId": "H-DISP-S11-C3",
+        "author": "Lena Fischer",
+        "body": "Dispatcher modal: reason dropdown (flight cut-off, spoilage risk, other) and a free text field. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-DISP-S11-C4",
+        "author": "Wanjiru Kamau",
+        "body": "Ok, let's plan it for Sprint 18, ahead of the peak. Sawa?"
+      },
+      {
+        "seedCommentId": "H-DISP-S11-C5",
+        "author": "Tomás Herrera",
+        "body": "Question: should the override also skip the rest reminder in the driver app, or only the assignment block? I will write both cases."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S12",
+    "project": "DISP",
+    "type": "Task",
+    "summary": "Widen auto-assign radius to 40 km for Western Kenya",
+    "description": "Western Kenya (Kisumu, Kakamega, Bungoma) has very few trucks and loads sit unassigned for hours.\n\nThe matching rule from the 14 Jan ops sync is auto-assign the nearest available truck within 25 km of pickup. For the Western region raise the radius to 40 km using the per-region setting we added in March. Other regions stay at 25 km.\n\nAC:\n- Western radius set to 40 km\n- other regions unchanged\n- change is logged",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["dispatch", "auto-assign", "western-kenya"],
+    "createdOrder": 2371,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S12-C1",
+        "author": "Kevin Mutua",
+        "body": "Happy to pick this up. Per the Jan agreement the radius is 25 km and the region setting already exists, so it should just be a config change for Western to 40. Sorry if I am missing anything."
+      },
+      {
+        "seedCommentId": "H-DISP-S12-C2",
+        "author": "Brian Otieno",
+        "body": "config only yeah. wacha it until after the sprint"
+      },
+      {
+        "seedCommentId": "H-DISP-S12-C3",
+        "author": "Tomás Herrera",
+        "body": "I can test on staging with the Kisumu test trucks once the config is in. I will need 3 trucks parked 30-40 km from the pickup."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S13",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Backhaul (return load) suggestions for drivers",
+    "description": "Empty return trips are the biggest cost for drivers, especially after a long delivery like Kisumu back to Nairobi. We should consider suggesting a return load when a driver delivers far from home. Nothing scoped, this ticket is to collect ideas.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["backhaul", "ideas", "driver-experience"],
+    "createdOrder": 2512,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S13-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Ideas so far (not decisions):\n1) suggest loads within 50 km of the drop-off\n2) a 'going home' toggle in the driver app\n3) discount the platform fee on backhauls\n4) pair it with multi-drop\n5) ask shippers to flag return loads"
+      },
+      {
+        "seedCommentId": "H-DISP-S13-C2",
+        "author": "Brian Otieno",
+        "body": "needs the offer flow and a driver home base first. not now"
+      },
+      {
+        "seedCommentId": "H-DISP-S13-C3",
+        "author": "Wanjiru Kamau",
+        "body": "Agreed. No decision on any of these, leaving it in the backlog."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "H-DISP-S14",
+    "project": "DISP",
+    "type": "Story",
+    "summary": "Split IN_TRANSIT into ON_ROAD, AT_WEIGHBRIDGE and AT_BORDER",
+    "description": "Ops and shippers cannot see where a truck is stuck. Border waits at Malaba and Busia of 2-3 days and weighbridge queues all show as IN_TRANSIT.\n\nReplace IN_TRANSIT with three statuses set by the driver (or the dispatcher on their behalf):\n- ON_ROAD\n- AT_WEIGHBRIDGE\n- AT_BORDER\n\nIN_TRANSIT will no longer be set on any load after the change. Existing IN_TRANSIT loads are migrated to ON_ROAD.\n\nAC:\n- driver app has 3 status buttons during a trip\n- shipper web shows the new statuses with colour chips\n- migration of open loads on release day\n\nPlanned for Sprint 20 (starts 19 Oct).",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["statuses", "border", "sprint-20"],
+    "createdOrder": 2784,
+    "comments": [
+      {
+        "seedCommentId": "H-DISP-S14-C1",
+        "author": "Wanjiru Kamau",
+        "body": "Planning this for Sprint 20. Ops say border waits are invisible to shippers today and they keep calling us."
+      },
+      {
+        "seedCommentId": "H-DISP-S14-C2",
+        "author": "Brian Otieno",
+        "body": "migration maps old IN_TRANSIT rows to ON_ROAD. driver app and shipper web updated, thats all i think"
+      },
+      {
+        "seedCommentId": "H-DISP-S14-C3",
+        "author": "Lena Fischer",
+        "body": "Status chips: ON_ROAD blue, AT_WEIGHBRIDGE amber, AT_BORDER orange. Figma link to follow"
+      },
+      {
+        "seedCommentId": "H-DISP-S14-C4",
+        "author": "Tomás Herrera",
+        "body": "I will cover switching between all three states and what the old loads look like after the migration."
+      }
+    ],
+    "links": []
+  }
+]

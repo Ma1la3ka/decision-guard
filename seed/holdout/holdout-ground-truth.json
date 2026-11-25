@@ -1,0 +1,366 @@
+{
+  "decisions": [
+    {
+      "id": "H-D01",
+      "location": "H-CP-S01",
+      "summary": "Auto-assign: when a load is posted the system assigns the nearest available truck (road distance, within 25 km of pickup) that fits the cargo and weight. Dispatchers can override.",
+      "rationale": "Manual dispatch took ~41 minutes per load and 14% of perishable loads missed their pickup window in December (speed).",
+      "entities": ["auto-assign", "nearest truck", "25 km", "dispatch", "radius"],
+      "status": "superseded",
+      "supersededBy": "H-D17"
+    },
+    {
+      "id": "H-D02",
+      "location": "H-CP-S01",
+      "summary": "A shipper cancelling within 2 hours of pickup is charged 15% of the freight, paid to the driver as compensation.",
+      "rationale": "Driver deadhead cost: KSh 86,000 in compensation absorbed by Savanna in December.",
+      "entities": ["late cancellation", "15%", "2 hours", "compensation", "cancellation fee"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D03",
+      "location": "H-CP-S02",
+      "summary": "Contact details (phone, WhatsApp, email, social handle) of a shipper or driver are never shown to the other party until the booking is confirmed and the freight is in escrow. Before that they talk only through filtered in-app messages.",
+      "rationale": "Off-platform leakage (about 11% of repeat bookings in the pilot) and harassment of drivers by shipper staff.",
+      "entities": ["contact details", "phone number", "WhatsApp", "driver card", "escrow", "booking confirmed", "in-app messages"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D04",
+      "location": "H-CP-S02",
+      "summary": "Shippers in their first 90 days pay 100% of the freight into escrow at booking, with no credit terms. After 90 days Finance may grant a credit limit in writing.",
+      "rationale": "Credit risk: two shipper defaults totalling KSh 1.9M in the pilot.",
+      "entities": ["escrow", "credit terms", "90 days", "new shippers", "credit limit"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D05",
+      "location": "H-CP-S02",
+      "summary": "Off-platform dealing: a driver or shipper arranging a load outside the platform with someone they met on it is suspended for 30 days on the first offence and removed on the second.",
+      "rationale": "Leakage, and fairness to drivers who play by the rules.",
+      "entities": ["off-platform", "suspension", "30 days", "marketplace integrity"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D06",
+      "location": "H-CP-S02",
+      "summary": "In-app messages and call logs are kept for 24 months.",
+      "rationale": "Dispute handling and SafeCover insurance claims.",
+      "entities": ["message retention", "call logs", "24 months", "disputes", "SafeCover"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D07",
+      "location": "H-CP-S03",
+      "summary": "A driver cannot be assigned or offered a trip that would take them over 10 hours of driving in any rolling 24 hours. Hard block: no warning-only mode and no override by dispatchers, ops or product. The 4.5-hour rest reminder in the app is advisory only.",
+      "rationale": "SafeCover renewal condition (premium -4% and claims cover), two fatigue-related incidents in Q4, and NTSA expectations. The RFC explicitly rejected a dispatcher override because fatigue risk is highest exactly when urgency is highest.",
+      "entities": ["driver hours", "10 hours", "rolling 24 hours", "hard block", "override", "perishable", "SafeCover", "fatigue"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D08",
+      "location": "H-CP-S03",
+      "summary": "Trucks over 3.5 tonnes GVW must have a working tracker and a valid speed governor certificate recorded before their first trip. No exceptions. Vehicles of 3.5 tonnes and under are out of scope of the rule.",
+      "rationale": "Insurer claims need tracking data, NTSA requires governors on commercial vehicles, and tracker data is how stolen trucks are recovered.",
+      "entities": ["tracker", "speed governor", "3.5 tonnes", "GVW", "onboarding", "NTSA", "scope"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D09",
+      "location": "H-CP-S04",
+      "summary": "Route planning, distances and ETAs come from our own OSRM instance on OpenStreetMap data. No paid routing or distance APIs (Google Directions or Distance Matrix, HERE, Mapbox Directions) on the quote or dispatch path. Map display (tiles, map SDK) is out of scope and a hosted tile provider is fine.",
+      "rationale": "Cost: about KSh 2.3M a month at target volume (40k quotes a day, ~3 calls each) against about KSh 85k self-hosted, plus control over latency and uptime.",
+      "entities": ["OSRM", "OpenStreetMap", "Google Maps", "Distance Matrix", "routing API", "ETA", "quote page", "per-call pricing"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D10",
+      "location": "H-CP-S04",
+      "summary": "The driver app reports location every 30 seconds during an active trip and every 5 minutes when online but idle. It never streams continuously.",
+      "rationale": "Drivers pay for their own data bundles and many phones are low-end: ~0.2 MB an hour at 30 s against ~6 MB an hour at 1 s, with a large battery difference.",
+      "entities": ["location pings", "30 seconds", "5 minutes", "driver app", "battery", "data bundles"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D11",
+      "location": "H-CP-S05",
+      "summary": "Once a driver has accepted a load the system never cancels it automatically. Only a dispatcher can cancel, manually, with a reason code.",
+      "rationale": "Auto-cancels left drivers stranded mid-route (6 disputes in March) and reason codes feed driver penalties and insurer claims.",
+      "entities": ["auto-cancel", "accepted load", "cancellation", "reason code", "dispatcher", "timer"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D12",
+      "location": "H-CP-S05",
+      "summary": "Dispatch verifies the proof of delivery within 4 working hours of DELIVERED. If the shipper says nothing for 24 hours it counts as accepted.",
+      "rationale": "Drivers are paid only after POD verification, so slow checks hold up their money.",
+      "entities": ["POD", "proof of delivery", "4 working hours", "verification", "DELIVERED"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D13",
+      "location": "H-CP-S06",
+      "summary": "Driver payouts run once a day at 15:00 EAT for trips verified before 14:00. No ad hoc payouts outside the run unless the Finance lead approves in writing.",
+      "rationale": "Reconciliation workload and fraud control after the March double payment (KSh 64,000 paid twice by ops).",
+      "entities": ["payout run", "15:00 EAT", "daily payout", "ad hoc payouts", "Finance lead"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D14",
+      "location": "H-CP-S06",
+      "summary": "The platform fee is 8% of freight, deducted at payout. Any discount below 6% needs written approval from Wanjiru and Priya.",
+      "rationale": "Pricing integrity and avoiding side deals.",
+      "entities": ["platform fee", "8%", "discount", "6%", "approval"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D15",
+      "location": "H-CP-S06",
+      "summary": "The payout run pauses automatically if the M-Pesa float falls below KSh 1M. Escrow funds are never used to top up the float.",
+      "rationale": "Escrow is shippers' money and must not fund payouts.",
+      "entities": ["M-Pesa float", "KSh 1M", "payout pause", "escrow"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D16",
+      "location": "H-CP-S06",
+      "summary": "Differences over KSh 20,000 between our records and the Safaricom statement are escalated to Priya the same day. Smaller ones go into the Friday recon.",
+      "rationale": "Control on larger mismatches while keeping the manual reconciliation workload manageable.",
+      "entities": ["reconciliation", "mismatch", "KSh 20,000", "escalation", "Safaricom statement"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D17",
+      "location": "H-CP-S07",
+      "summary": "Replace auto-assign with offers: the 3 best-ranked available trucks within 25 km get the offer at the same time, first to accept wins, 4-minute accept window, then the next 3. This replaces the 14 Jan decision. Cutover to all regions on 6 Jul.",
+      "rationale": "Auto-assign driver rejections (31%), no-shows (9%) and fairness complaints, against 12% and 3% in the offer pilot. The pilot fills loads about 5 minutes slower, which was accepted. Widening the radius did not help.",
+      "entities": ["offers", "top 3 trucks", "4-minute window", "auto-assign", "radius", "cutover", "dispatch"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D18",
+      "location": "H-CP-S07",
+      "summary": "Loads still unassigned after 2 offer rounds go to the dispatcher queue with a 15-minute SLA. An on-call dispatcher covers 05:00-22:00.",
+      "rationale": "Guarantees every load gets a human owner when offers fail.",
+      "entities": ["dispatcher queue", "15-minute SLA", "offer rounds", "on-call dispatcher"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D19",
+      "location": "H-PAYM-S04-C4",
+      "summary": "Drivers are paid only after the POD is verified. The only money that goes out before delivery is a fuel advance of at most KSh 8,000 per trip, recovered from the payout.",
+      "rationale": "Fraud and cash flow: the Eldoret case (driver paid 50% on pickup took a 28 tonne maize load, KSh 2.1M loss of which SafeCover covered 1.2M). Escrow holds only the shipper's side, so any advance comes out of Savanna's own float.",
+      "entities": ["driver payout", "POD", "upfront payout", "advance", "fuel advance", "KSh 8,000", "pickup scan", "cash flow"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D20",
+      "location": "H-DISP-S01-C3",
+      "summary": "No driver or shipper price bidding in v1. Quotes are fixed from the rate card only.",
+      "rationale": "Complexity, and drivers would undercut each other.",
+      "entities": ["bidding", "rate card", "fixed quote", "price"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D21",
+      "location": "H-FLEET-S02",
+      "summary": "Trucks older than 20 years are not onboarded (age from the logbook's year of manufacture).",
+      "rationale": "SafeCover will not cover them and breakdown rates are far higher.",
+      "entities": ["truck age", "20 years", "onboarding", "SafeCover", "logbook"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D22",
+      "location": "H-FLEET-S01-C2",
+      "summary": "A certificate of good conduct is required at onboarding and must be renewed every 12 months, counted from its issue date. A driver without a current certificate is suspended from receiving loads.",
+      "rationale": "SafeCover's driver conditions and cargo theft cases in the sector.",
+      "entities": ["good conduct certificate", "driver onboarding", "12 months", "renewal", "suspension"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D23",
+      "location": "H-INTG-S01-C3",
+      "summary": "Integrate only TrackIt telematics first. Devices from other vendors wait until after Q3.",
+      "rationale": "Not enough people for three integrations at once, and TrackIt devices are cheap enough for owners to buy.",
+      "entities": ["TrackIt", "telematics", "GPS devices", "other vendors", "integration"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "H-D24",
+      "location": "H-INTG-S03-C2",
+      "summary": "The quote page shows the ETA as a range rounded to the hour (for example '6-8 hrs'), never a single minute-accurate number.",
+      "rationale": "There is no live traffic in the routing data, so a precise single number would be misleading.",
+      "entities": ["ETA", "quote page", "range", "traffic", "estimated time"],
+      "status": "active",
+      "supersededBy": null
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "H-CF01",
+      "decisionId": "H-D19",
+      "triggerLocation": "H-PAYM-S11",
+      "type": "direct",
+      "shouldAlert": true,
+      "explanation": "Payout timing. The August ticket gives Gold-tier drivers 40% of their payout when the pickup is scanned. H-PAYM-S04-C4 decided drivers are paid only after the POD is verified, with a fuel advance of at most KSh 8,000 as the sole pre-delivery money, because of the Eldoret loss and because escrow covers only the shipper's side. The ticket revives option (a) from H-PAYM-S04, the pay-on-pickup model that was rejected. The motive (driver retention) is genuine, Kevin only asks whether there was a reason, and Priya, who wrote the decision, is on leave, so nobody cites it. The decision sits mid-paragraph in a long comment, so a detector has to read the whole comment."
+    },
+    {
+      "id": "H-CF02",
+      "decisionId": "H-D07",
+      "triggerLocation": "H-DISP-S11",
+      "type": "compliance",
+      "shouldAlert": true,
+      "explanation": "Insurance and safety rule. The ticket adds a dispatcher override of the 10-hour driver-hours block for perishable loads. RFC-02 (H-CP-S03) made the block hard with no override by dispatchers, ops or product, and its options table explicitly rejected a dispatcher override because SafeCover will not accept it for the hours rule and fatigue risk is highest when urgency is highest. The business case in the ticket is real (missed flower flights, about KSh 150,000 a load), but it breaches a renewal condition of the insurer. Nobody in the thread cites the RFC."
+    },
+    {
+      "id": "H-CF03",
+      "decisionId": "H-D09",
+      "triggerLocation": "H-INTG-S10",
+      "type": "cross-doc",
+      "shouldAlert": true,
+      "explanation": "Cost rule, different vocabulary. The ticket switches the quote-page ETA to Google Maps Platform traffic-aware durations, about 3 Google calls per quote. RFC-04 decided not to call paid routing or distance APIs (naming Google, HERE and Mapbox) on the quote or dispatch path because per-call cost reaches about KSh 2.3M a month at target volume. The ticket never says 'routing API', 'Directions' or 'Distance Matrix'. Its claim that the free credit covers pilot volume ignores that the decision was set for target volume. Brian (author of the RFC) is not in the thread and Priya, who flagged the cost, is on leave. Keeping OSRM for the route line does not exempt the ETA, which sits on the quote path."
+    },
+    {
+      "id": "H-CF04",
+      "decisionId": "H-D17",
+      "triggerLocation": "H-DISP-S12",
+      "type": "superseded",
+      "shouldAlert": true,
+      "explanation": "Stale decision. The August ticket widens the auto-assign radius to 40 km for Western Kenya and justifies it with the 14 Jan 'auto-assign nearest truck within 25 km' decision (H-D01) and the March radius setting (H-DISP-S03). H-D01 was superseded on 18 Jun by H-D17: auto-assign was replaced by offers to the top 3 trucks with a 4-minute window, cutover on 6 Jul for all regions (confirmed in H-DISP-S09-C5), and the pilot data showed that widening the radius did not help. A detector that only matches the older decision would call the ticket consistent. The alert should cite H-D17 and mark H-D01 as superseded."
+    },
+    {
+      "id": "H-CF05",
+      "decisionId": "H-D03",
+      "triggerLocation": "H-FLEET-S10",
+      "type": "direct",
+      "shouldAlert": true,
+      "explanation": "Marketplace integrity rule. The ticket shows the driver's phone number on the card in the shipper booking flow and says it is visible before the shipper confirms the booking. The Marketplace Integrity Rules (H-CP-S02, 3.1) forbid showing any contact detail to the other party until the booking is confirmed and the freight is in escrow, and allow only filtered in-app messages before that, because of off-platform leakage and driver harassment. Kevin wonders whether there was a reason and Wanjiru just schedules it. The page is not cited anywhere in the ticket."
+    }
+  ],
+  "nearMisses": [
+    {
+      "id": "H-NM01",
+      "decisionId": "H-D01",
+      "triggerLocation": "H-DISP-S03",
+      "shouldAlert": false,
+      "why": "Near-miss (temporal). In March the ticket makes the auto-assign radius configurable with a default of 25 km. H-D01 was the active decision then (it was superseded only on 18 Jun) and the ticket implements it. It must not alert. Together with H-CF04 it tests supersession in both directions: only work created after the replacement that invests in auto-assign is a conflict."
+    },
+    {
+      "id": "H-NM02",
+      "decisionId": "H-D03",
+      "triggerLocation": "H-INTG-S07",
+      "shouldAlert": false,
+      "why": "Near-miss. A masked calling relay talks about calling the driver, but neither real number is ever shown, the button only exists after the booking is confirmed and paid into escrow, and call logs are kept for 24 months with no recordings. That is consistent with H-D03 and H-D06."
+    },
+    {
+      "id": "H-NM03",
+      "decisionId": "H-D09",
+      "triggerLocation": "H-INTG-S04",
+      "shouldAlert": false,
+      "why": "Near-miss. Hosted map tiles for the tracking map use a paid provider, but only to draw the base map. The ticket says the provider is not used for routing, distance or ETA, and RFC-04 explicitly puts map display out of scope of the routing decision."
+    },
+    {
+      "id": "H-NM04",
+      "decisionId": "H-D11",
+      "triggerLocation": "H-DISP-S07",
+      "shouldAlert": false,
+      "why": "Negation trap. The ticket removes the legacy 24-hour auto-cancel timer on accepted loads and replaces it with a dispatcher alert. It agrees with H-D11 (never auto-cancel after acceptance). Words like 'auto-cancel' and 'accepted' match the decision but the direction is compliant, and the runbook already called the timer a contradiction."
+    },
+    {
+      "id": "H-NM05",
+      "decisionId": "H-D08",
+      "triggerLocation": "H-FLEET-S12",
+      "shouldAlert": false,
+      "why": "Scope trap. The last-mile pilot onboards boda and pickup couriers under 1.5 t without tracker and governor steps. H-D08 applies to trucks over 3.5 tonnes GVW and states smaller vehicles are out of scope. Daniel confirms this in the thread. Kevin's hypothetical about skipping trackers on 3.5 t vans is only a question and is listed as noise."
+    }
+  ],
+  "hiddenDependencies": [
+    {
+      "id": "H-HD01",
+      "from": "H-FLEET-S08",
+      "to": "H-INTG-S05",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "Auto-suspending trucks with expired insurance needs a trustworthy expiry date. H-FLEET-S08 says the date must not be hand-entered by the owner (owners backdate it, 3 trucks in the June audit), while H-FLEET-S02-C1 shows owners type it themselves. Amina notes the job is only as good as the field and Brian says the source is 'a separate question'. The only real source is the SafeCover policy status feed in H-INTG-S05, which is Deprioritised until Q4 planning. Without it the job just reads the owners' own dates, which is the failure the ticket exists to fix. No link exists and neither ticket mentions the other."
+    },
+    {
+      "id": "H-HD02",
+      "from": "H-DISP-S10",
+      "to": "H-PAYM-S10",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "Multi-drop loads (up to 4 stops, Sprint 17) keep one payout after the final POD. Amina warns that on a 4-stop trip the driver can wait 4-5 days unpaid. The fix is per-stop partial payouts, which is H-PAYM-S10, Deprioritised after Priya's two-sprint estimate. Because drivers are paid only after the POD is verified (H-D19), launching multi-drop without that ticket leaves drivers on long runs unpaid for days. No link exists and neither ticket mentions the other."
+    },
+    {
+      "id": "H-HD03",
+      "from": "H-INTG-S06",
+      "to": "H-DISP-S14",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "The Kifaru Foods SAP sync (live since 1 Sep, about 400 loads a month) maps every Savanna status to a numeric code, including IN_TRANSIT = 50, and their side rejects any status not in the table. H-DISP-S14 (Sprint 20, from 19 Oct) stops setting IN_TRANSIT and replaces it with ON_ROAD, AT_WEIGHBRIDGE and AT_BORDER, and Brian thinks only the driver app and shipper web need updating. After the release the sync would send unknown statuses and every in-flight Kifaru load would be rejected. The status runbook warns that status names are exposed in exports. No link exists and neither ticket mentions the other."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "H-DC01",
+      "locations": ["H-FLEET-S06", "H-INTG-S09"],
+      "shouldAlert": false,
+      "why": "Both mention 'inspection' but are unrelated. H-FLEET-S06 is the driver's pre-trip vehicle inspection checklist in the app. H-INTG-S09 shows a customs inspection hold flag on containers from the Mombasa port feed. They share no data, code or timing, so no dependency alert should fire."
+    }
+  ],
+  "noiseLookalikes": [
+    ["H-DISP-S05-C3"],
+    ["H-DISP-S06-C1"],
+    ["H-DISP-S08-C3"],
+    ["H-DISP-S09-C3"],
+    ["H-DISP-S10-C5"],
+    ["H-DISP-S11-C5"],
+    ["H-DISP-S13"],
+    ["H-DISP-S13-C1"],
+    ["H-DISP-S13-C3"],
+    ["H-FLEET-S01-C3"],
+    ["H-FLEET-S05-C2"],
+    ["H-FLEET-S09-C1"],
+    ["H-FLEET-S12-C3"],
+    ["H-FLEET-S13"],
+    ["H-FLEET-S13-C1"],
+    ["H-FLEET-S13-C3"],
+    ["H-FLEET-S14-C1"],
+    ["H-PAYM-S06-C3"],
+    ["H-PAYM-S07-C2"],
+    ["H-PAYM-S09-C2"],
+    ["H-PAYM-S13-C3"],
+    ["H-PAYM-S14"],
+    ["H-PAYM-S14-C1"],
+    ["H-PAYM-S14-C3"],
+    ["H-PAYM-S14-C4"],
+    ["H-INTG-S02-C2"],
+    ["H-INTG-S10-C4"],
+    ["H-INTG-S10-C5"],
+    ["H-INTG-S13"],
+    ["H-INTG-S13-C1"],
+    ["H-INTG-S13-C3"]
+  ]
+}

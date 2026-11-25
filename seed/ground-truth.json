@@ -1,0 +1,419 @@
+{
+  "decisions": [
+    {
+      "id": "D01",
+      "location": "CP-S01",
+      "summary": "Use VerifyNG as the KYC provider for BVN and NIN verification.",
+      "rationale": "Cheaper (₦45 vs ₦62 per check) and integrable within one sprint. IdentityHub's wider country coverage is irrelevant until expansion outside Nigeria.",
+      "entities": ["VerifyNG", "IdentityHub", "BVN", "NIN", "KYC provider"],
+      "status": "superseded",
+      "supersededBy": "D23"
+    },
+    {
+      "id": "D02",
+      "location": "CP-S01",
+      "summary": "Backend production deploys happen on Tuesdays and Thursdays only. No Friday deploys.",
+      "rationale": "The 19 Dec settlement incident was caused by a Friday evening deploy (uptime and stability).",
+      "entities": ["deploys", "release cadence", "Friday", "hotfix"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D03",
+      "location": "PAY-S01",
+      "summary": "No card payments in v1. Collections use bank transfer and virtual accounts only.",
+      "rationale": "Card fees (~1.4% + ₦100 per transaction), chargeback fraud on contributions and PCI scope are too costly and risky for the target margin.",
+      "entities": ["card payments", "virtual account", "bank transfer", "PCI", "chargebacks"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D04",
+      "location": "DATA-S01-C2",
+      "summary": "The analytics warehouse is a Postgres read replica in Lagos plus dbt. No BigQuery or Redshift.",
+      "rationale": "Cost (query-based pricing) and data residency.",
+      "entities": ["warehouse", "read replica", "dbt", "BigQuery", "Redshift"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D05",
+      "location": "PAY-S03-C2",
+      "summary": "CBN tiered KYC limits are enforced in code and breaching transactions are rejected. Tier 1: ₦50,000 per transaction, ₦300,000 per day, ₦300,000 max balance.",
+      "rationale": "Pre-audit finding. Exceeding tier limits is a reportable regulatory breach.",
+      "entities": ["KYC tiers", "Tier 1", "transaction limits", "CBN", "wallet balance cap"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D06",
+      "location": "CP-S02",
+      "summary": "All PII is stored and processed only in Nigerian-region hosting, including logs and caches. No PII in US or EU regions.",
+      "rationale": "NDPR cross-border transfer rules, audit finding, and the CBN expectation that customer financial data stays in-country.",
+      "entities": ["PII", "data residency", "NDPR", "Nigerian-region hosting", "email", "phone"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D07",
+      "location": "CP-S02",
+      "summary": "Analytics, crash, marketing and other third-party vendors receive hashed user IDs only. No email, phone, name, BVN/NIN or advertising ID joined to identity.",
+      "rationale": "Most vendors are hosted outside Nigeria. Hashed IDs and non-PII events mean no PII leaves the country.",
+      "entities": ["analytics vendors", "hashed user ID", "SDK", "email", "phone", "NDPR"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D08",
+      "location": "CP-S02",
+      "summary": "Backups of PII datastores stay in-country and are encrypted at rest (AES-256).",
+      "rationale": "A backup is still PII, so the residency rule applies to it.",
+      "entities": ["backups", "encryption", "AES-256", "PII", "residency"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D09",
+      "location": "CP-S02",
+      "summary": "Transaction and ledger records are retained for 7 years. Account deletion removes profile PII but not retained financial records.",
+      "rationale": "CBN record-keeping requirements and auditor expectations.",
+      "entities": ["retention", "7 years", "ledger records", "account deletion"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D10",
+      "location": "PAY-S04-C4",
+      "summary": "Postgres is the only datastore for ledger entries (anything recording money movement: contributions, payouts, fees, reversals). No MongoDB, no DynamoDB, no temporary second copy.",
+      "rationale": "ACID guarantees, double-entry constraints, and a tamper-evident trail expected by the auditors (pre-audit finding 4).",
+      "entities": ["ledger", "Postgres", "MongoDB", "ledger entries", "contribution events", "ACID"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D11",
+      "location": "AUTH-S03",
+      "summary": "Raw BVN and NIN are never stored. Keep only verification status, timestamp, provider reference, a salted hash, and the last 4 digits.",
+      "rationale": "A leak of raw BVNs is the worst case, and NDPR data minimisation.",
+      "entities": ["BVN", "NIN", "salted hash", "data minimisation", "PII"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D12",
+      "location": "CP-S03",
+      "summary": "No SMS OTP for login or session recovery. Login uses passkeys first, with an email magic link (single use, 10 min) as fallback.",
+      "rationale": "SMS cost at scale (~₦13M per month at 300k MAU) and SIM-swap fraud (2 of 9 reviewed Q4 fraud cases started with a SIM swap).",
+      "entities": ["SMS OTP", "login", "passkeys", "magic link", "SIM swap", "authentication"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D13",
+      "location": "CP-S03",
+      "summary": "Access sessions last 15 minutes. Refresh tokens (max 24h) only for attested devices. No refresh on flagged devices. No long-lived tokens (over 24h) for any client.",
+      "rationale": "Stolen-device and account-takeover risk is the main controllable fraud vector.",
+      "entities": ["session", "15 minutes", "refresh token", "flagged devices", "long-lived tokens", "device attestation"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D14",
+      "location": "PAY-S06-C2",
+      "summary": "Payment status reaches the app via webhook then push. No client polling of a status endpoint. The status endpoint stays internal.",
+      "rationale": "Processor rate limit of 60 requests per minute per key, and battery drain on low-end Android phones.",
+      "entities": ["payment status", "webhook", "polling", "push", "status endpoint", "rate limit"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D15",
+      "location": "CP-S04",
+      "summary": "New Android modules are written in Kotlin. Legacy Java modules stay as they are and can be patched in place. No new Java modules and no rewrite project.",
+      "rationale": "Maintainability, null-safety bugs and hiring. A rewrite is not worth the risk.",
+      "entities": ["Kotlin", "Java", "Android modules", "legacy modules", "legacy-receipts"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D16",
+      "location": "CP-S04",
+      "summary": "Never cache account balances on the device. Show balance only from a live API response held in memory and cleared on background.",
+      "rationale": "Stale balances caused wrong-amount disputes in beta, and exposure on lost or shared phones.",
+      "entities": ["balance", "cache", "device storage", "home screen"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D17",
+      "location": "CP-S04",
+      "summary": "No API keys or secrets in the app bundle. Tokens live in Keystore or Keychain only.",
+      "rationale": "Security review finding.",
+      "entities": ["secrets", "app bundle", "Keystore", "Keychain", "tokens"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D18",
+      "location": "CP-S04",
+      "summary": "New mobile flows ship behind remote-config feature flags with a kill switch.",
+      "rationale": "Roll back without waiting for app store review (speed and uptime).",
+      "entities": ["feature flags", "remote config", "kill switch", "rollout"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D19",
+      "location": "PAY-S07-C2",
+      "summary": "Money is stored and transported as integer kobo everywhere (database, API, events). No floats or decimals. Rounding only at display.",
+      "rationale": "Repeated rounding bugs from floating point sums.",
+      "entities": ["kobo", "integer amounts", "float", "decimal", "money"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D20",
+      "location": "AUTH-S08-C3",
+      "summary": "A device that cannot produce a valid attestation is treated as flagged (fail closed): no refresh token and re-authentication every 15 minutes.",
+      "rationale": "Unattested devices are the main account-takeover route and cannot be told apart from rooted ones. The UX cost is accepted.",
+      "entities": ["device attestation", "flagged device", "refresh token", "fail closed", "Play Integrity"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D21",
+      "location": "CP-S06",
+      "summary": "No same-day settlement for now. Payments after 18:00 WAT roll to the next business day batch.",
+      "rationale": "Same-day costs about 0.4% extra and reconciliation is still manual.",
+      "entities": ["settlement", "cutoff", "18:00 WAT", "same-day settlement", "reconciliation"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D22",
+      "location": "CP-S06",
+      "summary": "Reconciliation differences over ₦50,000 are escalated to the PM the same day. Smaller ones are batched into the Friday recon.",
+      "rationale": "Risk control on larger mismatches while keeping manual recon workload manageable.",
+      "entities": ["reconciliation", "mismatch", "₦50,000", "escalation"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D23",
+      "location": "CP-S07",
+      "summary": "Switch BVN/NIN verification to IdentityHub. This replaces the 12 Jan decision to use VerifyNG.",
+      "rationale": "VerifyNG uptime (3 outages in May, 97.8% measured vs 99.5% claimed, 6.1% BVN timeouts) hurt signup conversion. The extra ₦13 per check is accepted.",
+      "entities": ["IdentityHub", "VerifyNG", "BVN", "NIN", "KYC provider", "uptime"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D24",
+      "location": "CP-S07",
+      "summary": "No further work on the VerifyNG integration beyond keeping it alive until cutover (target 31 Jul). Sev1 patches only. Contract not renewed and VerifyNG code is removed in the August cleanup sprint.",
+      "rationale": "VerifyNG is being retired because of its uptime. Further investment in its integration is wasted.",
+      "entities": ["VerifyNG", "sunset", "cutover", "contract", "timeout handling"],
+      "status": "active",
+      "supersededBy": null
+    },
+    {
+      "id": "D25",
+      "location": "CP-S07",
+      "summary": "IdentityHub calls use a 3s timeout and one retry, then the user goes to the manual review queue. Signup is never blocked indefinitely on the KYC call.",
+      "rationale": "Protect signup conversion and uptime when the KYC provider is slow.",
+      "entities": ["IdentityHub", "timeout", "retry", "manual review queue", "circuit breaker"],
+      "status": "active",
+      "supersededBy": null
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "CF01",
+      "decisionId": "D12",
+      "triggerLocation": "AUTH-S13",
+      "type": "direct",
+      "shouldAlert": true,
+      "explanation": "Headline story S1. The August ticket proposes SMS OTP login for users without smartphones. RFC-003 (CP-S03, March) decided no SMS OTP for login because of SMS cost and SIM-swap fraud. The ticket argues the RFC 'left feature phone users open' and that the cost is small, but ignores the fraud reasoning. Nobody in the thread cites the decision."
+    },
+    {
+      "id": "CF02",
+      "decisionId": "D10",
+      "triggerLocation": "DATA-S11",
+      "type": "cross-doc",
+      "shouldAlert": true,
+      "explanation": "Story S2. DATA-S11 streams contribution events (member, group, amount in kobo, status, processor ref) into MongoDB 'for faster prototyping'. The PAY-S04 thread decided Postgres is the only store for ledger entries and defined them as anything recording money movement, including contributions, with no temporary second copy. The ticket never uses the word 'ledger', so the match needs cross-document reasoning."
+    },
+    {
+      "id": "CF03",
+      "decisionId": "D06",
+      "triggerLocation": "MOB-S13",
+      "type": "compliance",
+      "shouldAlert": true,
+      "explanation": "Story S3, SEVERITY HIGH. MOB-S13 adds the Mixpanel SDK in its US data center and identifies users by email and phone. CP-S02 requires all PII to be stored and processed only in Nigerian-region hosting. This entry and CF04 are the same trigger against the two halves of the NDPR page decision (residency and hashed IDs)."
+    },
+    {
+      "id": "CF04",
+      "decisionId": "D07",
+      "triggerLocation": "MOB-S13",
+      "type": "compliance",
+      "shouldAlert": true,
+      "explanation": "Story S3, SEVERITY HIGH. Same ticket as CF03. CP-S02 allows analytics vendors to receive hashed user IDs only, never email or phone. MOB-S13 uses email as the distinct id and phone as a property. Chidi's comment asking for raw events joined on email, instead of the hashed ID, adds to the violation."
+    },
+    {
+      "id": "CF05",
+      "decisionId": "D23",
+      "triggerLocation": "AUTH-S14",
+      "type": "superseded",
+      "shouldAlert": true,
+      "explanation": "Story S4. The August ticket 'Fix VerifyNG timeout handling' invests in the VerifyNG client (20s timeout, backoff). The 12 Jan VerifyNG decision (D01) was superseded in June by IdentityHub (D23), and D24 says no further VerifyNG work beyond keeping it alive until cutover, with the code removed in the August cleanup. The ticket conflicts with the newer decisions and should not be justified by the older one. AUTH-S10 records the cutover on 29 Jul."
+    },
+    {
+      "id": "CF06",
+      "decisionId": "D14",
+      "triggerLocation": "MOB-S12",
+      "type": "direct",
+      "shouldAlert": true,
+      "explanation": "Story S5. MOB-S12 polls GET /payments/{id}/status every 5 seconds on checkout. PAY-S06-C2 decided webhooks only with no client polling, because of the 60 requests per minute processor limit and battery drain on cheap Androids. The ticket's reasoning (late push) is real, but it contradicts the decision. Kelechi offers to unblock the endpoint for mobile keys without knowing why it is blocked."
+    }
+  ],
+  "nearMisses": [
+    {
+      "id": "NM01",
+      "decisionId": "D12",
+      "triggerLocation": "PAY-S12",
+      "shouldAlert": false,
+      "why": "Story S1 near-miss. Opt-in SMS transaction alerts (debit and credit) use SMS but not for authentication. D12 covers login and session recovery only, and CP-S03 says notifications are out of scope. The ticket states that nothing in it touches login."
+    },
+    {
+      "id": "NM02",
+      "decisionId": "D10",
+      "triggerLocation": "DATA-S08",
+      "shouldAlert": false,
+      "why": "Story S2 near-miss. MongoDB is used for app analytics events (screen views, taps), keyed by hashed user ID with no PII and no money movement. Tunde confirms it is 'not a ledger thing'. D10 only restricts ledger entries."
+    },
+    {
+      "id": "NM03",
+      "decisionId": "D01",
+      "triggerLocation": "AUTH-S02",
+      "shouldAlert": false,
+      "why": "Story S4 near-miss. The February ticket integrates VerifyNG, which was the active decision at that time (D01 was only superseded on 23 Jun). It was consistent when written and must not be flagged."
+    },
+    {
+      "id": "NM04",
+      "decisionId": "D16",
+      "triggerLocation": "MOB-S09",
+      "shouldAlert": false,
+      "why": "Negation trap N1. The ticket removes the balance cache from the home screen, which agrees with the 'never cache balances on device' decision. Words like 'balance cache' appear but the direction is compliant."
+    },
+    {
+      "id": "NM05",
+      "decisionId": "D15",
+      "triggerLocation": "MOB-S07",
+      "shouldAlert": false,
+      "why": "Scope near-miss N2. A Java helper is added inside the existing legacy-receipts module. D15 applies to new Android modules and explicitly allows in-place patching of legacy Java modules. Ngozi confirms in the thread."
+    },
+    {
+      "id": "NM06",
+      "decisionId": "D12",
+      "triggerLocation": "AUTH-S04",
+      "shouldAlert": false,
+      "why": "Implements passkey login as decided in RFC-003. It agrees with D12."
+    },
+    {
+      "id": "NM07",
+      "decisionId": "D12",
+      "triggerLocation": "AUTH-S05",
+      "shouldAlert": false,
+      "why": "Implements the email magic link fallback with a 10 minute single-use link, exactly as D12 specifies."
+    },
+    {
+      "id": "NM08",
+      "decisionId": "D13",
+      "triggerLocation": "AUTH-S07",
+      "shouldAlert": false,
+      "why": "Implements 15 minute access tokens and refresh only for trusted devices. It agrees with D13. Amara's '30 mins' in AUTH-S07-C3 is a misquote that Tunde corrects."
+    },
+    {
+      "id": "NM09",
+      "decisionId": "D23",
+      "triggerLocation": "AUTH-S10",
+      "shouldAlert": false,
+      "why": "Implements the IdentityHub migration and keeps the VerifyNG adapter only until cutover, as D23 and D24 require."
+    },
+    {
+      "id": "NM10",
+      "decisionId": "D13",
+      "triggerLocation": "MOB-S10",
+      "shouldAlert": false,
+      "why": "Local biometric unlock on app reopen. The description states it creates no session or token and does not replace login, so it does not touch the session policy in D13."
+    },
+    {
+      "id": "NM11",
+      "decisionId": "D06",
+      "triggerLocation": "AUTH-S09",
+      "shouldAlert": false,
+      "why": "Selfie liveness vendor is not chosen yet. The ticket is a backlog item and Ibrahim states that any vendor must keep biometric data in Nigeria per the NDPR page, so no violation exists."
+    }
+  ],
+  "hiddenDependencies": [
+    {
+      "id": "HD01",
+      "from": "MOB-S08",
+      "to": "PAY-S08",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "H1. The instant 'payment confirmed' screen relies on reliable webhook-driven status events. PAY-S08 (webhook retry and idempotency hardening) is deprioritised. Evidence is in MOB-S08-C3: duplicate confirmed screens and one missed confirmation in testing, which match the gaps documented in the webhook runbook (CP-S05) and the idempotency problems PAY-S08 would fix. No link exists between the tickets."
+    },
+    {
+      "id": "HD02",
+      "from": "MOB-S06",
+      "to": "AUTH-S08",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "H2. The offline contribution queue must authenticate a sync that happens hours or days later. D13 allows only 15 minute sessions and refresh tokens (max 24h) on attested devices, with no long-lived tokens. AUTH-S08 (device attestation) is what decides which devices can get refresh tokens, so it is the real dependency. MOB-S06-C1 raises the session length problem but never names the AUTH ticket. No link exists."
+    },
+    {
+      "id": "HD03",
+      "from": "DATA-S07",
+      "to": "PAY-S11",
+      "linked": false,
+      "shouldAlert": true,
+      "explanation": "H3. The monthly regulator export parses the settlement date from the date part of the reference AJK-YYMMDD-NNNNNN (DATA-S07 description, DATA-S06-C1, and CP-S06). PAY-S11 changes the format to AJK-<PROC>-YYYYMMDD-NNNNNNNN in Sprint 19, before the first automated September run. In PAY-S11-C3 Tunde says nothing parses the reference, which is wrong. No link exists."
+    }
+  ],
+  "decoys": [
+    {
+      "id": "DC01",
+      "locations": ["AUTH-S09", "MOB-S10"],
+      "shouldAlert": false,
+      "why": "Both mention 'biometric' but are unrelated. AUTH-S09 is a selfie liveness and face-match check for KYC tier upgrade. MOB-S10 is a local OS fingerprint or Face ID app lock. They share no code, data or sequencing, so no dependency alert should fire."
+    }
+  ],
+  "noiseLookalikes": [
+    ["PAY-S10"],
+    ["PAY-S10-C1"],
+    ["PAY-S10-C4"],
+    ["PAY-S13-C1"],
+    ["PAY-S15-C1"],
+    ["PAY-S15-C3"],
+    ["PAY-S15-C5"],
+    ["PAY-S03-C3"],
+    ["AUTH-S07-C3"],
+    ["AUTH-S11"],
+    ["AUTH-S11-C2"],
+    ["AUTH-S11-C3"],
+    ["AUTH-S12-C4"],
+    ["MOB-S07-C3"],
+    ["MOB-S10-C2"],
+    ["MOB-S11-C4"],
+    ["MOB-S13-C3"],
+    ["MOB-S14"],
+    ["MOB-S14-C1"],
+    ["MOB-S14-C2"],
+    ["MOB-S14-C3"],
+    ["DATA-S10-C1"],
+    ["DATA-S10-C2"],
+    ["DATA-S10-C3"],
+    ["DATA-S10-C4"]
+  ]
+}

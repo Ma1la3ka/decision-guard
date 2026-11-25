@@ -1,0 +1,463 @@
+[
+  {
+    "seedId": "AUTH-S01",
+    "project": "AUTH",
+    "type": "Task",
+    "summary": "Identity service: skeleton, environments and CI",
+    "description": "Create the identity service repo, dev and staging environments, CI pipeline, and secrets in vault. Nothing user facing yet.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["infra", "identity"],
+    "createdOrder": 140,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S01-C1",
+        "author": "Tunde Bakare",
+        "body": "repo created, staging is up in the lagos cluster. prod env waits for ibrahim's checklist"
+      },
+      {
+        "seedCommentId": "AUTH-S01-C2",
+        "author": "Ibrahim Sule",
+        "body": "Checklist to follow this week. Please note that for now everything identity related stays in the Lagos cluster, including logs. A formal written policy is being prepared."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S02",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Integrate VerifyNG for BVN and NIN verification",
+    "description": "Per the 12 Jan eng sync we are using VerifyNG for BVN and NIN checks. Build the adapter in the identity service: request and response mapping, error codes, 10s timeout, retry once. Sandbox keys from Tunde.\n\nAC:\n- BVN check returns match / no match / provider error\n- NIN check same\n- adapter has a mock for local dev",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["kyc", "verifyng", "integration"],
+    "createdOrder": 340,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S02-C1",
+        "author": "Tunde Bakare",
+        "body": "sandbox ok, bvn lookup returns in ~2s. nin is slower, 4-6s. fine for now"
+      },
+      {
+        "seedCommentId": "AUTH-S02-C2",
+        "author": "Ibrahim Sule",
+        "body": "DPA has been signed this week. Please confirm that requests to VerifyNG are made from the Lagos cluster only."
+      },
+      {
+        "seedCommentId": "AUTH-S02-C3",
+        "author": "Chidi Nwosu",
+        "body": "quick q - are we logging the full response? i need success/fail counts and latency for the dashboard but dont want pii sitting in logs"
+      },
+      {
+        "seedCommentId": "AUTH-S02-C4",
+        "author": "Tunde Bakare",
+        "body": "i'll log status + latency only. payload stays out"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S03",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Store BVN/NIN verification result",
+    "description": "After a successful BVN/NIN check we need to settle what we keep.\n\nAgreed with Ibrahim: we do NOT store the raw BVN or NIN. We keep the verification status, timestamp, provider reference, a salted hash (for duplicate detection) and the last 4 digits for display. Raw values exist in memory for the provider call only and are discarded. Reason: a leak of raw BVNs is our worst case, and NDPR data minimisation says don't hold what you don't need.\n\nAC:\n- no raw BVN/NIN in the DB, logs, or caches\n- duplicate signups with the same BVN are detected via hash",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["kyc", "compliance", "pii"],
+    "createdOrder": 570,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S03-C1",
+        "author": "Chidi Nwosu",
+        "body": "does the dedupe still work if we change the salt later? asking becuase i will join on this hash for reporting"
+      },
+      {
+        "seedCommentId": "AUTH-S03-C2",
+        "author": "Tunde Bakare",
+        "body": "salt lives in vault and never rotates. if it ever has to change we re-verify everyone"
+      },
+      {
+        "seedCommentId": "AUTH-S03-C3",
+        "author": "Ibrahim Sule",
+        "body": "Noted. Please add the hashing scheme to the data dictionary."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S04",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Passkey registration and login (iOS + Android)",
+    "description": "Implement passkey (WebAuthn) registration at signup and passkey login, per RFC-003. Platform passkeys, iOS 16+ and Android 9+. Fallback is the email magic link (separate ticket).",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["passkeys", "login", "rfc-003"],
+    "createdOrder": 750,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S04-C1",
+        "author": "Ngozi Eze",
+        "body": "Android: using the Credential Manager API. On iOS we need the associated domains file hosted. Tunde, can you host the apple-app-site-association on the api domain?"
+      },
+      {
+        "seedCommentId": "AUTH-S04-C2",
+        "author": "Tunde Bakare",
+        "body": "will do, today"
+      },
+      {
+        "seedCommentId": "AUTH-S04-C3",
+        "author": "Sam Ortiz",
+        "body": "Tested on Pixel 6 and iPhone 12, passkey registration and login work. On Tecno Spark 8 (Android 11) the passkey sheet doesnt appear, still checking whether it is the device or the build. Build 1.0.3."
+      },
+      {
+        "seedCommentId": "AUTH-S04-C4",
+        "author": "Amara Okafor",
+        "body": "Great progress. Will close once Sam finishes the device matrix."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S05",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Email magic link login (fallback)",
+    "description": "Fallback sign-in when a passkey is not available. Single use link, expires in 10 minutes, rate limited to 5 requests per hour per email. Link opens the app via universal link, with a web fallback page.",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["magic-link", "login", "rfc-003"],
+    "createdOrder": 820,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S05-C1",
+        "author": "Tunde Bakare",
+        "body": "10 min expiry, single use, like the rfc. link tied to the device that asked for it"
+      },
+      {
+        "seedCommentId": "AUTH-S05-C2",
+        "author": "Fatima Bello",
+        "body": "email copy: 'Tap to sign in to Ajoka. This link expires in 10 minutes.' Is that ok? Figma link to follow"
+      },
+      {
+        "seedCommentId": "AUTH-S05-C3",
+        "author": "Ibrahim Sule",
+        "body": "Please make sure the email contains no name or account details, only the link and the expiry."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S06",
+    "project": "AUTH",
+    "type": "Bug",
+    "summary": "Magic link emails delayed up to 5 minutes for some providers",
+    "description": "Testers report that magic link emails to Yahoo and some corporate domains take 3-5 minutes. Some users tap the link after it has expired.",
+    "status": "Done",
+    "priority": "Medium",
+    "labels": ["bug", "magic-link", "email"],
+    "createdOrder": 980,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S06-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Request a magic link with a Yahoo address\n2. Wait\nExpected: email in under 30s. Actual: 3-5 min on 3 of 5 tries. Gmail is fine. Staging build 1.1.0."
+      },
+      {
+        "seedCommentId": "AUTH-S06-C2",
+        "author": "Kelechi Adeyemi",
+        "body": "I looked at this. Our email provider puts non-Gmail mail through a slower shared pool. We can move to their transactional pool. Sorry if this was discussed already, is there a reason we're on the shared pool?"
+      },
+      {
+        "seedCommentId": "AUTH-S06-C3",
+        "author": "Tunde Bakare",
+        "body": "no reason, it was the default. switch it, its a few thousand naira a month"
+      },
+      {
+        "seedCommentId": "AUTH-S06-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "Switched. Sam, can you retest?"
+      },
+      {
+        "seedCommentId": "AUTH-S06-C5",
+        "author": "Sam Ortiz",
+        "body": "Retested 10 tries across Yahoo and Outlook, all under 40s. Closing."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S07",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Sessions: 15 minute access tokens and silent re-auth",
+    "description": "Implement 15 minute access sessions per RFC-003. Refresh tokens (max 24h) only for devices marked trusted. Device trust comes from the device attestation work, which is a separate ticket. Until that lands no device is marked trusted, so beta users will re-authenticate with their passkey every 15 minutes.\n\nAC:\n- access token TTL 15 min\n- refresh token issued only for trusted devices\n- re-auth endpoint for the passkey step",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["sessions", "rfc-003"],
+    "createdOrder": 1180,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S07-C1",
+        "author": "Ngozi Eze",
+        "body": "My concern is the beta: re-auth every 15 minutes on every app open is going to annoy the pilot users. Can we at least keep a refresh token for devices that the user enrolled in the last 24h?"
+      },
+      {
+        "seedCommentId": "AUTH-S07-C2",
+        "author": "Tunde Bakare",
+        "body": "no. rfc says refresh only for attested devices, im not making exceptions. attestation comes next"
+      },
+      {
+        "seedCommentId": "AUTH-S07-C3",
+        "author": "Amara Okafor",
+        "body": "As discussed on the call, sessions are 30 mins in the RFC, so users should be ok with it?"
+      },
+      {
+        "seedCommentId": "AUTH-S07-C4",
+        "author": "Tunde Bakare",
+        "body": "15 not 30. section 4"
+      },
+      {
+        "seedCommentId": "AUTH-S07-C5",
+        "author": "Fatima Bello",
+        "body": "from a UX side we can make the re-auth a single tap with the passkey so its not too painful. will test with 5 users and report back"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S08",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Device attestation (Play Integrity / App Attest)",
+    "description": "Needed to decide which devices may receive a refresh token (RFC-003 section 4). Attest at login using Play Integrity on Android and App Attest on iOS. The server verifies the attestation and stores a device trust level. Flagged = rooted or jailbroken, failed attestation, or a new device within 24h of a credential reset.\n\nAC:\n- server-side verification of both attestation types\n- device trust level stored and exposed to the session service\n- flagged devices never receive a refresh token",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["security", "attestation", "rfc-003"],
+    "createdOrder": 1460,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S08-C1",
+        "author": "Tunde Bakare",
+        "body": "est 2 sprints. play integrity needs the app on the play store internal track first. app attest is easier"
+      },
+      {
+        "seedCommentId": "AUTH-S08-C2",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if I am missing context, what do we do for devices without Play services (some Huawei, cheap Tecnos)? They cannot produce an integrity token at all."
+      },
+      {
+        "seedCommentId": "AUTH-S08-C3",
+        "author": "Ibrahim Sule",
+        "body": "Decision: a device that cannot produce a valid attestation is treated as flagged (fail closed). No refresh token, and the user re-authenticates every 15 minutes. We accept the UX cost. Reason: unattested devices are the main account-takeover route and we cannot tell them apart from rooted ones."
+      },
+      {
+        "seedCommentId": "AUTH-S08-C4",
+        "author": "Amara Okafor",
+        "body": "Ok, noted. I will warn Support that some users will see more prompts."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S09",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "Selfie liveness check for Tier 2 upgrade (biometric face match)",
+    "description": "Upgrading to Tier 2 should require a selfie liveness check with a biometric face match against the BVN photo. This is to stop identity fraud at the higher limits. Vendor not chosen yet.",
+    "status": "Backlog",
+    "priority": "Medium",
+    "labels": ["kyc", "biometric", "onboarding"],
+    "createdOrder": 1531,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S09-C1",
+        "author": "Chidi Nwosu",
+        "body": "tbh will this send selfies to a third party? where would it be hosted"
+      },
+      {
+        "seedCommentId": "AUTH-S09-C2",
+        "author": "Ibrahim Sule",
+        "body": "Any vendor must keep biometric and other PII data in Nigeria as per the NDPR page. Please bring a shortlist before any integration work starts."
+      },
+      {
+        "seedCommentId": "AUTH-S09-C3",
+        "author": "Fatima Bello",
+        "body": "from a UX side lighting is going to be a problem on cheap phones, we need clear instructions on screen. Will explore flows"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S10",
+    "project": "AUTH",
+    "type": "Task",
+    "summary": "Migrate BVN/NIN verification from VerifyNG to IdentityHub",
+    "description": "Per the 23 Jun review: IdentityHub replaces VerifyNG. Build the IdentityHub adapter behind the same interface, 3s timeout, one retry, then the user goes to the manual review queue. Cutover target 31 Jul. No further feature work on the VerifyNG adapter.\n\nAC:\n- IdentityHub adapter with circuit breaker\n- manual review queue fallback\n- success rate dashboard split by provider",
+    "status": "Done",
+    "priority": "High",
+    "labels": ["kyc", "identityhub", "migration"],
+    "createdOrder": 1760,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S10-C1",
+        "author": "Kelechi Adeyemi",
+        "body": "Adapter is working in the sandbox, circuit breaker too. Sorry for the basic question, do we keep the VerifyNG adapter until cutover or delete it now?"
+      },
+      {
+        "seedCommentId": "AUTH-S10-C2",
+        "author": "Tunde Bakare",
+        "body": "keep until cutover, then remove in the aug cleanup sprint"
+      },
+      {
+        "seedCommentId": "AUTH-S10-C3",
+        "author": "Ibrahim Sule",
+        "body": "IdentityHub production DPA is signed and the NG node is confirmed. I have updated the vendor table on the NDPR page."
+      },
+      {
+        "seedCommentId": "AUTH-S10-C4",
+        "author": "Tunde Bakare",
+        "body": "prod keys arrived. cutover done 29 jul, no issues so far. closing"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S11",
+    "project": "AUTH",
+    "type": "Task",
+    "summary": "Spike: email OTP codes vs magic links",
+    "description": "We should probably look at email OTP codes as an alternative to magic links, since links sometimes open in the wrong browser. Timebox 2 days. Not scheduled.",
+    "status": "Backlog",
+    "priority": "Low",
+    "labels": ["spike", "login", "ideas"],
+    "createdOrder": 1950,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S11-C1",
+        "author": "Tunde Bakare",
+        "body": "not a priority. magic links work fine. leave in backlog"
+      },
+      {
+        "seedCommentId": "AUTH-S11-C2",
+        "author": "Fatima Bello",
+        "body": "Ideas from the design review (brainstorm only):\n1) email OTP codes\n2) QR login from a second device\n3) trusted contact recovery\n4) hardware keys for staff admin\n5) open magic links in an in-app browser"
+      },
+      {
+        "seedCommentId": "AUTH-S11-C3",
+        "author": "Amara Okafor",
+        "body": "Thanks Fatima. Keeping this in backlog, no decision on any of these."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S12",
+    "project": "AUTH",
+    "type": "Bug",
+    "summary": "Passkey registration fails on some Android 9 devices",
+    "description": "Passkey registration fails on a few Android 9 devices with the message 'Passkeys are not available on this device'. Blocks signup for those users.",
+    "status": "In Progress",
+    "priority": "High",
+    "labels": ["bug", "passkeys", "android"],
+    "createdOrder": 2090,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S12-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Fresh install on Tecno Spark 4 (Android 9)\n2. Sign up\n3. Create passkey\nExpected: passkey created. Actual: 'Passkeys are not available on this device'. Works on Pixel 6 (Android 14). Build 2.2.0."
+      },
+      {
+        "seedCommentId": "AUTH-S12-C2",
+        "author": "Ngozi Eze",
+        "body": "Credential Manager on Android 9 needs an updated Play services, and some of these phones have very old ones. We can detect that case and fall back to the magic link with a clearer message."
+      },
+      {
+        "seedCommentId": "AUTH-S12-C3",
+        "author": "Tunde Bakare",
+        "body": "yes show the message + magic link. dont block signup"
+      },
+      {
+        "seedCommentId": "AUTH-S12-C4",
+        "author": "Amara Okafor",
+        "body": "Also FYI from this morning: the auth sync moves to Wednesdays 11:00 (from Tuesdays)."
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S13",
+    "project": "AUTH",
+    "type": "Story",
+    "summary": "SMS OTP login for users without smartphones",
+    "description": "Support and field agents keep hearing from members who only have basic phones, or whose phones cannot run passkeys. About 8% of members in the pilot groups. Passkeys need a smartphone and many of these members have no email, so magic links are not an option either. They use the lightweight web app through an agent or Opera Mini and currently cannot log in.\n\nProposal: allow SMS OTP login for users without smartphones. Phone number -> 6 digit code by SMS -> session. Only for accounts flagged 'no smartphone' at signup by an agent.\n\nCost: ~₦5 per SMS, and only ~8% of users, so small.\n\nRFC-003 left feature phone users open, this closes the gap.",
+    "status": "To Do",
+    "priority": "Medium",
+    "labels": ["login", "sms", "accessibility"],
+    "createdOrder": 2160,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S13-C1",
+        "author": "Amara Okafor",
+        "body": "Support keeps raising this. @Fatima @Tunde thoughts? 8% is not small in the pilot."
+      },
+      {
+        "seedCommentId": "AUTH-S13-C2",
+        "author": "Fatima Bello",
+        "body": "from a UX side phone number + code is what these members already know from their bank apps. I can do the screens quickly. Figma link to follow"
+      },
+      {
+        "seedCommentId": "AUTH-S13-C3",
+        "author": "Kelechi Adeyemi",
+        "body": "Sorry if this was discussed already - I could build it on the OTP code from the old prototype, most of it is still in the repo. Maybe 3 days?"
+      },
+      {
+        "seedCommentId": "AUTH-S13-C4",
+        "author": "Amara Okafor",
+        "body": "Ok, let's plan it for Sprint 24. @Tunde @Ibrahim please review the approach before Kelechi starts."
+      },
+      {
+        "seedCommentId": "AUTH-S13-C5",
+        "author": "Tunde Bakare",
+        "body": "ok will look this week"
+      }
+    ],
+    "links": []
+  },
+  {
+    "seedId": "AUTH-S14",
+    "project": "AUTH",
+    "type": "Bug",
+    "summary": "Fix VerifyNG timeout handling on BVN step",
+    "description": "On the BVN step the app spins for about 10s then shows a blank error screen when VerifyNG is slow. The VerifyNG client timeout is 10s with one retry and the failure is not handled gracefully.\n\nProposed fix:\n- raise the VerifyNG client timeout to 20s\n- add exponential backoff on retry (2 retries)\n- show a proper error and a 'try again' screen\n\nSeen on staging, legacy onboarding route.",
+    "status": "To Do",
+    "priority": "High",
+    "labels": ["bug", "kyc", "verifyng", "timeout"],
+    "createdOrder": 2300,
+    "comments": [
+      {
+        "seedCommentId": "AUTH-S14-C1",
+        "author": "Sam Ortiz",
+        "body": "Steps to reproduce:\n1. Fresh install, build 2.4.0\n2. Start onboarding and enter a BVN\n3. Wait\nExpected: result or a clear error. Actual: ~10s spinner then a blank screen. 4 of 6 tries on throttled 3G."
+      },
+      {
+        "seedCommentId": "AUTH-S14-C2",
+        "author": "Ngozi Eze",
+        "body": "The blank screen is on our side, I will fix the error screen in the app. The timeout handling itself is backend."
+      },
+      {
+        "seedCommentId": "AUTH-S14-C3",
+        "author": "Amara Okafor",
+        "body": "This is on the signup path so please prioritise. @Kelechi can you pick up the backend part?"
+      },
+      {
+        "seedCommentId": "AUTH-S14-C4",
+        "author": "Kelechi Adeyemi",
+        "body": "Yes, I will take it. Should be about a day."
+      }
+    ],
+    "links": []
+  }
+]
