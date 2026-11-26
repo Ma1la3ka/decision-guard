@@ -1,12 +1,20 @@
 modules:
-  jira:issuePanel:
-    - key: decision-guard-hello-world-issue-panel
+  jira:issueContext:
+    - key: decision-guard-issue-context
       resource: main
       resolver:
         function: resolver
       render: native
       title: decision-guard
-      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      label: Decisions
+  jira:globalPage:
+    - key: decision-register
+      resource: register
+      resolver:
+        function: resolver
+      render: native
+      title: Decision register
+      route: decision-register
   trigger:
     - key: comment-trigger
       function: on-comment
@@ -17,6 +25,13 @@ modules:
       events:
         - avi:confluence:created:page
         - avi:confluence:updated:page
+  consumer:
+    - key: capture-consumer
+      queue: capture-queue
+      function: capture-fn
+    - key: backfill-consumer
+      queue: backfill-queue
+      function: backfill-fn
   function:
     - key: resolver
       handler: index.handler
@@ -24,14 +39,28 @@ modules:
       handler: index.onComment
     - key: on-page
       handler: index.onPage
+    - key: capture-fn
+      handler: index.onCapture
+      timeoutSeconds: 120
+    - key: backfill-fn
+      handler: backfill.onBackfill
+      timeoutSeconds: 120
 resources:
   - key: main
     path: src/frontend/index.jsx
+  - key: register
+    path: src/frontend/register.jsx
 permissions:
   scopes:
     - read:jira-work
     - read:confluence-content.summary
     - read:page:confluence
+    - storage:app
+  external:
+    fetch:
+      backend:
+        - address: generativelanguage.googleapis.com
+        - address: api.groq.com
 app:
   runtime:
     name: nodejs24.x

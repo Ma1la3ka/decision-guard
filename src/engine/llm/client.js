@@ -1,11 +1,11 @@
 // LLM client: multi-provider (Gemini + Groq), rate limiting, daily quota guard, persistent cache,
 // retries, circuit breaker, provider failover, strict JSON. No dependencies (Node 18+ fetch).
-// Provider details live only in this file.
+// Storage is pluggable: files on a laptop (default), Forge storage in the app (setStore).
 //
-// Model specs:  "gemini-3.1-flash-lite"  (Gemini, the default provider)
-//               "groq:llama-3.3-70b-versatile"  (Groq)
-// Env: LLM_MODEL (or GEMINI_MODEL) = primary, LLM_FALLBACK_MODELS = comma-separated backups,
-//      GEMINI_API_KEY, GROQ_API_KEY, GEMINI_RPM/RPD, GROQ_RPM/RPD (or LLM_RPM/LLM_RPD for all).
+// Model specs:  "gemini-3.1-flash-lite"  |  "groq:openai/gpt-oss-120b"
+// Env: LLM_MODEL (or GEMINI_MODEL) = primary, LLM_FALLBACK_MODELS = backups, GEMINI_API_KEY, GROQ_API_KEY,
+//      LLM_MODEL_<TASK> / LLM_FALLBACK_<TASK> per task (extract | arbiter | judge),
+//      LLM_MODEL_LIMITS="gemini-3.1-flash-lite=15/500,...", GEMINI_RPM/RPD, GROQ_RPM/RPD, LLM_RPM/LLM_RPD.
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
@@ -21,8 +21,6 @@ const PROVIDERS = {
   groq: { keyVar: 'GROQ_API_KEY', label: 'Groq', rpm: 30, rpd: 1000 },
 };
 
-// "groq:llama-3.3-70b-versatile" -> { provider: 'groq', model: 'llama-3.3-70b-versatile', key: 'groq:llama-...' }
-// A bare name means Gemini; its key stays the bare name so existing caches and counters remain valid.
 function parseSpec(spec) {
   const s = String(spec).trim();
   const i = s.indexOf(':');
@@ -33,18 +31,18 @@ function parseSpec(spec) {
   return { provider: 'gemini', model: s, key: s };
 }
 
-const cfg = () => {
-  const model = process.env.LLM_MODEL || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
-  return {
-    model,
-    ...limits(parseSpec(model).provider), // rpm / rpd of the primary model's provider (for display)
-    noCache: process.env.LLM_NOCACHE === '1',
-    fallbacks: (process.env.LLM_FALLBACK_MODELS || '').split(',').map((x) => x.trim()).filter(Boolean),
-    retryBaseMs: Number(process.env.LLM_RETRY_BASE_MS) || 10000,
-  };
-};
+function modelLimits() {
+  const out = {};
+  for (const part of String(process.env.LLM_MODEL_LIMITS || '').split(',')) {
+    const m = /^\s*(.+?)\s*=\s*(\d+)\s*\/\s*(\d+)\s*$/.exec(part);
+    if (m) out[parseSpec(m[1]).key] = { rpm: Number(m[2]), rpd: Number(m[3]) };
+  }
+  return out;
+}
 
-function limits(provider) {
+function limits(provider, key) {
+  const own = key && modelLimits()[key];
+  if (own) return own;
   const P = provider.toUpperCase();
   const d = PROVIDERS[provider];
   return {
@@ -53,6 +51,28 @@ function limits(provider) {
   };
 }
 
+const list = (v) => String(v || '').split(',').map((x) => x.trim()).filter(Boolean);
+
+// Runtime overrides (the Forge app shortens retries and sets a request timeout).
+const override = {};
+const configure = (o) => Object.assign(override, o);
+
+const cfg = (task) => {
+  const T = task ? String(task).toUpperCase() : '';
+  const own = T ? process.env[`LLM_MODEL_${T}`] : '';
+  const model = own || process.env.LLM_MODEL || process.env.GEMINI_MODEL || 'gemini-3.8-flash';
+  const fallbacks = own ? list(process.env[`LLM_FALLBACK_${T}`]) : list(process.env.LLM_FALLBACK_MODELS);
+  const s = parseSpec(model);
+  return {
+    model,
+    ...limits(s.provider, s.key),
+    noCache: process.env.LLM_NOCACHE === '1',
+    fallbacks,
+    retryBaseMs: override.retryBaseMs || Number(process.env.LLM_RETRY_BASE_MS) || 10000,
+    lastTries: override.lastTries || 6,
+  };
+};
+
 let transport = null; // tests inject a fake transport
 const setTransport = (fn) => { transport = fn; };
 
@@ -60,10 +80,10 @@ const stats = { calls: 0, cached: 0, promptTokens: 0, outputTokens: 0 };
 const lastCallBy = {};
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
+// ---- default storage: local files ------------------------------------------------------------
 function readUsage() {
   try { return JSON.parse(fs.readFileSync(USAGE_FILE, 'utf8')); } catch { return { calls: [] }; }
 }
-// Quota is tracked per model (each model has its own daily limit). No argument = all models.
 function callsLast24h(modelKey) {
   const now = Date.now();
   return (readUsage().calls || []).filter((e) => now - (e.t || e) < 86400000 && (!modelKey || e.m === modelKey)).length;
@@ -76,10 +96,21 @@ function recordCall(modelKey) {
   fs.mkdirSync(path.dirname(USAGE_FILE), { recursive: true });
   fs.writeFileSync(USAGE_FILE, JSON.stringify(u));
 }
+const cachePath = (h) => path.join(CACHE_DIR, h + '.json');
+const fileStore = {
+  async cacheGet(h) { const f = cachePath(h); return fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : null; },
+  async cacheSet(h, data) { fs.mkdirSync(CACHE_DIR, { recursive: true }); fs.writeFileSync(cachePath(h), JSON.stringify(data)); },
+  async usage(modelKey) { return callsLast24h(modelKey); },
+  async record(modelKey) { recordCall(modelKey); },
+};
+let store = fileStore;
+// A store needs: cacheGet(hash), cacheSet(hash, data), usage(modelKey), record(modelKey)
+const setStore = (s) => { store = s; };
 
-// Temporary failures worth retrying: rate limits, server errors, dropped connections.
+// ---- errors ----------------------------------------------------------------------------------
 const NET_CODES = ['ECONNRESET', 'ETIMEDOUT', 'ENOTFOUND', 'EAI_AGAIN', 'ECONNREFUSED', 'UND_ERR_CONNECT_TIMEOUT', 'UND_ERR_SOCKET'];
-const isNetwork = (e) => (e.name === 'TypeError' && /fetch failed/i.test(e.message)) || NET_CODES.includes(e.cause && e.cause.code);
+const isTimeout = (e) => e && (e.name === 'TimeoutError' || e.name === 'AbortError');
+const isNetwork = (e) => (e.name === 'TypeError' && /fetch failed/i.test(e.message)) || NET_CODES.includes(e.cause && e.cause.code) || isTimeout(e);
 const isTransient = (e) => e.status === 429 || e.status >= 500 || isNetwork(e);
 
 const validationError = (msg) => { const e = new Error(msg); e.isValidation = true; return e; };
@@ -104,22 +135,26 @@ function httpError(label, res, data, raw) {
 
 async function callModel({ system, prompt, spec }) {
   const s = parseSpec(spec);
-  if (transport) return transport({ system, prompt, model: s.model, provider: s.provider }); // test/mock: no quota, no waiting
+  if (transport) return transport({ system, prompt, model: s.model, provider: s.provider });
   const P = PROVIDERS[s.provider];
   const apiKey = process.env[P.keyVar];
   if (!apiKey) throw new Error(`Set ${P.keyVar} first (never commit it).`);
-  const lim = limits(s.provider);
-  if (callsLast24h(s.key) >= lim.rpd) {
-    throw new QuotaError(`Local daily limit reached (${lim.rpd} calls to ${s.key} in the last 24h). Cached results are kept; rerun later.`);
+  const lim = limits(s.provider, s.key);
+  if ((await store.usage(s.key)) >= lim.rpd) {
+    throw new QuotaError(`Local daily limit reached (${lim.rpd} calls to ${s.key}). Cached results are kept.`);
   }
-  const wait = (lastCallBy[s.provider] || 0) + 60000 / lim.rpm + 500 - Date.now();
+  const wait = (lastCallBy[s.key] || 0) + 60000 / lim.rpm + 500 - Date.now();
   if (wait > 0) await sleep(wait);
-  lastCallBy[s.provider] = Date.now();
-  recordCall(s.key);
+  lastCallBy[s.key] = Date.now();
+  await store.record(s.key);
+
+  // A hung request is cut off so the next provider can take over (0 = no timeout, used locally).
+  const signal = override.requestTimeoutMs ? AbortSignal.timeout(override.requestTimeoutMs) : undefined;
 
   if (s.provider === 'groq') {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
+      signal,
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${apiKey}` },
       body: JSON.stringify({
         model: s.model,
@@ -142,6 +177,7 @@ async function callModel({ system, prompt, spec }) {
 
   const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${s.model}:generateContent`, {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
     body: JSON.stringify({
       systemInstruction: { parts: [{ text: system }] },
@@ -162,11 +198,8 @@ async function callModel({ system, prompt, spec }) {
   };
 }
 
-// validate(data) must throw validationError(...) on bad shape.
-// Transient errors (429/5xx/network) are retried with exponential backoff; with backups configured
-// a struggling model is abandoned quickly and paused (circuit breaker). Results are cached per model.
-const cacheFile = (spec, system, prompt) =>
-  path.join(CACHE_DIR, crypto.createHash('sha256').update(JSON.stringify([transport ? 'MOCK' : parseSpec(spec).key, system, prompt])).digest('hex') + '.json');
+const cacheHash = (spec, system, prompt) =>
+  crypto.createHash('sha256').update(JSON.stringify([transport ? 'MOCK' : parseSpec(spec).key, system, prompt])).digest('hex');
 
 async function tryModel(spec, { system, prompt, validate }, c, maxTransient = 6) {
   let transient = 0;
@@ -186,7 +219,7 @@ async function tryModel(spec, { system, prompt, validate }, c, maxTransient = 6)
       if (isTransient(e)) {
         if (++transient >= maxTransient) throw e;
         const wait = e.retryAfter || Math.min(12 * c.retryBaseMs, c.retryBaseMs * 2 ** (transient - 1));
-        process.stderr.write(`\n  [${spec}] ${e.status || 'network error'} - retrying in ${Math.round(wait / 1000)}s (attempt ${transient + 1}/${maxTransient})\n`);
+        console.warn(`[llm] ${spec} ${e.status || (isTimeout(e) ? 'timeout' : 'network error')} - retrying in ${Math.round(wait / 1000)}s (attempt ${transient + 1}/${maxTransient})`);
         await sleep(wait);
         continue;
       }
@@ -202,39 +235,39 @@ async function tryModel(spec, { system, prompt, validate }, c, maxTransient = 6)
 const BREAKER_MS = 10 * 60 * 1000;
 const downUntil = new Map();
 
-async function generateJson({ system, prompt, validate }) {
-  const c = cfg();
+// task (optional): 'extract' | 'arbiter' | 'judge' -> that task's model chain.
+async function generateJson({ system, prompt, validate, task }) {
+  const c = cfg(task);
   const chain = [c.model, ...c.fallbacks.filter((m) => m !== c.model)];
   if (!c.noCache) {
     for (const m of chain) {
-      const f = cacheFile(m, system, prompt);
-      if (fs.existsSync(f)) {
+      const hit = await store.cacheGet(cacheHash(m, system, prompt));
+      if (hit) {
         stats.cached++;
-        return { data: JSON.parse(fs.readFileSync(f, 'utf8')), cached: true, model: m };
+        return { data: hit, cached: true, model: m };
       }
     }
   }
   const healthy = chain.filter((m) => !(downUntil.get(m) > Date.now()));
-  const order = healthy.length ? healthy : chain; // everything down: try anyway
+  const order = healthy.length ? healthy : chain;
   let lastErr;
   for (let i = 0; i < order.length; i++) {
     const m = order[i];
     const last = i === order.length - 1;
     try {
-      const data = await tryModel(m, { system, prompt, validate }, c, last ? 6 : 2);
-      fs.mkdirSync(CACHE_DIR, { recursive: true });
-      fs.writeFileSync(cacheFile(m, system, prompt), JSON.stringify(data));
+      const data = await tryModel(m, { system, prompt, validate }, c, last ? c.lastTries : 2);
+      await store.cacheSet(cacheHash(m, system, prompt), data);
       return { data, cached: false, model: m };
     } catch (e) {
       lastErr = e;
       const recoverable = e instanceof QuotaError || isTransient(e);
       if (!recoverable && chain.length === 1) throw e;
       if (recoverable && chain.length > 1) downUntil.set(m, Date.now() + BREAKER_MS);
-      if (!recoverable && !(e.isValidation || e.name === 'SyntaxError')) throw e; // e.g. bad API key: do not hide it
-      if (!last) process.stderr.write(`\n  [${m}] unavailable (${e.message.slice(0, 60)}), switching to ${order[i + 1]} (paused 10 min)\n`);
+      if (!recoverable && !(e.isValidation || e.name === 'SyntaxError')) throw e;
+      if (!last) console.warn(`[llm] ${m} unavailable (${String(e.message).slice(0, 60)}), switching to ${order[i + 1]}`);
     }
   }
   throw lastErr;
 }
 
-module.exports = { generateJson, setTransport, stats, QuotaError, validationError, cfg, callsLast24h, parseSpec };
+module.exports = { generateJson, setTransport, setStore, configure, stats, QuotaError, validationError, cfg, callsLast24h, parseSpec };

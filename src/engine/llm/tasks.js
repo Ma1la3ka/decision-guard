@@ -52,7 +52,11 @@ const SYSTEM_JUDGE = `You check whether NEW WORK (a ticket or comment) would con
 
 For each work item you get candidate decision ids. Report a finding ONLY when carrying out the work as described would violate, undermine or reverse that decision. Decide by meaning, not by shared words: different words can name the same thing (a specific database product is a kind of data store; an SDK that sends emails or phone numbers handles personal data).
 
-NOT a conflict: work that complies with the decision; work that removes or avoids what the decision forbids; work that only mentions the same topic; work outside the scope the decision covers (read the decision's scope carefully); work that merely implements or references the decision. Never report a conflict against a decision whose status is "superseded"; if the work follows a superseded decision, check whether it conflicts with the decision that replaced it.
+Each decision may list "restricts" (what it rules out) and "requires" (what it mandates). Use them: work that does or introduces something the decision restricts, or drops something it requires, is a conflict candidate. Then check SCOPE: read what kind of data, system or situation the decision covers. If the work does the restricted thing for the same kind of data or system, it conflicts, even when the work is a different feature or uses a specific product of the restricted category. If the work concerns clearly different data or a different system, it does not.
+
+NOT a conflict: work that complies with the decision; work that removes or avoids what the decision forbids; work that only mentions the same topic; work outside the scope the decision covers; work that merely implements or references the decision. Never report a conflict against a decision whose status is "superseded"; if the work follows a superseded decision, check whether it conflicts with the decision that replaced it.
+
+Judge only what the author actually commits to doing. Ignore text that is explicitly a brainstorm, idea, question or hypothetical ("what if", "maybe", "brainstorm", "thinking about"). Ignore venting, complaints, and reports about something someone ELSE did or plans: the author is not committing to the work.
 Be strict: when unsure, report nothing. Wrong alerts make people ignore the tool.
 
 For each finding give: decision_id, confidence 0-1, a one-sentence reason a teammate can read in a notification, a VERBATIM quote from the work text that causes the conflict (work_evidence) and a VERBATIM quote from the decision (decision_evidence).
@@ -69,6 +73,7 @@ async function extractDecisions(units, { batchSize = 25, minConfidence = 0.6, ar
   for (const batch of chunk(units, batchSize)) {
     const items = batch.map((u) => ({ id: u.id, source: SRC[u.kind] || 'comment', previous: clip(u.prev, 300), text: clip(u.text, 3500) }));
     const { data } = await generateJson({
+      task: 'extract',
       system: SYSTEM_EXTRACT,
       prompt: `Items:\n${JSON.stringify(items)}`,
       validate: (d) => {
@@ -107,6 +112,7 @@ async function extractDecisions(units, { batchSize = 25, minConfidence = 0.6, ar
     for (const batch of chunk(cand, 25)) {
       const items = batch.map((x) => ({ id: x.ref, ticket: clip(x.u.text, 1200), statement: x.d.summary, quote: x.d.quote }));
       const { data } = await generateJson({
+        task: 'arbiter',
         system: SYSTEM_ARBITER,
         prompt: `Statements:\n${JSON.stringify(items)}`,
         validate: (d) => {
@@ -130,7 +136,9 @@ async function extractDecisions(units, { batchSize = 25, minConfidence = 0.6, ar
   return { decisions: out, stats };
 }
 
-// items: [{ id, text, candidates: [decisionId] }]; decisionsById: Map(id -> {summary, rationale, quote, status, replacedBy})
+const short = (arr) => (Array.isArray(arr) ? arr.map(String).filter(Boolean).slice(0, 6) : []);
+
+// items: [{ id, text, candidates: [decisionId] }]; decisionsById: Map(id -> {summary, rationale, quote, restricts, requires, status, replacedBy})
 async function judgeConflicts(items, decisionsById, { batchSize = 20, minConfidence = 0.7, onBatch } = {}) {
   const out = new Map();
   const stats = { batches: 0, dropped: 0 };
@@ -141,10 +149,21 @@ async function judgeConflicts(items, decisionsById, { batchSize = 20, minConfide
     for (const id of ids) {
       const d = decisionsById.get(id);
       if (!d) continue;
-      decisions[id] = { summary: d.summary, rationale: d.rationale, quote: d.quote, status: d.status, ...(d.replacedBy ? { replaced_by: d.replacedBy } : {}) };
+      const restricts = short(d.restricts);
+      const requires = short(d.requires);
+      decisions[id] = {
+        summary: d.summary,
+        rationale: d.rationale,
+        quote: d.quote,
+        status: d.status,
+        ...(restricts.length ? { restricts } : {}),
+        ...(requires.length ? { requires } : {}),
+        ...(d.replacedBy ? { replaced_by: d.replacedBy } : {}),
+      };
     }
     const work = batch.map((b) => ({ work_id: b.id, text: clip(b.text, 1800), candidate_ids: b.candidates }));
     const { data } = await generateJson({
+      task: 'judge',
       system: SYSTEM_JUDGE,
       prompt: `Decisions:\n${JSON.stringify(decisions)}\n\nWork items:\n${JSON.stringify(work)}`,
       validate: (d) => {

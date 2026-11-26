@@ -1,10 +1,84 @@
 import Resolver from '@forge/resolver';
+import { kvs } from '@forge/kvs';
+import { listDecisions, listAllDecisions, setStatus } from '../store/decisions';
+import { listAlerts, setAlertStatus } from '../store/alerts';
+import { startBackfill, getBackfillStatus } from '../backfill';
+import { canView, visibleMap } from '../store/access';
 
 const resolver = new Resolver();
 
-resolver.define('getText', (req) => {
-  console.log(req);
-  return 'Hello, world!';
+resolver.define('getDecisions', async ({ context }) => {
+  const issueId = String(context.extension.issue.id);
+  const all = (await listDecisions(99)).filter((d) => d.source && d.source.issueId === issueId);
+  const vis = await visibleMap(all);
+  return all
+    .filter((d) => vis.get(d.key))
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .map((d) => ({ key: d.key, text: d.text, status: d.status, score: d.score, createdAt: d.createdAt }));
 });
+
+// Every decision the current user is allowed to see, for the register page.
+resolver.define('getRegister', async () => {
+  const all = await listAllDecisions();
+  const vis = await visibleMap(all);
+  const order = { suggested: 0, confirmed: 1, dismissed: 2 };
+  return all
+    .filter((d) => vis.get(d.key))
+    .sort((a, b) => (order[a.status] - order[b.status]) || String(b.createdAt).localeCompare(String(a.createdAt)))
+    .map((d) => {
+      const s = d.source || {};
+      const where = s.type === 'page' ? `Page: ${s.title || s.pageId}` : `${s.issueKey || 'Issue'} ${s.type === 'issue' ? '(description)' : '(comment)'}`;
+      return { key: d.key, text: d.text, status: d.status, origin: d.origin || 'rules', where, createdAt: d.createdAt };
+    });
+});
+
+resolver.define('setStatus', async ({ payload }) => {
+  const rec = await kvs.get(String(payload.key));
+  if (!rec || !(await canView(rec.source))) throw new Error('decision not found');
+  const out = await setStatus(payload.key, payload.status);
+  return { key: out.key, status: out.status };
+});
+
+// Alerts stay visible, but the decision text is hidden from people who cannot open its source.
+resolver.define('getAlerts', async ({ context }) => {
+  const issueId = String(context.extension.issue.id);
+  const all = await listAlerts(issueId);
+  const decs = [];
+  for (const a of all) {
+    const d = await kvs.get(a.decisionKey);
+    decs.push({ key: a.key, source: d && d.source });
+  }
+  const vis = await visibleMap(decs);
+  return all
+    .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
+    .map((a) => {
+      const base = { key: a.key, status: a.status, origin: a.origin, confidence: a.confidence, workEvidence: a.workEvidence };
+      if (vis.get(a.key)) {
+        return { ...base, reason: a.reason, decisionEvidence: a.decisionEvidence, decisionText: a.decisionText, decisionIssueKey: a.decisionIssueKey };
+      }
+      return {
+        ...base,
+        reason: 'This comment may conflict with a team decision recorded in a source you do not have access to. Ask a teammate who does.',
+        decisionEvidence: '',
+        decisionText: 'Hidden: you do not have access to the source of this decision.',
+        decisionIssueKey: null,
+      };
+    });
+});
+
+resolver.define('setAlertStatus', async ({ payload }) => {
+  const rec = await setAlertStatus(payload.key, payload.status);
+  return { key: rec.key, status: rec.status };
+});
+
+// True while a comment on this issue is being checked (a marker older than 90s is treated as stale).
+resolver.define('getChecking', async ({ context }) => {
+  const issueId = String(context.extension.issue.id);
+  const m = await kvs.get(`checking:${issueId}`);
+  return Boolean(m && Date.now() - m.t < 90000);
+});
+
+resolver.define('startBackfill', async () => startBackfill());
+resolver.define('getBackfill', async () => getBackfillStatus());
 
 export const handler = resolver.getDefinitions();
