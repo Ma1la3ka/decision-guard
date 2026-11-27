@@ -17,6 +17,34 @@ export async function listAlerts(issueId, limit = 99) {
   return res.results.map((r) => r.value).filter((v) => v && String(v.issueId) === id);
 }
 
+// Every alert, page by page.
+export async function listAllAlerts(max = 1000) {
+  const out = [];
+  let cursor;
+  while (out.length < max) {
+    let q = kvs.query().where('key', WhereConditions.beginsWith('alert:')).limit(99);
+    if (cursor) q = q.cursor(cursor);
+    const res = await q.getMany();
+    out.push(...res.results.map((r) => r.value));
+    cursor = res.nextCursor;
+    if (!cursor || !res.results.length) break;
+  }
+  return out;
+}
+
+// Delete every alert matching pred(alert). Returns how many were removed.
+export async function removeAlertsWhere(pred) {
+  const all = await listAllAlerts();
+  let n = 0;
+  for (const a of all) {
+    if (a && a.key && pred(a)) {
+      await kvs.delete(a.key);
+      n++;
+    }
+  }
+  return n;
+}
+
 const STATUSES = ['open', 'accepted', 'dismissed'];
 
 export async function setAlertStatus(key, status) {

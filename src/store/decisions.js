@@ -1,5 +1,6 @@
 import { kvs, WhereConditions } from '@forge/kvs';
 import { createHash } from 'crypto';
+import { removeAlertsWhere } from './alerts';
 
 const hash = (s) => createHash('sha256').update(String(s)).digest('hex').slice(0, 16);
 
@@ -30,6 +31,13 @@ export async function saveDecision(src, found) {
   };
   await kvs.set(key, rec);
   return { saved: true, key, updated: Boolean(existing) };
+}
+
+// Removes a decision, its vector, and every alert that points at it.
+export async function removeDecision(key) {
+  await kvs.delete(key);
+  try { await kvs.delete(`vec:${key}`); } catch (e) { /* vector may not exist */ }
+  return removeAlertsWhere((a) => a.decisionKey === key);
 }
 
 export async function listDecisions(limit = 50) {

@@ -10,19 +10,21 @@ import { judgeConflicts } from './engine/llm/tasks';
 import { setStore, configure } from './engine/llm/client';
 import { embedQuery, ensureVectors, rankBySimilarity } from './engine/embed';
 import { kvsStore } from './store/llmstore';
-import { saveDecision, listDecisions } from './store/decisions';
-import { saveAlert } from './store/alerts';
+import { saveDecision, listDecisions, removeDecision, decisionKey } from './store/decisions';
+import { saveAlert, removeAlertsWhere } from './store/alerts';
 
 export { handler } from './resolvers';
 
 setStore(kvsStore); // LLM cache + usage live in Forge storage
-configure({ retryBaseMs: 3000, lastTries: 3, requestTimeoutMs: 25000 }); // functions have a time limit
+configure({ retryBaseMs: 3000, lastTries: 3, requestTimeoutMs: 20000 }); // functions have a time limit
 
 const queue = new Queue({ key: 'capture-queue' });
 const SEMANTIC_K = 6;
 const LEXICAL_K = 4;
 const FALLBACK_K = 12;
 const clip = (s, n) => (String(s || '').length > n ? String(s).slice(0, n) : String(s || ''));
+const withTimeout = (p, ms, label) =>
+  Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`${label} timed out after ${ms / 1000}s`)), ms))]);
 
 // "Checking" marker: lets the panel show progress while a job runs. Best effort only.
 const markChecking = async (issueId) => {
@@ -42,11 +44,35 @@ export async function onComment(event) {
   await queue.push({ body: { type: 'comment', issueId: String(issueId), commentId: String(commentId) } });
 }
 
+export async function onCommentEdited(event) {
+  const issueId = event.issue && event.issue.id;
+  const commentId = event.comment && event.comment.id;
+  console.log(`[trigger] comment EDITED issue=${issueId} comment=${commentId}`);
+  if (!issueId || !commentId) return;
+  await markChecking(String(issueId));
+  await queue.push({ body: { type: 'comment', edited: true, issueId: String(issueId), commentId: String(commentId) } });
+}
+
+export async function onCommentDeleted(event) {
+  const issueId = event.issue && event.issue.id;
+  const commentId = event.comment && event.comment.id;
+  console.log(`[trigger] comment DELETED issue=${issueId} comment=${commentId} payload=${JSON.stringify(event).slice(0, 200)}`);
+  if (!commentId) return;
+  await queue.push({ body: { type: 'remove', what: 'comment', commentId: String(commentId) } });
+}
+
 export async function onPage(event) {
   const pageId = event.content && event.content.id;
   console.log(`[trigger] page=${pageId}`);
   if (!pageId) return;
   await queue.push({ body: { type: 'page', pageId: String(pageId) } });
+}
+
+export async function onPageDeleted(event) {
+  const pageId = event.content && event.content.id;
+  console.log(`[trigger] page DELETED page=${pageId}`);
+  if (!pageId) return;
+  await queue.push({ body: { type: 'remove', what: 'page', pageId: String(pageId) } });
 }
 
 // ---- Fetchers ---------------------------------------------------------------------------------
@@ -138,7 +164,11 @@ async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
   };
 
   try {
-    const { findings } = await judgeConflicts([{ id: 'w', text: workText, candidates: topIds }], forJudge, { batchSize: 1 });
+    const { findings } = await withTimeout(
+      judgeConflicts([{ id: 'w', text: workText, candidates: topIds }], forJudge, { batchSize: 1 }),
+      90000,
+      'AI judge'
+    );
     const list = findings.get('w') || [];
     for (const f of list) {
       const out = await saveAlert(make(f.decision_id, f, 'ai'));
@@ -158,24 +188,58 @@ async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
   }
 }
 
+// ---- Removal: a deleted source must not keep raising alerts -----------------------------------
+async function handleRemove(job) {
+  if (job.what === 'comment') {
+    await removeDecision(`dec:comment:${job.commentId}`);
+    const n = await removeAlertsWhere((a) => String(a.commentId) === String(job.commentId));
+    console.log(`[remove] comment ${job.commentId}: decision and vector removed, ${n} alerts it raised removed`);
+  } else {
+    const n = await removeDecision(`dec:page:${job.pageId}`);
+    console.log(`[remove] page ${job.pageId}: decision and vector removed, ${n} alerts pointing at it removed`);
+  }
+}
+
+// An edit that is no longer a decision: drop the old record. AI-found page decisions are kept
+// (the rules cannot judge them); an edited comment drops whatever was stored for it.
+async function dropIfStale(src) {
+  const key = decisionKey(src);
+  const existing = await kvs.get(key);
+  if (!existing) return;
+  if (src.type === 'page' && existing.origin === 'ai') return; // rules cannot judge AI-found page decisions
+  await removeDecision(key);
+  console.log(`[remove] ${key} is no longer a decision after the edit, removed`);
+}
+
 // ---- Consumer: fetch text, capture decisions, check conflicts ---------------------------------
 export async function onCapture(event) {
   const job = event.body || {};
+  if (job.type === 'remove') {
+    try {
+      await handleRemove(job);
+    } catch (e) {
+      console.error(`[remove] failed for ${JSON.stringify(job)}: ${e.message}`);
+      throw e;
+    }
+    return;
+  }
+
   const isComment = job.type === 'comment';
   try {
     const doc = isComment ? await fetchComment(job.issueId, job.commentId) : await fetchPage(job.pageId);
     const r = analyseText(doc.text);
     const issue = isComment ? await fetchIssue(job.issueId) : null;
+    const src = isComment
+      ? { type: 'comment', issueId: job.issueId, commentId: job.commentId, issueKey: issue.key }
+      : { type: 'page', pageId: job.pageId, title: doc.title };
 
     if (r.score >= DEFAULT_THRESHOLD) {
-      const src = isComment
-        ? { type: 'comment', issueId: job.issueId, commentId: job.commentId, issueKey: issue.key }
-        : { type: 'page', pageId: job.pageId, title: doc.title };
       const out = await saveDecision(src, { text: String(r.best), score: r.score, reasons: r.reasons, origin: 'rules' });
       const what = out.saved ? (out.updated ? 'updated' : 'saved') : 'duplicate skipped';
       console.log(`[store] ${what} ${out.key} score=${r.score} | ${String(r.best).slice(0, 80)}`);
     } else {
       console.log(`[capture] ${job.type} ${job.commentId || job.pageId}: no decision score=${r.score}`);
+      await dropIfStale(src, Boolean(job.edited));
     }
 
     if (isComment) {

@@ -10,7 +10,7 @@ const resolver = new Resolver();
 resolver.define('getDecisions', async ({ context }) => {
   const issueId = String(context.extension.issue.id);
   const all = (await listDecisions(99)).filter((d) => d.source && d.source.issueId === issueId);
-  const vis = await visibleMap(all);
+  const vis = await visibleMap(all, { prune: true });
   return all
     .filter((d) => vis.get(d.key))
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
@@ -20,7 +20,7 @@ resolver.define('getDecisions', async ({ context }) => {
 // Every decision the current user is allowed to see, for the register page.
 resolver.define('getRegister', async () => {
   const all = await listAllDecisions();
-  const vis = await visibleMap(all);
+  const vis = await visibleMap(all, { prune: true });
   const order = { suggested: 0, confirmed: 1, dismissed: 2 };
   return all
     .filter((d) => vis.get(d.key))

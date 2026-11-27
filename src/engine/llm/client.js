@@ -206,7 +206,15 @@ async function tryModel(spec, { system, prompt, validate }, c, maxTransient = 6)
   let invalid = 0;
   for (;;) {
     try {
-      const r = await callModel({ system, prompt: invalid > 0 ? `${prompt}\n\nReturn ONLY valid JSON in the required format.` : prompt, spec });
+      console.log(`[llm] calling ${spec}`);
+      const ms = override.requestTimeoutMs || 0;
+      const call = callModel({ system, prompt: invalid > 0 ? `${prompt}\n\nReturn ONLY valid JSON in the required format.` : prompt, spec });
+      const r = ms
+        ? await Promise.race([
+            call,
+            new Promise((_, rej) => setTimeout(() => { const t = new Error(`${spec} request timed out after ${ms / 1000}s`); t.name = 'TimeoutError'; rej(t); }, ms)),
+          ])
+        : await call;
       stats.calls++;
       stats.promptTokens += r.promptTokens;
       stats.outputTokens += r.outputTokens;

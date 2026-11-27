@@ -20,6 +20,14 @@ modules:
       function: on-comment
       events:
         - avi:jira:commented:issue
+    - key: comment-edited-trigger
+      function: on-comment-edited
+      events:
+        - avi:jira:updated:comment
+    - key: comment-deleted-trigger
+      function: on-comment-deleted
+      events:
+        - avi:jira:deleted:comment
     - key: page-trigger
       function: on-page
       events:
@@ -37,6 +45,10 @@ modules:
       handler: index.handler
     - key: on-comment
       handler: index.onComment
+    - key: on-comment-edited
+      handler: index.onCommentEdited
+    - key: on-comment-deleted
+      handler: index.onCommentDeleted
     - key: on-page
       handler: index.onPage
     - key: capture-fn
