@@ -12,6 +12,7 @@ function request(who, src) {
 // 'ok' = the current user can open it, 'hidden' = exists but the user cannot, 'gone' = deleted. Fails closed.
 export async function checkSource(src) {
   if (!src) return 'hidden';
+  if (src.type === 'sample') return 'ok'; // built-in sample decisions have no restricted source
   try {
     const res = await request(api.asUser(), src);
     if (res.ok) return 'ok';
@@ -30,7 +31,8 @@ export async function canView(src) {
   return (await checkSource(src)) === 'ok';
 }
 
-const srcId = (s) => (!s ? 'none' : s.type === 'page' ? `p:${s.pageId}` : s.type === 'comment' ? `c:${s.commentId}` : `i:${s.issueId}`);
+const srcId = (s) =>
+  !s ? 'none' : s.type === 'page' ? `p:${s.pageId}` : s.type === 'comment' ? `c:${s.commentId}` : s.type === 'sample' ? `s:${s.id}` : `i:${s.issueId}`;
 
 // Returns Map(key -> boolean). Each distinct source is checked once, 8 at a time.
 // With prune: true, decisions whose source no longer exists are deleted (only for real decision keys).

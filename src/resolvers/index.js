@@ -4,6 +4,8 @@ import { listDecisions, listAllDecisions, setStatus } from '../store/decisions';
 import { listAlerts, setAlertStatus } from '../store/alerts';
 import { startBackfill, getBackfillStatus } from '../backfill';
 import { canView, visibleMap } from '../store/access';
+import { totalUsage, dailyCap } from '../store/llmstore';
+import { loadSample, clearSample } from '../store/sample';
 
 const resolver = new Resolver();
 
@@ -27,7 +29,10 @@ resolver.define('getRegister', async () => {
     .sort((a, b) => (order[a.status] - order[b.status]) || String(b.createdAt).localeCompare(String(a.createdAt)))
     .map((d) => {
       const s = d.source || {};
-      const where = s.type === 'page' ? `Page: ${s.title || s.pageId}` : `${s.issueKey || 'Issue'} ${s.type === 'issue' ? '(description)' : '(comment)'}`;
+      const where =
+        s.type === 'sample' ? 'Sample decision'
+        : s.type === 'page' ? `Page: ${s.title || s.pageId}`
+        : `${s.issueKey || 'Issue'} ${s.type === 'issue' ? '(description)' : '(comment)'}`;
       return { key: d.key, text: d.text, status: d.status, origin: d.origin || 'rules', where, createdAt: d.createdAt };
     });
 });
@@ -77,6 +82,18 @@ resolver.define('getChecking', async ({ context }) => {
   const m = await kvs.get(`checking:${issueId}`);
   return Boolean(m && Date.now() - m.t < 90000);
 });
+
+// "AI on" or "Rules mode", so users know which engine is judging.
+resolver.define('getAiStatus', async () => {
+  const used = await totalUsage();
+  const cap = dailyCap();
+  if (!process.env.GEMINI_API_KEY && !process.env.GROQ_API_KEY) return { mode: 'rules', text: 'Rules mode: no AI key is configured.' };
+  if (used >= cap) return { mode: 'rules', text: `Rules mode: the daily AI limit was reached (${used}/${cap}). It resets at midnight UTC.` };
+  return { mode: 'ai', text: `AI on: ${used}/${cap} AI calls used today.` };
+});
+
+resolver.define('loadSample', async () => loadSample());
+resolver.define('clearSample', async () => clearSample());
 
 resolver.define('startBackfill', async () => startBackfill());
 resolver.define('getBackfill', async () => getBackfillStatus());

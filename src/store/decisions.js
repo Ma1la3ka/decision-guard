@@ -7,6 +7,7 @@ const hash = (s) => createHash('sha256').update(String(s)).digest('hex').slice(0
 export function decisionKey(src) {
   if (src.type === 'comment') return `dec:comment:${src.commentId}`;
   if (src.type === 'issue') return `dec:issue:${src.issueId}`;
+  if (src.type === 'sample') return `dec:sample:${src.id}`;
   return `dec:page:${src.pageId}`;
 }
 
