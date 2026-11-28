@@ -15,7 +15,16 @@ modules:
       render: native
       title: Decision register
       route: decision-register
+  webtrigger:
+    - key: export-results
+      function: export-fn
+      response:
+        type: dynamic
   trigger:
+    - key: issue-created-trigger
+      function: on-issue-created
+      events:
+        - avi:jira:created:issue
     - key: comment-trigger
       function: on-comment
       events:
@@ -43,6 +52,8 @@ modules:
   function:
     - key: resolver
       handler: index.handler
+    - key: on-issue-created
+      handler: index.onIssueCreated
     - key: on-comment
       handler: index.onComment
     - key: on-comment-edited
@@ -57,6 +68,8 @@ modules:
     - key: backfill-fn
       handler: backfill.onBackfill
       timeoutSeconds: 120
+    - key: export-fn
+      handler: export.onExport
 resources:
   - key: main
     path: src/frontend/index.jsx

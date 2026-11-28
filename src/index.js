@@ -35,6 +35,14 @@ const clearChecking = async (issueId) => {
 };
 
 // ---- Triggers: enqueue a small job and return fast ------------------------------------------
+export async function onIssueCreated(event) {
+  const issueId = event.issue && event.issue.id;
+  console.log(`[trigger] issue CREATED issue=${issueId} key=${event.issue && event.issue.key}`);
+  if (!issueId) return;
+  await markChecking(String(issueId));
+  await queue.push({ body: { type: 'issue', issueId: String(issueId) } });
+}
+
 export async function onComment(event) {
   const issueId = event.issue && event.issue.id;
   const commentId = event.comment && event.comment.id;
@@ -90,6 +98,16 @@ async function fetchIssue(issueId) {
   return { key: data.key || null, summary: (data.fields && data.fields.summary) || '' };
 }
 
+// A whole ticket: title + description, for the check on newly created tickets.
+async function fetchIssueFull(issueId) {
+  const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=summary,description`);
+  if (!res.ok) throw new Error(`Jira issue fetch ${res.status}`);
+  const data = await res.json();
+  const summary = (data.fields && data.fields.summary) || '';
+  const desc = flattenAdf(data.fields && data.fields.description);
+  return { key: data.key || null, text: `${summary}\n${desc}`.trim() };
+}
+
 async function fetchPage(pageId) {
   const res = await api.asApp().requestConfluence(route`/wiki/api/v2/pages/${pageId}?body-format=atlas_doc_format`);
   if (!res.ok) throw new Error(`Confluence page fetch ${res.status}`);
@@ -127,6 +145,7 @@ async function shortlist(decs, workText, commentId) {
 }
 
 // ---- Conflict check: shortlist earlier decisions -> LLM judge (rules as last resort) ------------
+// commentId is a comment id, or "issue:<id>" when the work is a newly created ticket.
 async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
   if (text.length < 20) return;
   const own = `dec:comment:${commentId}`;
@@ -200,13 +219,13 @@ async function handleRemove(job) {
   }
 }
 
-// An edit that is no longer a decision: drop the old record. AI-found page decisions are kept
-// (the rules cannot judge them); an edited comment drops whatever was stored for it.
+// A re-read text that is no longer a decision: drop the old record. AI-found page decisions are kept
+// (the rules cannot judge them). A comment's text only changes through an edit, so it is dropped.
 async function dropIfStale(src) {
   const key = decisionKey(src);
   const existing = await kvs.get(key);
   if (!existing) return;
-  if (src.type === 'page' && existing.origin === 'ai') return; // rules cannot judge AI-found page decisions
+  if (src.type === 'page' && existing.origin === 'ai') return;
   await removeDecision(key);
   console.log(`[remove] ${key} is no longer a decision after the edit, removed`);
 }
@@ -220,6 +239,21 @@ export async function onCapture(event) {
     } catch (e) {
       console.error(`[remove] failed for ${JSON.stringify(job)}: ${e.message}`);
       throw e;
+    }
+    return;
+  }
+
+  // A newly created ticket: check it against the decisions on file (its own text is not captured here).
+  if (job.type === 'issue') {
+    try {
+      const it = await fetchIssueFull(job.issueId);
+      console.log(`[capture] new ticket ${it.key}: checking against decisions`);
+      await checkConflicts({ issueId: job.issueId, issueKey: it.key, summary: '', commentId: `issue:${job.issueId}`, text: it.text });
+    } catch (e) {
+      console.error(`[capture] failed for ${JSON.stringify(job)}: ${e.message}`);
+      throw e;
+    } finally {
+      await clearChecking(String(job.issueId));
     }
     return;
   }
@@ -239,7 +273,7 @@ export async function onCapture(event) {
       console.log(`[store] ${what} ${out.key} score=${r.score} | ${String(r.best).slice(0, 80)}`);
     } else {
       console.log(`[capture] ${job.type} ${job.commentId || job.pageId}: no decision score=${r.score}`);
-      await dropIfStale(src, Boolean(job.edited));
+      await dropIfStale(src);
     }
 
     if (isComment) {
