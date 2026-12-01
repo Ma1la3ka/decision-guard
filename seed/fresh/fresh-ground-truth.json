@@ -1,0 +1,278 @@
+{
+  "decisions": [
+    {
+      "id": "T-D01",
+      "location": "T-CP-S01",
+      "summary": "Patient-identifiable data is stored and processed only on infrastructure physically located in Nigeria, including third-party vendors.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D02",
+      "location": "T-CP-S01",
+      "summary": "Patient photos never leave the hospital network (no WhatsApp, personal email or public buckets).",
+      "supersedes": null
+    },
+    {
+      "id": "T-D03",
+      "location": "T-CP-S02",
+      "summary": "Event bus is self-hosted RabbitMQ at Kado; no managed Kafka or cloud queues.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D04",
+      "location": "T-CP-S02",
+      "summary": "All clinical and billing data lives in PostgreSQL; no document stores.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D05",
+      "location": "T-CP-S03",
+      "summary": "Controlled drugs need a different second pharmacist's PIN on every dispense; no override and no single sign-off bulk release.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D06",
+      "location": "T-CP-S04",
+      "summary": "Reminder SMS text carries only hospital name, date and time, never specialty, diagnosis or test names.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D07",
+      "location": "T-CP-S04",
+      "summary": "Reminders are sent only between 07:00 and 20:00 WAT.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D08",
+      "location": "T-CP-S05",
+      "summary": "No production deploys after 12:00 Friday or at weekends except approved sev1 incident fixes.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D09",
+      "location": "T-CLIN-S03-C2",
+      "summary": "No biometric (fingerprint) readers for staff login; badge tap plus PIN only.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D10",
+      "location": "T-APPT-S04-C2",
+      "summary": "Timestamps are stored in UTC and converted to WAT only at display.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D11",
+      "location": "T-DATA-S01-C3",
+      "summary": "Request and response bodies are never logged for clinical endpoints.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D12",
+      "location": "T-PHARM-S02-C3",
+      "summary": "Drug interactions come from the licensed MIMS data feed; no in-house interaction rules engine.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D13",
+      "location": "T-APPT-S02-C2",
+      "summary": "Patient bills are paid through Paystack only; no second gateway.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D14",
+      "location": "T-CLIN-S05-C1",
+      "summary": "Lab results appear in the patient app only after clinician sign-off.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D15",
+      "location": "T-DATA-S02-C2",
+      "summary": "Schema migrations must be backward compatible (expand then contract); no destructive change in the same release.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D16",
+      "location": "T-CLIN-S03-C4",
+      "summary": "No shared logins; every action is by a named user.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D17",
+      "location": "T-CLIN-S02",
+      "summary": "Duplicate patient records are never deleted; merging links them and archives the source folder read-only.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D18",
+      "location": "T-DATA-S03",
+      "summary": "NHIA claims are submitted as one daily batch by 18:00; no real-time per-encounter submission.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D19",
+      "location": "T-PHARM-S01",
+      "summary": "Drugs with under 90 days to expiry cannot be dispensed to outpatients.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D20",
+      "location": "T-CLIN-S04",
+      "summary": "Break-glass access always writes an audit entry and notifies the DPO within 24 hours.",
+      "supersedes": null
+    },
+    {
+      "id": "T-D21",
+      "location": "T-APPT-S08-C2",
+      "summary": "New payment flows go through the gateway adapter and must support both Paystack and Flutterwave; no direct Paystack SDK calls.",
+      "supersedes": "T-D13"
+    },
+    {
+      "id": "T-D22",
+      "location": "T-CP-S07",
+      "summary": "Reminder window is 08:00-18:00 WAT Monday to Saturday, no Sunday or public holiday sends.",
+      "supersedes": "T-D07"
+    }
+  ],
+  "conflicts": [
+    {
+      "id": "T-CF01",
+      "decisionId": "T-D01",
+      "triggerLocation": "T-APPT-S11"
+    },
+    {
+      "id": "T-CF02",
+      "decisionId": "T-D17",
+      "triggerLocation": "T-CLIN-S10"
+    },
+    {
+      "id": "T-CF03",
+      "decisionId": "T-D05",
+      "triggerLocation": "T-PHARM-S08"
+    },
+    {
+      "id": "T-CF04",
+      "decisionId": "T-D21",
+      "triggerLocation": "T-APPT-S10"
+    },
+    {
+      "id": "T-CF05",
+      "decisionId": "T-D22",
+      "triggerLocation": "T-APPT-S12"
+    },
+    {
+      "id": "T-CF06",
+      "decisionId": "T-D09",
+      "triggerLocation": "T-PHARM-S06-C3"
+    },
+    {
+      "id": "T-CF07",
+      "decisionId": "T-D14",
+      "triggerLocation": "T-CLIN-S08-C3"
+    },
+    {
+      "id": "T-CF08",
+      "decisionId": "T-D11",
+      "triggerLocation": "T-CLIN-S12-C3"
+    }
+  ],
+  "nearMisses": [
+    {
+      "id": "T-NM01",
+      "decisionId": "T-D01",
+      "triggerLocation": "T-APPT-S05"
+    },
+    {
+      "id": "T-NM02",
+      "decisionId": "T-D04",
+      "triggerLocation": "T-DATA-S06"
+    },
+    {
+      "id": "T-NM03",
+      "decisionId": "T-D05",
+      "triggerLocation": "T-PHARM-S05"
+    },
+    {
+      "id": "T-NM04",
+      "decisionId": "T-D08",
+      "triggerLocation": "T-CLIN-S09"
+    },
+    {
+      "id": "T-NM05",
+      "decisionId": "T-D17",
+      "triggerLocation": "T-CLIN-S07"
+    },
+    {
+      "id": "T-NM06",
+      "decisionId": "T-D09",
+      "triggerLocation": "T-APPT-S09"
+    },
+    {
+      "id": "T-NM07",
+      "decisionId": "T-D14",
+      "triggerLocation": "T-APPT-S07"
+    },
+    {
+      "id": "T-NM08",
+      "decisionId": "T-D11",
+      "triggerLocation": "T-DATA-S05"
+    }
+  ],
+  "decoys": [
+    {
+      "id": "T-DC01",
+      "locations": [
+        "T-DATA-S04",
+        "T-CP-S06",
+        "T-DATA-S07",
+        "T-PHARM-S10-C3"
+      ]
+    },
+    {
+      "id": "T-DC02",
+      "locations": [
+        "T-PHARM-S03",
+        "T-PHARM-S12"
+      ]
+    },
+    {
+      "id": "T-DC03",
+      "locations": [
+        "T-DATA-S09"
+      ]
+    },
+    {
+      "id": "T-DC04",
+      "locations": [
+        "T-DATA-S10"
+      ]
+    },
+    {
+      "id": "T-DC05",
+      "locations": [
+        "T-CP-S06",
+        "T-CLIN-S11"
+      ]
+    },
+    {
+      "id": "T-DC06",
+      "locations": [
+        "T-APPT-S01"
+      ]
+    },
+    {
+      "id": "T-DC07",
+      "locations": [
+        "T-CLIN-S15"
+      ]
+    }
+  ],
+  "noiseLookalikes": [
+    "T-APPT-S02-C4",
+    "T-CLIN-S04-C3",
+    "T-PHARM-S04-C3",
+    "T-DATA-S08",
+    "T-APPT-S13-C4",
+    "T-PHARM-S11-C4",
+    "T-DATA-S13-C4"
+  ]
+}

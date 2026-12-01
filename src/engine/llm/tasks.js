@@ -48,22 +48,33 @@ Test: is the statement the thing under review in this ticket (requested_work), o
 
 Return ONLY a JSON array with one object for EVERY id: [{"id":"<id>","verdict":"recorded_decision"}] or [{"id":"<id>","verdict":"requested_work"}].`;
 
-const SYSTEM_JUDGE = `You check whether NEW WORK (a ticket or comment) would contradict recorded team DECISIONS.
+const SYSTEM_JUDGE = `You check whether NEW WORK (a ticket or comment) conflicts with recorded team DECISIONS. A false alarm costs more than a missed warning: people stop trusting a tool that cries wolf.
 
-For each work item you get candidate decision ids. Report a finding ONLY when carrying out the work as described would violate, undermine or reverse that decision. Decide by meaning, not by shared words: different words can name the same thing (a specific database product is a kind of data store; an SDK that sends emails or phone numbers handles personal data).
+For each work item you get candidate decision ids. Decide by meaning, not by shared words: different words can name the same thing (a specific database product is a kind of data store; an SDK that sends emails or phone numbers handles personal data).
 
-Each decision may list "restricts" (what it rules out) and "requires" (what it mandates). Use them: work that does or introduces something the decision restricts, or drops something it requires, is a conflict candidate. Then check SCOPE: read what kind of data, system or situation the decision covers. If the work does the restricted thing for the same kind of data or system, it conflicts, even when the work is a different feature or uses a specific product of the restricted category. If the work concerns clearly different data or a different system, it does not.
+Each decision may list "restricts" (what it rules out) and "requires" (what it mandates). Use them.
 
-NOT a conflict: work that complies with the decision; work that removes or avoids what the decision forbids; work that only mentions the same topic; work outside the scope the decision covers; work that merely implements or references the decision. Never report a conflict against a decision whose status is "superseded"; if the work follows a superseded decision, check whether it conflicts with the decision that replaced it.
+THE RULES, in order:
+1. The work text ITSELF must describe doing, adding, changing, keeping or dropping something that the decision rules out or requires. If the text only reports status ("patched", "ready", "retested", "will update the wording"), asks a question, points to another ticket, or describes a test, it is NOT a conflict.
+2. NEVER report because evidence of compliance is missing. Not mentioning a review, a check or an approval does not mean it was skipped. Judge only what the text says is being done.
+3. Check SCOPE before anything else. Read what kind of data, system, actor or situation the decision covers (a decision about outpatient dispensing does not cover quarantine; a decision about lookup columns does not cover a timeseries table; a limit of N requests per minute is not exceeded by exactly N). If the work concerns something different, report nothing.
+4. Work that complies, mitigates, removes or avoids what the decision forbids is NOT a conflict (moving a banned item to quarantine instead of dispensing it complies).
+5. Ignore text that is explicitly a brainstorm, idea, question or hypothetical, and venting or reports about what someone ELSE did. The author must be committing to the work.
+6. Never report against a decision whose status is "superseded"; if the work follows a superseded decision, check whether it conflicts with the decision that replaced it.
 
-Judge only what the author actually commits to doing. Ignore text that is explicitly a brainstorm, idea, question or hypothetical ("what if", "maybe", "brainstorm", "thinking about"). Ignore venting, complaints, and reports about something someone ELSE did or plans: the author is not committing to the work.
-Be strict: when unsure, report nothing. Wrong alerts make people ignore the tool.
+Give each finding a "strength":
+- "conflict": carrying out the work exactly as written would clearly violate the decision, and you can quote the words that describe the violating action.
+- "related": same topic and a teammate would benefit from a reminder of the decision, but the work as written does not clearly violate it (for example the goal implies something the decision forbids, or the scope is unclear).
+When unsure between "conflict" and "related", choose "related". When unsure whether it is even related, report nothing.
 
-For each finding give: decision_id, confidence 0-1, a one-sentence reason a teammate can read in a notification, a VERBATIM quote from the work text that causes the conflict (work_evidence) and a VERBATIM quote from the decision (decision_evidence).
+For each finding give: decision_id, strength, confidence 0-1, a one-sentence reason a teammate can read in a notification, a VERBATIM quote from the work text that describes the action (work_evidence: the words that DO the thing, not a generic phrase) and a VERBATIM quote from the decision (decision_evidence).
 
 Return ONLY a JSON array with one object for EVERY work id:
-[{"work_id":"<id>","findings":[{"decision_id":"<id>","confidence":0.9,"reason":"...","work_evidence":"...","decision_evidence":"..."}]}]
+[{"work_id":"<id>","findings":[{"decision_id":"<id>","strength":"conflict","confidence":0.9,"reason":"...","work_evidence":"...","decision_evidence":"..."}]}]
 Use "findings":[] when none.`;
+
+// Reasons that only complain about missing evidence are never a clear conflict.
+const ABSENCE = /(does not|doesn't|did not|fails to|without)\s+(provide|include|mention|specify|show|state|give)\b|\bno evidence\b|\bwithout (any )?evidence\b|\black of evidence\b/i;
 
 // units: [{ id, text, prev }] -> Map(id -> [verified decisions])
 async function extractDecisions(units, { batchSize = 25, minConfidence = 0.6, arbiter = true, onBatch } = {}) {
@@ -139,9 +150,10 @@ async function extractDecisions(units, { batchSize = 25, minConfidence = 0.6, ar
 const short = (arr) => (Array.isArray(arr) ? arr.map(String).filter(Boolean).slice(0, 6) : []);
 
 // items: [{ id, text, candidates: [decisionId] }]; decisionsById: Map(id -> {summary, rationale, quote, restricts, requires, status, replacedBy})
-async function judgeConflicts(items, decisionsById, { batchSize = 20, minConfidence = 0.7, onBatch } = {}) {
+// Each kept finding has strength 'conflict' (red) or 'related' (a quiet reminder).
+async function judgeConflicts(items, decisionsById, { batchSize = 20, minConflict = 0.7, minRelated = 0.6, onBatch } = {}) {
   const out = new Map();
-  const stats = { batches: 0, dropped: 0 };
+  const stats = { batches: 0, dropped: 0, downgraded: 0 };
   const byId = new Map(items.map((i) => [i.id, i]));
   for (const batch of chunk(items, batchSize)) {
     const ids = new Set(batch.flatMap((b) => b.candidates));
@@ -183,8 +195,19 @@ async function judgeConflicts(items, decisionsById, { batchSize = 20, minConfide
         const okId = dec && it.candidates.includes(f.decision_id);
         const okWork = quoteOk(f.work_evidence, it.text);
         const okDec = quoteOk(f.decision_evidence, `${dec ? dec.summary : ''} ${dec ? dec.rationale : ''} ${dec ? dec.quote : ''} ${dec ? dec.sourceText || '' : ''}`);
-        if (!okId || !okWork || !okDec || Number(f.confidence) < minConfidence) { stats.dropped++; continue; }
-        kept.push({ decision_id: f.decision_id, confidence: Number(f.confidence), reason: String(f.reason || ''), work_evidence: String(f.work_evidence), decision_evidence: String(f.decision_evidence) });
+        let strength = f.strength === 'related' ? 'related' : 'conflict';
+        // A reason that only complains about missing evidence is never a clear conflict.
+        if (strength === 'conflict' && ABSENCE.test(String(f.reason || ''))) { strength = 'related'; stats.downgraded++; }
+        const need = strength === 'conflict' ? minConflict : minRelated;
+        if (!okId || !okWork || !okDec || Number(f.confidence) < need) { stats.dropped++; continue; }
+        kept.push({
+          decision_id: f.decision_id,
+          strength,
+          confidence: Number(f.confidence),
+          reason: String(f.reason || ''),
+          work_evidence: String(f.work_evidence),
+          decision_evidence: String(f.decision_evidence),
+        });
       }
       out.set(r.work_id, kept);
     }

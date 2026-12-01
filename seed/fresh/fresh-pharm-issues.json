@@ -1,0 +1,439 @@
+[
+  {
+    "seedId": "T-PHARM-S01",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Document: expiry blocking rule for dispensing",
+    "description": "Reference ticket documenting the rule agreed with the PCN liaison, following NAFDAC guidance. The dispensing screen refuses any batch with fewer than 90 days to expiry for outpatient dispensing. Such batches move to a quarantine location and are returned to the supplier or destroyed with a witness.",
+    "labels": [
+      "expiry",
+      "compliance"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 8,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S01-C1",
+        "author": "U05",
+        "body": "this is already live on the till screen, just documenting so nobody removes the check"
+      },
+      {
+        "seedCommentId": "T-PHARM-S01-C2",
+        "author": "U07",
+        "body": "tested with a batch expiring in 60 days, blocked properly. message says 'batch not available' which confuses staff"
+      },
+      {
+        "seedCommentId": "T-PHARM-S01-C3",
+        "author": "U05",
+        "body": "will change wording to near expiry, move to quarantine"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S02",
+    "project": "PHARM",
+    "type": "Story",
+    "summary": "Drug interaction warnings at prescribing",
+    "description": "Prescribers and pharmacists want warnings for major interactions and allergy cross-reactions at order entry. We need a source of interaction data covering drugs registered in Nigeria and a way to show alerts without alert fatigue. Severity levels map to hard stop, warn and info.",
+    "labels": [
+      "clinical-safety",
+      "formulary"
+    ],
+    "priority": "High",
+    "status": "In Progress",
+    "createdOrder": 12,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S02-C1",
+        "author": "U05",
+        "body": "i can start writing rules for the top 200 drug pairs"
+      },
+      {
+        "seedCommentId": "T-PHARM-S02-C2",
+        "author": "U10",
+        "body": "please dont. we cant maintain clinical rules ourselves, who signs off every update"
+      },
+      {
+        "seedCommentId": "T-PHARM-S02-C3",
+        "author": "U02",
+        "body": "agree. we buy the licensed MIMS data feed and use that, not building our own interaction engine. sprint is better spent on the ui"
+      },
+      {
+        "seedCommentId": "T-PHARM-S02-C4",
+        "author": "U11",
+        "body": "quote from mims nigeria is about 4.2m naira per year, within budget"
+      },
+      {
+        "seedCommentId": "T-PHARM-S02-C5",
+        "author": "U05",
+        "body": "ok ill drop my spreadsheet then lol"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S03",
+    "project": "PHARM",
+    "type": "Story",
+    "summary": "Controlled drugs: second pharmacist PIN step",
+    "description": "Implement the dispense flow from the controlled drugs runbook. After verification the module asks a different pharmacist to enter their PIN before the dispense completes. Register entries record both ids and the lot number.",
+    "labels": [
+      "controlled-drugs",
+      "dispensing"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 16,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S03-C1",
+        "author": "U05",
+        "body": "works in qa, second pharmacist cannot be the same account obviously"
+      },
+      {
+        "seedCommentId": "T-PHARM-S03-C2",
+        "author": "U07",
+        "body": "tried with the manager account, still asks for a second pin. good"
+      },
+      {
+        "seedCommentId": "T-PHARM-S03-C3",
+        "author": "U05",
+        "body": "yes the runbook says no override"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S04",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Reorder point calculation",
+    "description": "Compute reorder thresholds from 90 day average usage plus safety stock for each site. Items with erratic usage, such as antimalarials in the rainy season, need a seasonal factor. Output goes to the purchasing dashboard.",
+    "labels": [
+      "inventory"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 20,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S04-C1",
+        "author": "U05",
+        "body": "seasonal factor for artemether done, rains start april"
+      },
+      {
+        "seedCommentId": "T-PHARM-S04-C2",
+        "author": "U09",
+        "body": "wrote the usage view, 90 day rolling"
+      },
+      {
+        "seedCommentId": "T-PHARM-S04-C3",
+        "author": "U12",
+        "body": "didnt we decide controlled drugs are never auto reordered?"
+      },
+      {
+        "seedCommentId": "T-PHARM-S04-C4",
+        "author": "U05",
+        "body": "no that was just a suggestion from the pcn visit, nothing was decided. purchasing approves manually for now"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S05",
+    "project": "PHARM",
+    "type": "Story",
+    "summary": "OTC quick dispense for non-prescription items",
+    "description": "For paracetamol, ORS, antacids and other items on the open-sale list, add a one-screen sale flow so a single pharmacy assistant can serve walk-in customers without creating a prescription. Controlled and prescription-only items are excluded from the quick flow and stay blocked there.",
+    "labels": [
+      "otc",
+      "dispensing"
+    ],
+    "priority": "Low",
+    "status": "Done",
+    "createdOrder": 25,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S05-C1",
+        "author": "U05",
+        "body": "queue at the garki walk-in counter is crazy at 5pm, this helps"
+      },
+      {
+        "seedCommentId": "T-PHARM-S05-C2",
+        "author": "U07",
+        "body": "tried adding tramadol, blocked as intended"
+      },
+      {
+        "seedCommentId": "T-PHARM-S05-C3",
+        "author": "U05",
+        "body": "good"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S06",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Pharmacy till hardware refresh",
+    "description": "Tills at the Garki and Nasarawa pharmacies are 6 years old. Replace with new thermal printers, barcode scanners and card readers. Procurement wants specs by next week.",
+    "labels": [
+      "hardware",
+      "procurement"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 30,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S06-C1",
+        "author": "U05",
+        "body": "need 14 tills across 4 sites"
+      },
+      {
+        "seedCommentId": "T-PHARM-S06-C2",
+        "author": "U11",
+        "body": "quotes in for printers and scanners, ok on price"
+      },
+      {
+        "seedCommentId": "T-PHARM-S06-C3",
+        "author": "U12",
+        "body": "procurement already got a quote for 40 zkteco fingerprint readers for the pharmacy tills, ill ask them to raise the PO. staff login is faster with a finger than card plus pin"
+      },
+      {
+        "seedCommentId": "T-PHARM-S06-C4",
+        "author": "U05",
+        "body": "good, pharmacists always complain about pin typing"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S07",
+    "project": "PHARM",
+    "type": "Bug",
+    "summary": "Stock count mismatch at Nasarawa pharmacy",
+    "description": "The month-end physical count at Nasarawa differs from system stock by 214 units across 9 items. Most variances are in the amoxicillin range. Suspect partial pack handling when dispensing loose tablets.",
+    "labels": [
+      "bug",
+      "inventory"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 35,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S07-C1",
+        "author": "U05",
+        "body": "loose tablets count as 1 unit when the pack is broken, thats the bug"
+      },
+      {
+        "seedCommentId": "T-PHARM-S07-C2",
+        "author": "U12",
+        "body": "i can fix the conversion factor"
+      },
+      {
+        "seedCommentId": "T-PHARM-S07-C3",
+        "author": "U05",
+        "body": "also check returned stock lines"
+      },
+      {
+        "seedCommentId": "T-PHARM-S07-C4",
+        "author": "U07",
+        "body": "will add test cases"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S08",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Faster ward stock top-up for night shifts",
+    "description": "Night nurses wait too long for ward stock because two pharmacists are rarely free at the same time. Change the requisition flow so one pharmacist can release morphine and pethidine ampoules to ward stock in bulk with a single sign-off once the nurse in charge approves the requisition. This should shrink the night queue.",
+    "labels": [
+      "wards",
+      "controlled-drugs"
+    ],
+    "priority": "High",
+    "status": "To Do",
+    "createdOrder": 39,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S08-C1",
+        "author": "U10",
+        "body": "wards at ph keep complaining about night delays"
+      },
+      {
+        "seedCommentId": "T-PHARM-S08-C2",
+        "author": "U05",
+        "body": "i can configure the requisition type"
+      },
+      {
+        "seedCommentId": "T-PHARM-S08-C3",
+        "author": "U04",
+        "body": "estimated 3 days dev"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S09",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Import supplier price lists from CSV",
+    "description": "Purchasing receives price lists from distributors such as Emzor, Fidson and May & Baker as CSV or Excel files. Add an importer that maps product codes and updates the purchase price, flagging increases above 10 percent for review.",
+    "labels": [
+      "purchasing",
+      "import"
+    ],
+    "priority": "Low",
+    "status": "In Progress",
+    "createdOrder": 47,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S09-C1",
+        "author": "U12",
+        "body": "mapping by NAFDAC reg number works better than product name"
+      },
+      {
+        "seedCommentId": "T-PHARM-S09-C2",
+        "author": "U05",
+        "body": "some suppliers send xls not csv"
+      },
+      {
+        "seedCommentId": "T-PHARM-S09-C3",
+        "author": "U12",
+        "body": "will support xlsx"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S10",
+    "project": "PHARM",
+    "type": "Story",
+    "summary": "NAFDAC batch recall workflow",
+    "description": "When NAFDAC issues a recall notice, the pharmacy manager should be able to flag a batch, list all sites holding it, quarantine stock and see which patients received it. The output is a report for the PCN liaison.",
+    "labels": [
+      "recall",
+      "compliance"
+    ],
+    "priority": "High",
+    "status": "In Progress",
+    "createdOrder": 51,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S10-C1",
+        "author": "U05",
+        "body": "last recall was done by phone, took 2 days"
+      },
+      {
+        "seedCommentId": "T-PHARM-S10-C2",
+        "author": "U12",
+        "body": "patient list query is easy, we have lot numbers on dispenses"
+      },
+      {
+        "seedCommentId": "T-PHARM-S10-C3",
+        "author": "U03",
+        "body": "patient lists stay inside the system, no export to email"
+      },
+      {
+        "seedCommentId": "T-PHARM-S10-C4",
+        "author": "U05",
+        "body": "pdf with lot, site and count is enough"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S11",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Cold-chain temperature logging for fridges",
+    "description": "Insulin and vaccine fridges at all sites need continuous temperature logging with alerts when readings go outside 2 to 8 C. Sensors push readings to the pharmacy system every 5 minutes. Alerts go to the pharmacist on duty by SMS.",
+    "labels": [
+      "cold-chain",
+      "iot"
+    ],
+    "priority": "High",
+    "status": "In Progress",
+    "createdOrder": 55,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S11-C1",
+        "author": "U05",
+        "body": "sensors arrived at kado"
+      },
+      {
+        "seedCommentId": "T-PHARM-S11-C2",
+        "author": "U08",
+        "body": "gateway hardware sits in the server room"
+      },
+      {
+        "seedCommentId": "T-PHARM-S11-C3",
+        "author": "U12",
+        "body": "readings stored in a postgres timeseries table"
+      },
+      {
+        "seedCommentId": "T-PHARM-S11-C4",
+        "author": "U05",
+        "body": "what if we also put sensors on the ward fridges? maybe next phase"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S12",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Inter-branch stock transfer",
+    "description": "Allow the pharmacy manager at one site to request a transfer of stock from another site, for example Garki to Nasarawa. Includes a dispatch note, in-transit status and a receipt confirmation step. Controlled items follow the two-person rule at both ends.",
+    "labels": [
+      "inventory",
+      "transfer"
+    ],
+    "priority": "Medium",
+    "status": "To Do",
+    "createdOrder": 58,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S12-C1",
+        "author": "U05",
+        "body": "transfers take 3 days by courier"
+      },
+      {
+        "seedCommentId": "T-PHARM-S12-C2",
+        "author": "U12",
+        "body": "will model in-transit as a separate location"
+      },
+      {
+        "seedCommentId": "T-PHARM-S12-C3",
+        "author": "U07",
+        "body": "need a test for partial receipts"
+      }
+    ]
+  },
+  {
+    "seedId": "T-PHARM-S13",
+    "project": "PHARM",
+    "type": "Task",
+    "summary": "Daily dispensing report for pharmacy managers",
+    "description": "Dashboard page that lists items dispensed per day by site with value in naira. Managers use it to spot unusual volumes. Export to Excel is allowed for managers only.",
+    "labels": [
+      "reporting",
+      "pharmacy"
+    ],
+    "priority": "Low",
+    "status": "To Do",
+    "createdOrder": 61,
+    "comments": [
+      {
+        "seedCommentId": "T-PHARM-S13-C1",
+        "author": "U05",
+        "body": "we want drill down by pharmacist"
+      },
+      {
+        "seedCommentId": "T-PHARM-S13-C2",
+        "author": "U09",
+        "body": "yes can do from the existing view"
+      },
+      {
+        "seedCommentId": "T-PHARM-S13-C3",
+        "author": "U12",
+        "body": "will add naira formatting"
+      }
+    ]
+  }
+]

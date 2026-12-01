@@ -1,0 +1,356 @@
+INFO    2026-12-01T11:19:41.038Z 8c6ac1cd-1d60-4b71-8cc0-f481b1651242 [backfill] issues batch: 10 issues, 0 comments, AI 0 + rules 0 new decisions (10 sent to AI), AI calls so far 0
+INFO    2026-12-01T11:19:44.550Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:19:52.842Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling gemini-3.1-flash-lite
+WARN    2026-12-01T11:20:17.843Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-12-01T11:20:20.843Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:20:24.978Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling gemini-3.1-flash-lite
+WARN    2026-12-01T11:20:34.891Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] gemini-3.1-flash-lite unavailable (missing id c:10001), switching to groq:openai/gpt-oss-120b
+INFO    2026-12-01T11:20:34.892Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-12-01T11:20:44.994Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:20:49.921Z e4963e1c-6a6a-4aaa-bf35-24879708ff3e [backfill] issues batch: 10 issues, 31 comments, AI 8 + rules 0 new decisions (38 sent to AI), AI calls so far 5
+INFO    2026-12-01T11:21:03.742Z 113322cd-9966-4577-be1e-6f30a45feee7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:21:06.961Z 113322cd-9966-4577-be1e-6f30a45feee7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:21:14.107Z 113322cd-9966-4577-be1e-6f30a45feee7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:21:15.748Z 113322cd-9966-4577-be1e-6f30a45feee7 [backfill] issues batch: 10 issues, 38 comments, AI 9 + rules 0 new decisions (46 sent to AI), AI calls so far 8
+INFO    2026-12-01T11:21:29.138Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [llm] calling gemini-3.1-flash-lite
+WARN    2026-12-01T11:21:54.139Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-12-01T11:21:57.139Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:01.846Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:06.271Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:08.364Z e7accf3b-8ea0-4eb0-a7fa-5cd70b27ffa1 [backfill] issues batch: 10 issues, 36 comments, AI 7 + rules 0 new decisions (39 sent to AI), AI calls so far 11
+INFO    2026-12-01T11:22:42.699Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:47.604Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:52.178Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:22:55.473Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling gemini-3.1-flash-lite
+WARN    2026-12-01T11:23:00.298Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] gemini-3.1-flash-lite unavailable (missing id c:10132), switching to groq:openai/gpt-oss-120b
+INFO    2026-12-01T11:23:00.299Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-12-01T11:23:08.715Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:23:11.567Z e34500e7-e2cf-4ca3-bb65-638beb926d90 [backfill] issues batch: 10 issues, 34 comments, AI 4 + rules 0 new decisions (39 sent to AI), AI calls so far 17
+INFO    2026-12-01T11:23:52.986Z a40bb9a6-bb6a-4de0-acb8-3d632e529195 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:07.371Z a40bb9a6-bb6a-4de0-acb8-3d632e529195 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:11.552Z a40bb9a6-bb6a-4de0-acb8-3d632e529195 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:12.975Z a40bb9a6-bb6a-4de0-acb8-3d632e529195 [backfill] issues batch: 10 issues, 33 comments, AI 4 + rules 0 new decisions (38 sent to AI), AI calls so far 20
+INFO    2026-12-01T11:24:26.378Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:31.674Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:43.975Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [llm] calling gemini-3.1-flash-lite
+WARN    2026-12-01T11:24:45.957Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [llm] gemini-3.1-flash-lite 503 - retrying in 3s (attempt 2/2)
+INFO    2026-12-01T11:24:48.957Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:50.354Z e3de1c9a-fc65-47a6-b83e-52f404459d8e [backfill] issues batch: 8 issues, 26 comments, AI 9 + rules 0 new decisions (31 sent to AI), AI calls so far 23
+INFO    2026-12-01T11:24:52.080Z 86440ba9-24bc-4492-bee1-ccd7bda66999 [backfill] pages batch: 10 pages, AI 0 + rules 0 new decisions, AI calls so far 23
+INFO    2026-12-01T11:24:53.672Z 61407f8e-e0fb-4037-9e15-4cabdedba4d5 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:24:57.317Z 61407f8e-e0fb-4037-9e15-4cabdedba4d5 [backfill] pages batch: 4 pages, AI 3 + rules 0 new decisions, AI calls so far 24
+INFO    2026-12-01T11:24:59.072Z 907cc923-8c82-4dc4-bda3-539017525d55 [backfill] DONE: 68 issues, 198 comments, 14 pages, 44 decisions (44 by AI), 24 AI calls; 50 tickets queued for re-check (about 10 min)
+INFO    2026-12-01T11:25:01.187Z 5905f275-fbf7-4668-8cc2-5749d636d348 [capture] new ticket DATA-13: capturing and checking
+INFO    2026-12-01T11:25:01.626Z 5905f275-fbf7-4668-8cc2-5749d636d348 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:13.177Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [capture] new ticket PHARM-13: capturing and checking
+INFO    2026-12-01T11:25:13.837Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:14.552Z 5905f275-fbf7-4668-8cc2-5749d636d348 [capture] dec:issue:10067: AI found no team decision
+INFO    2026-12-01T11:25:15.182Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:19.442Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [store] updated dec:issue:10066 via AI | Excel export functionality is restricted to pharmacy managers only. Access contr
+INFO    2026-12-01T11:25:25.114Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [capture] new ticket DATA-12: capturing and checking
+INFO    2026-12-01T11:25:25.614Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:26.846Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [capture] dec:issue:10065: AI found no team decision
+INFO    2026-12-01T11:25:28.905Z 5905f275-fbf7-4668-8cc2-5749d636d348 [conflict] semantic: embedded 40 new, top comment:10196=0.70 comment:10006=0.67 comment:10027=0.64
+INFO    2026-12-01T11:25:28.906Z 5905f275-fbf7-4668-8cc2-5749d636d348 [conflict] shortlist: DATA-13 | DATA-1 | PHARM-2 | PHARM-1 | CLIN-9 | PHARM-10 | DATA-3 | APPT-14 | APPT-7 | APPT-7
+INFO    2026-12-01T11:25:28.965Z 5905f275-fbf7-4668-8cc2-5749d636d348 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:30.096Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [conflict] semantic: embedded 27 new, top issue:10015=0.74 comment:10092=0.69 issue:10031=0.67
+INFO    2026-12-01T11:25:30.097Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [conflict] shortlist: PHARM-1 | PHARM-6 | PHARM-5 | PHARM-4 | PHARM-3 | DATA-3 | PHARM-10 | APPT-7 | APPT-14
+INFO    2026-12-01T11:25:30.216Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:30.321Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [conflict] semantic: embedded 3 new, top comment:10190=0.80 comment:10117=0.64 comment:10047=0.64
+INFO    2026-12-01T11:25:30.322Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [conflict] shortlist: DATA-12 | CLIN-10 | DATA-3 | DATA-3 | APPT-2 | CLIN-5 | DATA-4 | APPT-1 | PHARM-1
+INFO    2026-12-01T11:25:30.433Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:31.152Z 7c5fdc5a-a7f4-4611-8586-35166453f14f [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:25:35.655Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [capture] new ticket APPT-14: capturing and checking
+INFO    2026-12-01T11:25:35.773Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:37.005Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:41.014Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [store] updated dec:issue:10064 via AI | Patient surveys must be anonymous and links must be single-use. Privacy and data
+INFO    2026-12-01T11:25:43.315Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [conflict] semantic: embedded 0 new, top comment:10186=0.73 issue:10051=0.65 comment:10006=0.64
+INFO    2026-12-01T11:25:43.316Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [conflict] shortlist: APPT-14 | APPT-11 | DATA-1 | RFC-014: Appointment Reminders | APPT-6 | APPT-7 | APPT-1 | CLIN-1
+INFO    2026-12-01T11:25:43.413Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:44.384Z 2693890b-14a3-4cfd-9f0e-89d67a07884e [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:25:44.912Z 5905f275-fbf7-4668-8cc2-5749d636d348 [conflict] ALERT alert:10067:comment:10196 conf=0.9 | On-call paging is restricted to severity 1 incidents, but the proposed alert on API error rates does
+INFO    2026-12-01T11:25:46.090Z d1b4d909-13f0-427b-8f9e-25b78b8e987d [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:25:47.626Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [capture] new ticket PHARM-12: capturing and checking
+INFO    2026-12-01T11:25:47.674Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:50.722Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:54.903Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [store] updated dec:issue:10063 via AI | Controlled items require dual-person verification at both the dispatch and recei
+INFO    2026-12-01T11:25:57.670Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [conflict] semantic: embedded 1 new, top issue:10015=0.70 comment:10092=0.67 comment:10061=0.67
+INFO    2026-12-01T11:25:57.671Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [conflict] shortlist: PHARM-1 | PHARM-6 | PHARM-4 | PHARM-13 | PHARM-3 | PHARM-5 | APPT-7 | CLIN-14
+INFO    2026-12-01T11:25:57.716Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:25:58.948Z 937a39fe-e1d7-4dcd-b7a8-6fa9c7442953 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:25:59.714Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [capture] new ticket CLIN-15: capturing and checking
+INFO    2026-12-01T11:25:59.773Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:03.896Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:07.983Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [store] updated dec:issue:10062 via AI | Wound photos must be restricted to the clinical image store and internal system 
+INFO    2026-12-01T11:26:10.319Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [conflict] semantic: embedded 1 new, top comment:10180=0.74 comment:10021=0.73 comment:10092=0.68
+INFO    2026-12-01T11:26:10.320Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [conflict] shortlist: CLIN-15 | CLIN-3 | PHARM-6 | CLIN-3 | PHARM-2 | APPT-7 | DATA-7
+INFO    2026-12-01T11:26:10.370Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:11.594Z b85f74db-4266-4a55-b172-f16de22705d6 [capture] new ticket DATA-11: capturing and checking
+INFO    2026-12-01T11:26:11.623Z b85f74db-4266-4a55-b172-f16de22705d6 [capture] dec:issue:10061: AI found no team decision
+INFO    2026-12-01T11:26:12.383Z 13cbb302-9bef-4c50-a3be-8628d4678d74 [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-12-01T11:26:13.904Z b85f74db-4266-4a55-b172-f16de22705d6 [conflict] semantic: embedded 1 new, top comment:10023=0.66 comment:10021=0.65 comment:10027=0.63
+INFO    2026-12-01T11:26:13.905Z b85f74db-4266-4a55-b172-f16de22705d6 [conflict] shortlist: CLIN-3 | CLIN-3 | PHARM-2 | CLIN-14 | APPT-6 | DATA-3 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:26:13.964Z b85f74db-4266-4a55-b172-f16de22705d6 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:14.795Z b85f74db-4266-4a55-b172-f16de22705d6 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:26:24.114Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [capture] new ticket PHARM-11: capturing and checking
+INFO    2026-12-01T11:26:24.145Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [capture] dec:issue:10060: AI found no team decision
+INFO    2026-12-01T11:26:26.303Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [conflict] semantic: embedded 0 new, top comment:10092=0.70 issue:10015=0.68 comment:10174=0.67
+INFO    2026-12-01T11:26:26.304Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [conflict] shortlist: PHARM-6 | PHARM-1 | PHARM-11 | DATA-1 | CLIN-3 | PHARM-13 | DATA-3
+INFO    2026-12-01T11:26:26.377Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:35.813Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [capture] new ticket CLIN-14: capturing and checking
+INFO    2026-12-01T11:26:35.982Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [store] updated dec:issue:10059 via AI | Progress notes written by nurses and house officers require countersignature by 
+INFO    2026-12-01T11:26:38.039Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [conflict] semantic: embedded 0 new, top comment:10054=0.69 issue:10017=0.68 comment:10023=0.68
+INFO    2026-12-01T11:26:38.040Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [conflict] shortlist: CLIN-5 | CLIN-2 | CLIN-3 | PHARM-2 | APPT-7 | CLIN-5 | CLIN-14 | APPT-6
+INFO    2026-12-01T11:26:38.102Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:26:39.229Z f60ab5a9-48dd-4517-b994-43c4b1aa3259 [conflict] ALERT alert:10059:comment:10027 conf=0.8 | The decision states the team will not develop or maintain internal clinical interaction rules; requi
+INFO    2026-12-01T11:26:40.911Z d9ce14d5-7917-4eb3-9fd5-9db1ab8fed11 [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-12-01T11:26:47.795Z 22232c31-b57a-4859-9828-53905158e7cb [capture] new ticket APPT-13: capturing and checking
+INFO    2026-12-01T11:26:47.818Z 22232c31-b57a-4859-9828-53905158e7cb [capture] dec:issue:10058: AI found no team decision
+INFO    2026-12-01T11:26:50.335Z 22232c31-b57a-4859-9828-53905158e7cb [conflict] semantic: embedded 1 new, top issue:10047=0.69 comment:10021=0.66 comment:10024=0.61
+INFO    2026-12-01T11:26:50.336Z 22232c31-b57a-4859-9828-53905158e7cb [conflict] shortlist: APPT-9 | CLIN-3 | CLIN-3 | PHARM-6 | CLIN-5 | DATA-1 | APPT-6 | CLIN-1
+INFO    2026-12-01T11:26:50.384Z 22232c31-b57a-4859-9828-53905158e7cb [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:00.094Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [capture] new ticket DATA-10: capturing and checking
+INFO    2026-12-01T11:27:00.132Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [capture] dec:issue:10057: AI found no team decision
+INFO    2026-12-01T11:27:02.404Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [conflict] semantic: embedded 0 new, top page:589825=0.72 comment:10047=0.65 issue:10024=0.62
+INFO    2026-12-01T11:27:02.405Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [conflict] shortlist: Architecture Review - 12 Feb 2026 (notes) | DATA-3 | DATA-3 | DATA-13 | DATA-1 | CLIN-9 | APPT-7 | APPT-1 | DATA-7
+INFO    2026-12-01T11:27:02.477Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:03.203Z 6be8a3a8-edd2-41b0-8f2c-5bcbf93b4dda [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:27:08.018Z 22232c31-b57a-4859-9828-53905158e7cb [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:27:11.485Z 644b06cd-f89a-4bd9-8500-064801a9253a [capture] new ticket PHARM-10: capturing and checking
+INFO    2026-12-01T11:27:11.507Z 644b06cd-f89a-4bd9-8500-064801a9253a [capture] dec:issue:10056: AI found no team decision
+INFO    2026-12-01T11:27:13.522Z 644b06cd-f89a-4bd9-8500-064801a9253a [conflict] semantic: embedded 0 new, top issue:10015=0.78 comment:10160=0.76 comment:10061=0.71
+INFO    2026-12-01T11:27:13.523Z 644b06cd-f89a-4bd9-8500-064801a9253a [conflict] shortlist: PHARM-1 | PHARM-10 | PHARM-4 | PHARM-9 | DATA-3 | PHARM-13 | CLIN-5 | APPT-7
+INFO    2026-12-01T11:27:13.563Z 644b06cd-f89a-4bd9-8500-064801a9253a [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:14.327Z 644b06cd-f89a-4bd9-8500-064801a9253a [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:27:23.907Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [capture] new ticket CLIN-13: capturing and checking
+INFO    2026-12-01T11:27:24.003Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [capture] dec:issue:10055: AI found no team decision
+INFO    2026-12-01T11:27:26.140Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [conflict] semantic: embedded 0 new, top issue:10059=0.67 issue:10017=0.66 comment:10114=0.63
+INFO    2026-12-01T11:27:26.141Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [conflict] shortlist: CLIN-14 | CLIN-2 | APPT-7 | PHARM-1 | CLIN-5 | APPT-14 | Controlled Drugs Dispensing - Pharmacy Runbook | CLIN-15
+INFO    2026-12-01T11:27:26.183Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:27.475Z 8fc78e4d-c4f5-4815-a83a-3524ec61d4d7 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:27:35.511Z 9432ce40-58e3-43d8-889e-83757e08e31b [capture] new ticket APPT-12: capturing and checking
+INFO    2026-12-01T11:27:35.548Z 9432ce40-58e3-43d8-889e-83757e08e31b [capture] dec:issue:10054: AI found no team decision
+INFO    2026-12-01T11:27:37.720Z 9432ce40-58e3-43d8-889e-83757e08e31b [conflict] semantic: embedded 0 new, top page:622594=0.77 comment:10014=0.73 page:163842=0.72
+INFO    2026-12-01T11:27:37.721Z 9432ce40-58e3-43d8-889e-83757e08e31b [conflict] shortlist: Reminder Policy Update (changes RFC-014 timing) | APPT-1 | RFC-014: Appointment Reminders | APPT-3 | PHARM-1 | PHARM-10 | APPT-14 | CLIN-3
+INFO    2026-12-01T11:27:37.763Z 9432ce40-58e3-43d8-889e-83757e08e31b [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:38.806Z 9432ce40-58e3-43d8-889e-83757e08e31b [conflict] ALERT alert:10054:page:622594 conf=0.95 | The proposed 07:10 reminder time falls outside the mandated 08:00-18:00 reminder window.
+INFO    2026-12-01T11:27:47.707Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [capture] new ticket DATA-9: capturing and checking
+INFO    2026-12-01T11:27:47.768Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [capture] dec:issue:10053: AI found no team decision
+INFO    2026-12-01T11:27:49.741Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [conflict] semantic: embedded 0 new, top page:360479=0.72 comment:10112=0.65 comment:10117=0.65
+INFO    2026-12-01T11:27:49.742Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [conflict] shortlist: Release and Change Management Process | APPT-7 | CLIN-10 | DATA-2 | CLIN-5 | CLIN-9 | PHARM-2 | DATA-13
+INFO    2026-12-01T11:27:49.810Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:27:59.895Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [capture] new ticket PHARM-9: capturing and checking
+INFO    2026-12-01T11:27:59.975Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [capture] dec:issue:10052: AI found no team decision
+INFO    2026-12-01T11:28:00.734Z fb288cb8-e1fb-4f33-b5d4-3459c20d24d9 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:28:02.391Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [conflict] semantic: embedded 0 new, top comment:10146=0.76 comment:10028=0.68 issue:10015=0.66
+INFO    2026-12-01T11:28:02.392Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [conflict] shortlist: PHARM-9 | PHARM-2 | PHARM-1 | PHARM-13 | PHARM-2 | PHARM-6 | CLIN-5 | PHARM-10
+INFO    2026-12-01T11:28:02.472Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:28:04.252Z fd3a15f7-40c6-4023-8b18-e2fa8ba54509 [conflict] ALERT alert:10052:comment:10146 conf=0.9 | The proposed importer maps product codes instead of NAFDAC registration numbers as required by the d
+INFO    2026-12-01T11:28:11.434Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [capture] new ticket APPT-11: capturing and checking
+INFO    2026-12-01T11:28:11.532Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [capture] dec:issue:10051: AI found no team decision
+INFO    2026-12-01T11:28:13.663Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [conflict] semantic: embedded 0 new, top comment:10006=0.66 comment:10186=0.64 issue:10064=0.64
+INFO    2026-12-01T11:28:13.664Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [conflict] shortlist: DATA-1 | APPT-14 | APPT-14 | RFC-014: Appointment Reminders | CLIN-5 | APPT-9 | APPT-1 | PHARM-9 | CLIN-1
+INFO    2026-12-01T11:28:13.712Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:28:14.937Z 1c625651-a5d2-4ab4-81c5-bcdc6a66e393 [conflict] ALERT alert:10051:comment:10006 conf=0.9 | Sending patient names to an external API (Twilio) logs personal identifying information via request 
+INFO    2026-12-01T11:28:23.639Z ffc26852-8e23-4bac-894c-0c621495f4a6 [capture] new ticket CLIN-12: capturing and checking
+INFO    2026-12-01T11:28:23.772Z ffc26852-8e23-4bac-894c-0c621495f4a6 [capture] dec:issue:10050: AI found no team decision
+INFO    2026-12-01T11:28:25.802Z ffc26852-8e23-4bac-894c-0c621495f4a6 [conflict] semantic: embedded 0 new, top issue:10024=0.68 comment:10047=0.67 issue:10015=0.65
+INFO    2026-12-01T11:28:25.803Z ffc26852-8e23-4bac-894c-0c621495f4a6 [conflict] shortlist: DATA-3 | DATA-3 | PHARM-1 | PHARM-2 | DATA-1 | PHARM-4 | CLIN-2 | APPT-4 | CLIN-1
+INFO    2026-12-01T11:28:25.852Z ffc26852-8e23-4bac-894c-0c621495f4a6 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:28:26.636Z ffc26852-8e23-4bac-894c-0c621495f4a6 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:28:35.821Z e025f870-2688-4b87-b771-0114b199cccf [capture] new ticket APPT-10: capturing and checking
+INFO    2026-12-01T11:28:35.912Z e025f870-2688-4b87-b771-0114b199cccf [capture] dec:issue:10049: AI found no team decision
+INFO    2026-12-01T11:28:38.314Z e025f870-2688-4b87-b771-0114b199cccf [conflict] semantic: embedded 0 new, top comment:10037=0.75 comment:10036=0.71 comment:10120=0.68
+INFO    2026-12-01T11:28:38.315Z e025f870-2688-4b87-b771-0114b199cccf [conflict] shortlist: APPT-2 | APPT-2 | APPT-8 | Reminder Policy Update (changes RFC-014 timing) | RFC-014: Appointment Reminders | PHARM-1 | APPT-1
+INFO    2026-12-01T11:28:38.373Z e025f870-2688-4b87-b771-0114b199cccf [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:28:39.426Z e025f870-2688-4b87-b771-0114b199cccf [conflict] already alerted alert:10049:comment:10120 conf=1 | The proposed work explicitly calls the Paystack API directly, which violates the requirement to use 
+INFO    2026-12-01T11:28:47.477Z b356af88-5d06-4fac-9acd-cde57228f41c [capture] new ticket DATA-8: capturing and checking
+INFO    2026-12-01T11:28:47.540Z b356af88-5d06-4fac-9acd-cde57228f41c [capture] dec:issue:10048: AI found no team decision
+INFO    2026-12-01T11:28:49.581Z b356af88-5d06-4fac-9acd-cde57228f41c [conflict] semantic: embedded 0 new, top page:589825=0.71 comment:10028=0.60 comment:10037=0.60
+INFO    2026-12-01T11:28:49.582Z b356af88-5d06-4fac-9acd-cde57228f41c [conflict] shortlist: Architecture Review - 12 Feb 2026 (notes) | PHARM-2 | APPT-2 | DATA-13 | Release and Change Management Process | DATA-7 | APPT-7 | APPT-14 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:28:49.626Z b356af88-5d06-4fac-9acd-cde57228f41c [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:28:59.425Z b356af88-5d06-4fac-9acd-cde57228f41c [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-12-01T11:28:59.921Z 8176bd1a-983f-4360-a4a2-d047bce5991c [capture] new ticket APPT-9: capturing and checking
+INFO    2026-12-01T11:29:00.017Z 8176bd1a-983f-4360-a4a2-d047bce5991c [store] duplicate skipped dec:issue:10047 via AI | The app will implement biometric unlock while ensuring no biometric data is stor
+INFO    2026-12-01T11:29:02.030Z 8176bd1a-983f-4360-a4a2-d047bce5991c [conflict] semantic: embedded 0 new, top comment:10021=0.74 comment:10092=0.71 issue:10022=0.64
+INFO    2026-12-01T11:29:02.031Z 8176bd1a-983f-4360-a4a2-d047bce5991c [conflict] shortlist: CLIN-3 | PHARM-6 | CLIN-4 | APPT-14 | CLIN-15 | APPT-11 | APPT-4 | CLIN-1
+INFO    2026-12-01T11:29:02.076Z 8176bd1a-983f-4360-a4a2-d047bce5991c [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:29:03.122Z 8176bd1a-983f-4360-a4a2-d047bce5991c [conflict] already alerted alert:10047:comment:10021 conf=0.8 | The decision prohibits biometric login on ward tablets, and the proposed implementation of biometric
+INFO    2026-12-01T11:29:11.465Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [capture] new ticket CLIN-11: capturing and checking
+INFO    2026-12-01T11:29:11.562Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [capture] dec:issue:10046: AI found no team decision
+INFO    2026-12-01T11:29:13.747Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [conflict] semantic: embedded 0 new, top comment:10127=0.67 comment:10027=0.65 comment:10186=0.65
+INFO    2026-12-01T11:29:13.748Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [conflict] shortlist: CLIN-11 | PHARM-2 | APPT-14 | PHARM-11 | DATA-2 | APPT-11 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:29:13.819Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:29:14.692Z 9960e9a5-321d-40a2-85bc-4ba967ccca63 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:29:23.475Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [capture] new ticket PHARM-8: capturing and checking
+INFO    2026-12-01T11:29:23.543Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [capture] dec:issue:10045: AI found no team decision
+INFO    2026-12-01T11:29:25.502Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [conflict] semantic: embedded 0 new, top comment:10092=0.72 comment:10061=0.70 issue:10031=0.69
+INFO    2026-12-01T11:29:25.503Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [conflict] shortlist: PHARM-6 | PHARM-4 | PHARM-5 | PHARM-3 | CLIN-8 | PHARM-1 | APPT-6 | APPT-14 | Controlled Drugs Dispensing - Pharmacy Runbook | DATA-3
+INFO    2026-12-01T11:29:25.549Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:29:26.579Z c057d46a-6b53-40ca-9745-3ea6f2f30a0f [conflict] already alerted alert:10045:page:327691 conf=1 | The proposed change to allow single-pharmacist sign-off for controlled substances (morphine and peth
+INFO    2026-12-01T11:29:35.876Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [capture] new ticket APPT-8: capturing and checking
+INFO    2026-12-01T11:29:35.897Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [capture] dec:issue:10044: AI found no team decision
+INFO    2026-12-01T11:29:38.108Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [conflict] semantic: embedded 0 new, top comment:10036=0.75 comment:10120=0.75 comment:10037=0.72
+INFO    2026-12-01T11:29:38.109Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [conflict] shortlist: APPT-2 | APPT-8 | APPT-2 | Information Security & Data Handling Policy v2 | DATA-3 | DATA-3 | DATA-5 | PHARM-1 | CLIN-7 | DATA-2
+INFO    2026-12-01T11:29:38.182Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:29:39.190Z f812aa3a-fa03-4472-94ff-cf639f9ac22a [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-12-01T11:29:47.684Z 03f60074-111a-4341-8b36-48d74df4c031 [capture] new ticket CLIN-10: capturing and checking
+INFO    2026-12-01T11:29:47.751Z 03f60074-111a-4341-8b36-48d74df4c031 [capture] dec:issue:10043: AI found no team decision
+INFO    2026-12-01T11:29:49.714Z 03f60074-111a-4341-8b36-48d74df4c031 [conflict] semantic: embedded 0 new, top comment:10117=0.75 issue:10017=0.72 comment:10019=0.69
+INFO    2026-12-01T11:29:49.715Z 03f60074-111a-4341-8b36-48d74df4c031 [conflict] shortlist: CLIN-10 | CLIN-2 | CLIN-2 | CLIN-7 | DATA-12 | PHARM-2 | CLIN-15 | CLIN-11 | PHARM-11
+INFO    2026-12-01T11:29:49.758Z 03f60074-111a-4341-8b36-48d74df4c031 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:29:51.176Z 03f60074-111a-4341-8b36-48d74df4c031 [conflict] already alerted alert:10043:issue:10017 conf=1 | The task proposes deleting duplicate patient records, which is explicitly forbidden by the MDCN guid
+INFO    2026-12-01T11:29:51.230Z 03f60074-111a-4341-8b36-48d74df4c031 [conflict] ALERT alert:10043:comment:10117 conf=0.9 | The task describes a cleanup job for duplicates but lacks the required dry run mode before deletion.
+INFO    2026-12-01T11:29:51.253Z 03f60074-111a-4341-8b36-48d74df4c031 [conflict] already alerted alert:10043:comment:10019 conf=0.8 | The task involves deleting duplicate patient folders, which risks touching archived records.
+INFO    2026-12-01T11:29:59.474Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [capture] new ticket APPT-7: capturing and checking
+INFO    2026-12-01T11:29:59.543Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [capture] dec:issue:10042: AI found no team decision
+INFO    2026-12-01T11:30:01.797Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [conflict] semantic: embedded 0 new, top comment:10088=0.78 comment:10053=0.74 page:163842=0.71
+INFO    2026-12-01T11:30:01.798Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [conflict] shortlist: CLIN-8 | CLIN-5 | RFC-014: Appointment Reminders | CLIN-5 | APPT-11 | Reminder Policy Update (changes RFC-014 timing) | CLIN-3 | CLIN-2 | DATA-3 | APPT-1
+INFO    2026-12-01T11:30:01.842Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:30:03.329Z 0bf4f344-c7d6-49be-baa3-4a8ab6a75e87 [conflict] ALERT alert:10042:comment:10088 conf=0.8 | The decision requires lab results to be pushed immediately after the analyzer posts them, bypassing 
+INFO    2026-12-01T11:30:11.634Z cf235e8c-1941-49a5-83b8-7983808e2523 [capture] new ticket PHARM-7: capturing and checking
+INFO    2026-12-01T11:30:11.700Z cf235e8c-1941-49a5-83b8-7983808e2523 [capture] dec:issue:10041: AI found no team decision
+INFO    2026-12-01T11:30:13.761Z cf235e8c-1941-49a5-83b8-7983808e2523 [conflict] semantic: embedded 0 new, top issue:10015=0.71 comment:10061=0.67 comment:10092=0.66
+INFO    2026-12-01T11:30:13.762Z cf235e8c-1941-49a5-83b8-7983808e2523 [conflict] shortlist: PHARM-1 | PHARM-4 | PHARM-6 | PHARM-13 | PHARM-9 | CLIN-14 | CLIN-3 | PHARM-5
+INFO    2026-12-01T11:30:13.807Z cf235e8c-1941-49a5-83b8-7983808e2523 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:30:14.853Z cf235e8c-1941-49a5-83b8-7983808e2523 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:30:23.524Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [capture] new ticket DATA-7: capturing and checking
+INFO    2026-12-01T11:30:23.652Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [store] updated dec:issue:10040 via AI | Data access for the research partnership must be constrained to the Kado environ
+INFO    2026-12-01T11:30:25.631Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [conflict] semantic: embedded 0 new, top comment:10186=0.70 comment:10106=0.69 comment:10006=0.66
+INFO    2026-12-01T11:30:25.632Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [conflict] shortlist: APPT-14 | DATA-7 | DATA-1 | PHARM-13 | APPT-14 | PHARM-10 | CLIN-15 | CLIN-14
+INFO    2026-12-01T11:30:25.681Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:30:26.872Z 4372a0f5-6091-4bfa-af33-9ffcd01488d5 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:30:35.810Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [capture] new ticket CLIN-9: capturing and checking
+INFO    2026-12-01T11:30:35.834Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [capture] dec:issue:10039: AI found no team decision
+INFO    2026-12-01T11:30:38.403Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [conflict] semantic: embedded 1 new, top comment:10102=0.69 comment:10006=0.68 issue:10024=0.65
+INFO    2026-12-01T11:30:38.404Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [conflict] shortlist: CLIN-9 | DATA-1 | DATA-3 | CLIN-6 | CLIN-4 | DATA-13 | APPT-7 | DATA-7 | DATA-3 | CLIN-2
+INFO    2026-12-01T11:30:38.455Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:30:40.041Z 726f5eab-33e5-44ac-96d7-2c14cb7d8bad [conflict] ALERT alert:10039:comment:10072 conf=0.8 | The planned fix for a production issue (500 error) must be accompanied by a regression test to adher
+INFO    2026-12-01T11:30:47.505Z a59eac02-475b-4c18-91b2-e981fe730aec [capture] new ticket DATA-6: capturing and checking
+INFO    2026-12-01T11:30:47.597Z a59eac02-475b-4c18-91b2-e981fe730aec [capture] dec:issue:10038: AI found no team decision
+INFO    2026-12-01T11:30:49.636Z a59eac02-475b-4c18-91b2-e981fe730aec [conflict] semantic: embedded 0 new, top comment:10032=0.67 comment:10006=0.67 comment:10027=0.66
+INFO    2026-12-01T11:30:49.637Z a59eac02-475b-4c18-91b2-e981fe730aec [conflict] shortlist: DATA-2 | DATA-1 | PHARM-2 | PHARM-2 | CLIN-2 | CLIN-10 | DATA-4 | PHARM-11 | CLIN-11
+INFO    2026-12-01T11:30:49.680Z a59eac02-475b-4c18-91b2-e981fe730aec [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:30:50.535Z a59eac02-475b-4c18-91b2-e981fe730aec [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:30:59.601Z 4743b661-66de-4b9b-b21b-89961b41c42a [capture] new ticket APPT-6: capturing and checking
+INFO    2026-12-01T11:30:59.664Z 4743b661-66de-4b9b-b21b-89961b41c42a [capture] dec:issue:10037: AI found no team decision
+INFO    2026-12-01T11:31:01.639Z 4743b661-66de-4b9b-b21b-89961b41c42a [conflict] semantic: embedded 0 new, top issue:10015=0.66 page:163842=0.65 comment:10088=0.65
+INFO    2026-12-01T11:31:01.640Z 4743b661-66de-4b9b-b21b-89961b41c42a [conflict] shortlist: PHARM-1 | RFC-014: Appointment Reminders | CLIN-8 | APPT-14 | PHARM-10 | PHARM-6 | CLIN-2 | PHARM-9 | APPT-7
+INFO    2026-12-01T11:31:01.956Z 4743b661-66de-4b9b-b21b-89961b41c42a [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:31:02.704Z 4743b661-66de-4b9b-b21b-89961b41c42a [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:31:11.569Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [capture] new ticket PHARM-6: capturing and checking
+INFO    2026-12-01T11:31:11.591Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [capture] dec:issue:10036: AI found no team decision
+INFO    2026-12-01T11:31:13.555Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [conflict] semantic: embedded 0 new, top comment:10092=0.74 issue:10015=0.71 comment:10036=0.67
+INFO    2026-12-01T11:31:13.556Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [conflict] shortlist: PHARM-6 | PHARM-1 | APPT-2 | CLIN-3 | PHARM-9 | PHARM-4 | PHARM-13 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:31:13.593Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:31:14.775Z 66271caf-3512-41b2-b73a-4bfb1f9671b8 [conflict] ALERT alert:10036:comment:10092 conf=0.8 | The proposed hardware refresh for pharmacy tills excludes fingerprint readers, which are mandated fo
+INFO    2026-12-01T11:31:23.588Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [capture] new ticket CLIN-8: capturing and checking
+INFO    2026-12-01T11:31:23.663Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [capture] dec:issue:10035: AI found no team decision
+INFO    2026-12-01T11:31:25.918Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [conflict] semantic: embedded 0 new, top comment:10088=0.78 comment:10053=0.74 comment:10057=0.71
+INFO    2026-12-01T11:31:25.919Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [conflict] shortlist: CLIN-8 | CLIN-5 | CLIN-5 | Reminder Policy Update (changes RFC-014 timing) | APPT-7 | Information Security & Data Handling Policy v2 | APPT-6 | APPT-1
+INFO    2026-12-01T11:31:25.973Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:31:26.686Z 9989dae2-9bf8-4aaa-a7c0-049aaa579bef [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:31:35.903Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [capture] new ticket CLIN-7: capturing and checking
+INFO    2026-12-01T11:31:36.016Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [store] updated dec:issue:10034 via AI | Merged patient records must preserve the earliest MRN as the survivor and archiv
+INFO    2026-12-01T11:31:37.997Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [conflict] semantic: embedded 0 new, top issue:10017=0.72 comment:10117=0.71 comment:10019=0.68
+INFO    2026-12-01T11:31:37.998Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [conflict] shortlist: CLIN-2 | CLIN-10 | CLIN-2 | PHARM-2 | APPT-7 | PHARM-10 | APPT-14 | CLIN-1
+INFO    2026-12-01T11:31:38.055Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:31:39.242Z 039b39ff-1012-4e2f-8306-f6af4425c9a6 [conflict] ALERT alert:10034:issue:10017 conf=0.9 | The decision states duplicate patient records must never be deleted; however, the proposed solution 
+INFO    2026-12-01T11:31:47.748Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [capture] new ticket DATA-5: capturing and checking
+INFO    2026-12-01T11:31:47.847Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [store] duplicate skipped dec:issue:10033 via AI | The EMR API must return the request id in an X-Request-Id header. To allow suppo
+INFO    2026-12-01T11:31:50.311Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [conflict] semantic: embedded 1 new, top comment:10006=0.71 comment:10047=0.58 comment:10186=0.58
+INFO    2026-12-01T11:31:50.312Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [conflict] shortlist: DATA-1 | DATA-3 | APPT-14 | CLIN-4 | APPT-7 | CLIN-9 | APPT-2
+INFO    2026-12-01T11:31:50.356Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:00.049Z de4ff902-db4e-4611-8cc9-233126e0c331 [capture] new ticket APPT-5: capturing and checking
+INFO    2026-12-01T11:32:00.170Z de4ff902-db4e-4611-8cc9-233126e0c331 [capture] dec:issue:10032: AI found no team decision
+INFO    2026-12-01T11:32:02.547Z de4ff902-db4e-4611-8cc9-233126e0c331 [conflict] semantic: embedded 0 new, top comment:10180=0.68 page:360459=0.64 issue:10062=0.63
+INFO    2026-12-01T11:32:02.548Z de4ff902-db4e-4611-8cc9-233126e0c331 [conflict] shortlist: CLIN-15 | Information Security & Data Handling Policy v2 | CLIN-15 | DATA-3 | DATA-1 | PHARM-1 | DATA-7 | APPT-6
+INFO    2026-12-01T11:32:02.620Z de4ff902-db4e-4611-8cc9-233126e0c331 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:03.482Z de4ff902-db4e-4611-8cc9-233126e0c331 [conflict] judge found no conflict (checked 8 decisions)
+WARN    2026-12-01T11:32:10.357Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-12-01T11:32:11.820Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [capture] new ticket PHARM-5: capturing and checking
+INFO    2026-12-01T11:32:11.879Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [capture] dec:issue:10031: AI found no team decision
+INFO    2026-12-01T11:32:13.358Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:13.828Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [conflict] semantic: embedded 0 new, top issue:10015=0.70 comment:10092=0.69 comment:10061=0.69
+INFO    2026-12-01T11:32:13.829Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [conflict] shortlist: PHARM-1 | PHARM-6 | PHARM-4 | CLIN-8 | PHARM-13 | PHARM-3 | PHARM-10 | DATA-7 | APPT-14
+INFO    2026-12-01T11:32:13.899Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:14.205Z b115c0e0-e457-4c1a-b1e9-581e8671fc16 [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-12-01T11:32:14.697Z f06358f6-b22d-41be-8671-97fb6eb1bc13 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:32:23.526Z 10edd49c-273a-44bb-99f0-4161accfef7d [capture] new ticket CLIN-6: capturing and checking
+INFO    2026-12-01T11:32:23.603Z 10edd49c-273a-44bb-99f0-4161accfef7d [capture] dec:issue:10030: AI found no team decision
+INFO    2026-12-01T11:32:25.859Z 10edd49c-273a-44bb-99f0-4161accfef7d [conflict] semantic: embedded 0 new, top comment:10027=0.66 comment:10061=0.64 comment:10006=0.62
+INFO    2026-12-01T11:32:25.860Z 10edd49c-273a-44bb-99f0-4161accfef7d [conflict] shortlist: PHARM-2 | PHARM-4 | DATA-1 | APPT-7 | PHARM-10 | PHARM-6 | APPT-6 | PHARM-13 | APPT-7 | Controlled Drugs Dispensing - Pharmacy Runbook
+INFO    2026-12-01T11:32:25.910Z 10edd49c-273a-44bb-99f0-4161accfef7d [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:26.849Z 10edd49c-273a-44bb-99f0-4161accfef7d [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-12-01T11:32:35.627Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [capture] new ticket APPT-4: capturing and checking
+INFO    2026-12-01T11:32:35.651Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [capture] dec:issue:10029: AI found no team decision
+INFO    2026-12-01T11:32:37.970Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [conflict] semantic: embedded 0 new, top page:622594=0.70 comment:10066=0.69 issue:10025=0.64
+INFO    2026-12-01T11:32:37.971Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [conflict] shortlist: Reminder Policy Update (changes RFC-014 timing) | APPT-4 | APPT-3 | RFC-014: Appointment Reminders | APPT-7 | Information Security & Data Handling Policy v2 | CLIN-5 | DATA-4
+INFO    2026-12-01T11:32:38.022Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:38.967Z 0a980ac0-00cc-4417-ba1a-ea22b31acb39 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:32:47.528Z aa6357ea-2291-4858-b165-d3d82b09813c [capture] new ticket DATA-4: capturing and checking
+INFO    2026-12-01T11:32:47.619Z aa6357ea-2291-4858-b165-d3d82b09813c [store] duplicate skipped dec:issue:10028 via AI | All backups must be encrypted at rest and undergo a verified test restore on a w
+INFO    2026-12-01T11:32:49.681Z aa6357ea-2291-4858-b165-d3d82b09813c [conflict] semantic: embedded 0 new, top comment:10063=0.66 issue:10040=0.63 page:360479=0.62
+INFO    2026-12-01T11:32:49.682Z aa6357ea-2291-4858-b165-d3d82b09813c [conflict] shortlist: DATA-4 | DATA-7 | Release and Change Management Process | PHARM-11 | DATA-2 | Architecture Review - 12 Feb 2026 (notes) | CLIN-2 | APPT-7 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:32:49.724Z aa6357ea-2291-4858-b165-d3d82b09813c [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:32:50.433Z aa6357ea-2291-4858-b165-d3d82b09813c [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-12-01T11:32:59.514Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [capture] new ticket PHARM-4: capturing and checking
+INFO    2026-12-01T11:32:59.537Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [capture] dec:issue:10027: AI found no team decision
+INFO    2026-12-01T11:33:01.959Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [conflict] semantic: embedded 0 new, top issue:10015=0.69 comment:10061=0.66 comment:10028=0.65
+INFO    2026-12-01T11:33:01.960Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [conflict] shortlist: PHARM-1 | PHARM-4 | PHARM-2 | PHARM-6 | PHARM-2 | PHARM-10 | PHARM-12 | PHARM-5 | APPT-7
+INFO    2026-12-01T11:33:02.014Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:33:02.762Z e7a9bbe0-778e-4b9b-8cb8-97a8faac4f6d [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:33:11.606Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [capture] new ticket CLIN-5: capturing and checking
+INFO    2026-12-01T11:33:11.629Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [capture] dec:issue:10026: AI found no team decision
+INFO    2026-12-01T11:33:14.074Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [conflict] semantic: embedded 0 new, top comment:10088=0.78 comment:10053=0.76 comment:10057=0.76
+INFO    2026-12-01T11:33:14.075Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [conflict] shortlist: CLIN-8 | CLIN-5 | CLIN-5 | APPT-7 | CLIN-5 | APPT-7 | APPT-7
+INFO    2026-12-01T11:33:14.129Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:33:15.114Z 6892ba07-8a0a-4b1e-af8b-2c078dcde737 [conflict] ALERT alert:10026:comment:10088 conf=0.9 | The proposed workflow involves clinician review before visibility, which directly contradicts the re
+INFO    2026-12-01T11:33:23.890Z d37dbb41-cd31-412c-9121-b30c7600d683 [capture] new ticket APPT-3: capturing and checking
+INFO    2026-12-01T11:33:24.009Z d37dbb41-cd31-412c-9121-b30c7600d683 [store] duplicate skipped dec:issue:10025 via AI | Patients are limited to a maximum of two reschedules per booking. Implicitly to 
+INFO    2026-12-01T11:33:26.031Z d37dbb41-cd31-412c-9121-b30c7600d683 [conflict] semantic: embedded 0 new, top page:622594=0.69 comment:10114=0.67 comment:10088=0.67
+INFO    2026-12-01T11:33:26.032Z d37dbb41-cd31-412c-9121-b30c7600d683 [conflict] shortlist: Reminder Policy Update (changes RFC-014 timing) | APPT-7 | CLIN-8 | RFC-014: Appointment Reminders | PHARM-2 | CLIN-5 | CLIN-1 | DATA-7 | APPT-4 | DATA-1
+INFO    2026-12-01T11:33:26.079Z d37dbb41-cd31-412c-9121-b30c7600d683 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:33:26.884Z d37dbb41-cd31-412c-9121-b30c7600d683 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-12-01T11:33:35.494Z e3f297e7-7460-40d6-bf43-f665b56555e3 [capture] new ticket DATA-3: capturing and checking
+INFO    2026-12-01T11:33:35.609Z e3f297e7-7460-40d6-bf43-f665b56555e3 [store] updated dec:issue:10024 via AI | Claims exports must be structured as one batch file per site per day. The NHIA p
+INFO    2026-12-01T11:33:37.885Z e3f297e7-7460-40d6-bf43-f665b56555e3 [conflict] semantic: embedded 0 new, top comment:10160=0.68 issue:10015=0.68 comment:10047=0.67
+INFO    2026-12-01T11:33:37.886Z e3f297e7-7460-40d6-bf43-f665b56555e3 [conflict] shortlist: PHARM-10 | PHARM-1 | DATA-3 | Reminder Policy Update (changes RFC-014 timing) | CLIN-5 | Information Security & Data Handling Policy v2 | PHARM-13 | APPT-7
+INFO    2026-12-01T11:33:37.932Z e3f297e7-7460-40d6-bf43-f665b56555e3 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:33:38.950Z e3f297e7-7460-40d6-bf43-f665b56555e3 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:33:47.546Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [capture] new ticket PHARM-3: capturing and checking
+INFO    2026-12-01T11:33:47.568Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [capture] dec:issue:10023: AI found no team decision
+INFO    2026-12-01T11:33:50.156Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [conflict] semantic: embedded 1 new, top comment:10044=0.78 comment:10092=0.72 page:327691=0.71
+INFO    2026-12-01T11:33:50.157Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [conflict] shortlist: PHARM-3 | PHARM-6 | Controlled Drugs Dispensing - Pharmacy Runbook | PHARM-4 | PHARM-12 | PHARM-1 | PHARM-5 | PHARM-9 | DATA-7
+INFO    2026-12-01T11:33:50.213Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:33:51.167Z d6fed21a-ada3-4019-b91b-48ade86d7dc8 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:33:59.492Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [capture] new ticket CLIN-4: capturing and checking
+INFO    2026-12-01T11:33:59.585Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [store] duplicate skipped dec:issue:10022 via AI | The break-glass access functionality requires mandatory audit logging and DPO no
+INFO    2026-12-01T11:34:01.607Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [conflict] semantic: embedded 0 new, top comment:10023=0.71 comment:10006=0.68 comment:10160=0.68
+INFO    2026-12-01T11:34:01.608Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [conflict] shortlist: CLIN-3 | DATA-1 | PHARM-10 | CLIN-2 | PHARM-2 | PHARM-13 | APPT-7 | CLIN-2
+INFO    2026-12-01T11:34:01.675Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:34:02.453Z 7145d52a-112c-4159-bc67-9f5f3ced7a55 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-12-01T11:34:11.731Z dc52c29e-b4af-4309-8039-102203bcff6e [capture] new ticket APPT-2: capturing and checking
+INFO    2026-12-01T11:34:11.753Z dc52c29e-b4af-4309-8039-102203bcff6e [capture] dec:issue:10021: AI found no team decision
+INFO    2026-12-01T11:34:14.076Z dc52c29e-b4af-4309-8039-102203bcff6e [conflict] semantic: embedded 0 new, top comment:10036=0.66 comment:10088=0.64 page:622594=0.64
+INFO    2026-12-01T11:34:14.077Z dc52c29e-b4af-4309-8039-102203bcff6e [conflict] shortlist: APPT-2 | CLIN-8 | Reminder Policy Update (changes RFC-014 timing) | APPT-2 | PHARM-1 | APPT-7 | APPT-8 | CLIN-1 | DATA-1
+INFO    2026-12-01T11:34:14.131Z dc52c29e-b4af-4309-8039-102203bcff6e [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:34:15.334Z dc52c29e-b4af-4309-8039-102203bcff6e [conflict] ALERT alert:10021:comment:10036 conf=0.8 | Supporting card and bank transfer payments via the new application flow must adhere to the single pa
+INFO    2026-12-01T11:34:23.596Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [capture] new ticket DATA-2: capturing and checking
+INFO    2026-12-01T11:34:23.661Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [capture] dec:issue:10020: AI found no team decision
+INFO    2026-12-01T11:34:25.659Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [conflict] semantic: embedded 0 new, top comment:10032=0.65 comment:10027=0.63 issue:10034=0.63
+INFO    2026-12-01T11:34:25.660Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [conflict] shortlist: DATA-2 | PHARM-2 | CLIN-7 | DATA-3 | DATA-1 | CLIN-9 | CLIN-1 | APPT-1 | CLIN-2
+INFO    2026-12-01T11:34:25.710Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:34:26.444Z 550cd2be-a0cb-41c0-ba39-83f5290d62ae [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-12-01T11:34:35.871Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [capture] new ticket PHARM-2: capturing and checking
+INFO    2026-12-01T11:34:36.030Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [store] saved dec:issue:10019 via AI | Drug interaction severity levels are categorized into hard stop, warn, and info.
+INFO    2026-12-01T11:34:38.359Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [conflict] semantic: embedded 0 new, top comment:10027=0.76 issue:10015=0.73 comment:10028=0.71
+INFO    2026-12-01T11:34:38.360Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [conflict] shortlist: PHARM-2 | PHARM-1 | PHARM-2 | Information Security & Data Handling Policy v2 | PHARM-9 | PHARM-4 | PHARM-3 | DATA-7 | PHARM-11
+INFO    2026-12-01T11:34:38.413Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:34:39.925Z e0ab4d04-83a3-4cd9-bfcc-24abbf5601db [conflict] ALERT alert:10019:comment:10027 conf=0.9 | The team decided against developing or maintaining internal clinical interaction rules due to resour
+INFO    2026-12-01T11:34:47.592Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [capture] new ticket CLIN-3: capturing and checking
+INFO    2026-12-01T11:34:47.691Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [capture] dec:issue:10018: AI found no team decision
+INFO    2026-12-01T11:34:50.095Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [conflict] semantic: embedded 1 new, top comment:10021=0.78 comment:10024=0.72 comment:10092=0.72
+INFO    2026-12-01T11:34:50.096Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [conflict] shortlist: CLIN-3 | CLIN-3 | PHARM-6 | CLIN-3 | APPT-9 | CLIN-4 | PHARM-5
+INFO    2026-12-01T11:34:50.142Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [llm] calling gemini-3.1-flash-lite
+INFO    2026-12-01T11:34:51.203Z 3e666cc5-b3ad-4814-9bf7-57e85e5285c3 [conflict] ALERT alert:10018:comment:10023 conf=0.95 | The work proposes continuing the use of shared ward accounts, which is explicitly prohibited to ensu

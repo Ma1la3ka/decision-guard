@@ -57,7 +57,10 @@ resolver.define('getAlerts', async ({ context }) => {
   return all
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
     .map((a) => {
-      const base = { key: a.key, status: a.status, origin: a.origin, confidence: a.confidence, workEvidence: a.workEvidence };
+      const base = {
+        key: a.key, status: a.status, origin: a.origin, tier: a.tier || 'conflict', // older alerts were all red
+        confidence: a.confidence, workEvidence: a.workEvidence,
+      };
       if (vis.get(a.key)) {
         return { ...base, reason: a.reason, decisionEvidence: a.decisionEvidence, decisionText: a.decisionText, decisionIssueKey: a.decisionIssueKey };
       }
@@ -95,7 +98,7 @@ resolver.define('getAiStatus', async () => {
 resolver.define('loadSample', async () => loadSample());
 resolver.define('clearSample', async () => clearSample());
 
-// TEST RESET ONLY: deletes every decision with its vector and alerts. Remove after the holdout run.
+// TEST RESET ONLY: deletes every decision with its vector and alerts. Remove before submission.
 resolver.define('clearAll', async () => {
   const all = await listAllDecisions();
   for (const d of all) await removeDecision(d.key);
@@ -103,6 +106,12 @@ resolver.define('clearAll', async () => {
 });
 
 resolver.define('startBackfill', async () => startBackfill());
-resolver.define('getBackfill', async () => getBackfillStatus());
+
+// First load on a site where the scan has never run: start it, so the app fills itself.
+resolver.define('getBackfill', async () => {
+  const s = await getBackfillStatus();
+  if (s.state === 'idle') return startBackfill();
+  return s;
+});
 
 export const handler = resolver.getDefinitions();

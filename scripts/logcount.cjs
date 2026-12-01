@@ -1,0 +1,16 @@
+const fs = require('fs');
+const t = fs.readFileSync(process.argv[2] || 'logs.txt', 'utf8');
+const n = (s) => t.split(s).length - 1;
+console.log('lines:', t.split('\n').length);
+console.log('page triggers      ', n('[trigger] page='));
+console.log('comment triggers   ', n('[trigger] comment issue='));
+console.log('ticket triggers    ', n('[trigger] issue CREATED'));
+console.log('decisions saved    ', n('[store] saved'));
+console.log('no decision (score)', n('no decision score'));
+console.log('no earlier decs    ', n('no earlier decisions'));
+console.log('capture failed     ', n('[capture] failed'));
+console.log('judge unavailable  ', n('AI judge unavailable'));
+console.log('daily limit        ', n('Local daily limit'));
+console.log('timeouts           ', n('Function timed out'));
+const fail = t.split('\n').find((l) => l.includes('[capture] failed'));
+if (fail) console.log('first failure:', fail.slice(0, 300));

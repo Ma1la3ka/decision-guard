@@ -1,0 +1,10 @@
+const t = require('fs').readFileSync(process.argv[2] || 'logs-run3.txt', 'utf8');
+const n = (s) => t.split(s).length - 1;
+console.log('lines:', t.split('\n').length);
+console.log('tickets checked        ', n('[capture] new ticket'));
+console.log('judge: no conflict     ', n('judge found no conflict'));
+console.log('judge: ALERT           ', n('[conflict] ALERT'));
+console.log('judge unavailable      ', n('AI judge unavailable'));
+console.log('embeddings unavailable ', n('embeddings unavailable'));
+console.log('no earlier decisions   ', n('no earlier decisions'));
+console.log('capture failed         ', n('[capture] failed'));

@@ -1,0 +1,486 @@
+[
+  {
+    "seedId": "T-APPT-S01",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "SMS reminders: scheduler and templates",
+    "description": "Implement the reminder scheduler from RFC-014. Two reminders per booking (24h and 2h before) via the Termii aggregator, with template text built from hospital name, date and time. Replies C and R are handled by a webhook.",
+    "labels": [
+      "reminders",
+      "sms"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 9,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S01-C1",
+        "author": "U06",
+        "body": "termii sender id approved by ncc finally. 'HarmattanHC'"
+      },
+      {
+        "seedCommentId": "T-APPT-S01-C2",
+        "author": "U07",
+        "body": "2h reminder for a 21:40 slot fired at 19:40, correct per the rfc"
+      },
+      {
+        "seedCommentId": "T-APPT-S01-C3",
+        "author": "U06",
+        "body": "yes and anything that lands after 20:00 gets pushed back to the edge"
+      },
+      {
+        "seedCommentId": "T-APPT-S01-C4",
+        "author": "U13",
+        "body": "front desk says first batch went out fine, patients already replying C"
+      },
+      {
+        "seedCommentId": "T-APPT-S01-C5",
+        "author": "U11",
+        "body": "delivery rate 94% on mtn, glo is slower"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S02",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Patient app: pay outstanding bills",
+    "description": "Let patients see their open invoices in the Harmattan Care app and pay by card or bank transfer. NHIA co-pay and out of pocket amounts are shown separately. Payment confirmation updates the cashier ledger.",
+    "labels": [
+      "payments",
+      "patient-app"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 14,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S02-C1",
+        "author": "U06",
+        "body": "which gateway do we integrate, paystack or flutterwave? flutterwave has better ussd"
+      },
+      {
+        "seedCommentId": "T-APPT-S02-C2",
+        "author": "U11",
+        "body": "finance wants one gateway only, reconciliation with two is pain. decision: paystack only, no second gateway"
+      },
+      {
+        "seedCommentId": "T-APPT-S02-C3",
+        "author": "U02",
+        "body": "ok paystack it is. webhook handler goes in the billing service"
+      },
+      {
+        "seedCommentId": "T-APPT-S02-C4",
+        "author": "U06",
+        "body": "i will write the webhook doc by thursday"
+      },
+      {
+        "seedCommentId": "T-APPT-S02-C5",
+        "author": "U07",
+        "body": "test cards fine in sandbox. one failing case: amounts with kobo e.g. 15,250.50"
+      },
+      {
+        "seedCommentId": "T-APPT-S02-C6",
+        "author": "U06",
+        "body": "fixed the kobo rounding"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S03",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Reschedule appointment from the app",
+    "description": "Patients should be able to move a booking to another free slot without calling the front desk. Limit of two reschedules per booking and nothing within 4 hours of the slot. Doctor calendars update in real time.",
+    "labels": [
+      "booking",
+      "patient-app"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 18,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S03-C1",
+        "author": "U06",
+        "body": "slot lock to avoid double booking is the hard part"
+      },
+      {
+        "seedCommentId": "T-APPT-S03-C2",
+        "author": "U07",
+        "body": "found a double booking when two users pick the same slot within a second"
+      },
+      {
+        "seedCommentId": "T-APPT-S03-C3",
+        "author": "U06",
+        "body": "added row lock, retested with 20 parallel requests"
+      },
+      {
+        "seedCommentId": "T-APPT-S03-C4",
+        "author": "U13",
+        "body": "nurses at enugu are happy, less calls"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S04",
+    "project": "APPT",
+    "type": "Bug",
+    "summary": "Appointment times shown one hour off in app",
+    "description": "Patients in Kano report that appointment times are displayed an hour earlier than the booking. It seems to depend on the phone's regional settings. Android only.",
+    "labels": [
+      "bug",
+      "timezone"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 22,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S04-C1",
+        "author": "U06",
+        "body": "phone set to GMT instead of WAT i think"
+      },
+      {
+        "seedCommentId": "T-APPT-S04-C2",
+        "author": "U02",
+        "body": "root cause is we store local time in some tables. rule from now: everything stored in UTC, convert to WAT only at display, no local time columns"
+      },
+      {
+        "seedCommentId": "T-APPT-S04-C3",
+        "author": "U06",
+        "body": "ok will convert on render with Africa/Lagos"
+      },
+      {
+        "seedCommentId": "T-APPT-S04-C4",
+        "author": "U07",
+        "body": "retested with phone on london time, correct now"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S05",
+    "project": "APPT",
+    "type": "Task",
+    "summary": "Serve marketing site images via CDN",
+    "description": "The public Harmattan Health website loads slowly in Port Harcourt because images are served from the origin at Kado. Put static images and CSS on a Cloudflare CDN. No patient or app data is involved, this is only the brochure site.",
+    "labels": [
+      "website",
+      "performance"
+    ],
+    "priority": "Low",
+    "status": "Done",
+    "createdOrder": 26,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S05-C1",
+        "author": "U08",
+        "body": "dns change done, cache hit 92%"
+      },
+      {
+        "seedCommentId": "T-APPT-S05-C2",
+        "author": "U06",
+        "body": "lighthouse score went from 41 to 78 on mobile"
+      },
+      {
+        "seedCommentId": "T-APPT-S05-C3",
+        "author": "U13",
+        "body": "ph site loads fast now"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S06",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Queue number screen for Kano clinics",
+    "description": "Show queue numbers and rooms on a TV screen in the outpatient waiting area at Nasarawa. The screen calls the next number with a chime and shows only the queue number, never names.",
+    "labels": [
+      "queue",
+      "kano"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 31,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S06-C1",
+        "author": "U06",
+        "body": "chrome stick on the tv works, offline fallback done"
+      },
+      {
+        "seedCommentId": "T-APPT-S06-C2",
+        "author": "U13",
+        "body": "waiting hall is happy, no more shouting names"
+      },
+      {
+        "seedCommentId": "T-APPT-S06-C3",
+        "author": "U07",
+        "body": "nepa took light during the test, screen resumed after reboot fine"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S07",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Notify patient when results are ready",
+    "description": "After a clinician signs off a lab result, send a push notification and SMS saying the results are ready to view in the app. The message must not include the test name or any value. Patients tap to sign in and view.",
+    "labels": [
+      "notifications",
+      "lab"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 36,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S07-C1",
+        "author": "U06",
+        "body": "trigger is the signed_off event from the emr"
+      },
+      {
+        "seedCommentId": "T-APPT-S07-C2",
+        "author": "U07",
+        "body": "sms text only says results ready, nothing else"
+      },
+      {
+        "seedCommentId": "T-APPT-S07-C3",
+        "author": "U10",
+        "body": "good, patients will still need to book a review for critical ones"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S08",
+    "project": "APPT",
+    "type": "Bug",
+    "summary": "Paystack outage blocked bill payments",
+    "description": "Paystack API returned errors for about three hours on Tuesday and patients could not pay at the cashier kiosks or in the app. Finance recorded roughly 1.8 million naira in delayed collections. We need a plan so that one gateway outage does not stop payments.",
+    "labels": [
+      "payments",
+      "incident"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 38,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S08-C1",
+        "author": "U11",
+        "body": "cashiers went back to pos terminals, queue was long"
+      },
+      {
+        "seedCommentId": "T-APPT-S08-C2",
+        "author": "U02",
+        "body": "we decided on the call this morning: every new payment flow goes through the gateway adapter and must work with both paystack and flutterwave. no direct paystack sdk calls in new code. the paystack only rule is retired"
+      },
+      {
+        "seedCommentId": "T-APPT-S08-C3",
+        "author": "U06",
+        "body": "i will build the adapter interface"
+      },
+      {
+        "seedCommentId": "T-APPT-S08-C4",
+        "author": "U11",
+        "body": "flutterwave merchant account approved already"
+      },
+      {
+        "seedCommentId": "T-APPT-S08-C5",
+        "author": "U07",
+        "body": "need test accounts for both"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S09",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Biometric unlock in the Harmattan Care app",
+    "description": "Allow patients to unlock the app with the phone's fingerprint or face recognition instead of typing the PIN each time. This uses the operating system biometric prompt and we store no biometric data. Optional and off by default.",
+    "labels": [
+      "patient-app",
+      "security"
+    ],
+    "priority": "Low",
+    "status": "In Progress",
+    "createdOrder": 41,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S09-C1",
+        "author": "U06",
+        "body": "using androidx biometric, falls back to pin"
+      },
+      {
+        "seedCommentId": "T-APPT-S09-C2",
+        "author": "U03",
+        "body": "fine, nothing stored on our side"
+      },
+      {
+        "seedCommentId": "T-APPT-S09-C3",
+        "author": "U07",
+        "body": "works on tecno and samsung test phones"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S10",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Ante-natal package instalment payments",
+    "description": "Maternity patients want to pay the ante-natal package in three monthly instalments. Implement using the Paystack subaccount and subscription endpoints, calling the Paystack API directly from the billing service with our existing keys. Schedule reminders on the due dates.",
+    "labels": [
+      "payments",
+      "maternity"
+    ],
+    "priority": "High",
+    "status": "To Do",
+    "createdOrder": 44,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S10-C1",
+        "author": "U06",
+        "body": "this is the shape paystack docs show for plans so should be quick"
+      },
+      {
+        "seedCommentId": "T-APPT-S10-C2",
+        "author": "U11",
+        "body": "maternity wing at garki wants this live before december"
+      },
+      {
+        "seedCommentId": "T-APPT-S10-C3",
+        "author": "U07",
+        "body": "need a webhook for failed instalments"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S11",
+    "project": "APPT",
+    "type": "Task",
+    "summary": "OTP verification for app sign-up",
+    "description": "Patient sign-up needs phone number verification. Integrate Twilio Verify to send OTP codes by SMS and WhatsApp, passing the patient's phone number and name to the Twilio API. Twilio handles retries and fraud checks, so we skip building a code-sending service.",
+    "labels": [
+      "authentication",
+      "sign-up"
+    ],
+    "priority": "High",
+    "status": "To Do",
+    "createdOrder": 46,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S11-C1",
+        "author": "U06",
+        "body": "twilio verify is 3 lines of code honestly"
+      },
+      {
+        "seedCommentId": "T-APPT-S11-C2",
+        "author": "U11",
+        "body": "price per verification ok"
+      },
+      {
+        "seedCommentId": "T-APPT-S11-C3",
+        "author": "U12",
+        "body": "termii also has an otp api but the docs are poor"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S12",
+    "project": "APPT",
+    "type": "Story",
+    "summary": "Early clinic reminders for 07:30 sessions",
+    "description": "The ANC and paediatric clinics at Garki now open at 07:30, so patients booked for the first slot should get a nudge before they leave home. Send their reminder at 07:10 on the morning of the visit. This is a per-clinic config change only.",
+    "labels": [
+      "reminders",
+      "anc"
+    ],
+    "priority": "Medium",
+    "status": "To Do",
+    "createdOrder": 49,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S12-C1",
+        "author": "U13",
+        "body": "yes anc nurses asked for this, patients come late"
+      },
+      {
+        "seedCommentId": "T-APPT-S12-C2",
+        "author": "U06",
+        "body": "just a per-clinic override, 20 mins work"
+      },
+      {
+        "seedCommentId": "T-APPT-S12-C3",
+        "author": "U07",
+        "body": "ill test with the clinic calendar"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S13",
+    "project": "APPT",
+    "type": "Bug",
+    "summary": "App crashes on Android 8 at launch",
+    "description": "Crash reports from Tecno and Itel phones running Android 8 show the app closing at launch after the last update. About 6% of active users are affected. Probably the new biometric library.",
+    "labels": [
+      "bug",
+      "android"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 53,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S13-C1",
+        "author": "U06",
+        "body": "yes minSdk mismatch"
+      },
+      {
+        "seedCommentId": "T-APPT-S13-C2",
+        "author": "U07",
+        "body": "reproduced on a tecno pop"
+      },
+      {
+        "seedCommentId": "T-APPT-S13-C3",
+        "author": "U06",
+        "body": "patched, release candidate ready"
+      },
+      {
+        "seedCommentId": "T-APPT-S13-C4",
+        "author": "U02",
+        "body": "can we do the release tuesday morning"
+      }
+    ]
+  },
+  {
+    "seedId": "T-APPT-S14",
+    "project": "APPT",
+    "type": "Task",
+    "summary": "Patient feedback survey after visit",
+    "description": "Send a short 3-question survey link after discharge or an outpatient visit. Results feed a satisfaction score per clinic. The survey is anonymous and links are single-use.",
+    "labels": [
+      "survey",
+      "experience"
+    ],
+    "priority": "Low",
+    "status": "To Do",
+    "createdOrder": 59,
+    "comments": [
+      {
+        "seedCommentId": "T-APPT-S14-C1",
+        "author": "U13",
+        "body": "nurses are worried the survey will name them"
+      },
+      {
+        "seedCommentId": "T-APPT-S14-C2",
+        "author": "U06",
+        "body": "anonymous, only clinic id is stored"
+      },
+      {
+        "seedCommentId": "T-APPT-S14-C3",
+        "author": "U11",
+        "body": "can we send it in hausa and igbo too?"
+      }
+    ]
+  }
+]

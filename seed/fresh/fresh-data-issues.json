@@ -1,0 +1,420 @@
+[
+  {
+    "seedId": "T-DATA-S01",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Set up ELK log pipeline at Kado",
+    "description": "Centralise application logs from Iroko EMR, the pharmacy module and the appointment service into Elasticsearch and Kibana hosted at Kado. Ikenna provisions two nodes, Zainab defines index templates and a 30 day retention. Filebeat agents go on each app VM.",
+    "labels": [
+      "logging",
+      "infra"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 7,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S01-C1",
+        "author": "U08",
+        "body": "nodes are up, 2x 32gb. filebeat rollout starts monday"
+      },
+      {
+        "seedCommentId": "T-DATA-S01-C2",
+        "author": "U09",
+        "body": "index templates in. do we want request/response bodies in the logs? makes debugging so much easier"
+      },
+      {
+        "seedCommentId": "T-DATA-S01-C3",
+        "author": "U03",
+        "body": "no abeg. last time bodies went to logs we found full patient names and phone numbers sitting in kibana. never log request or response bodies on clinical endpoints, ids and status codes only"
+      },
+      {
+        "seedCommentId": "T-DATA-S01-C4",
+        "author": "U09",
+        "body": "ok understood, will strip body fields in the shipper config too"
+      },
+      {
+        "seedCommentId": "T-DATA-S01-C5",
+        "author": "U08",
+        "body": "ill add a drop processor as backup in case somebody forgets"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S02",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Encounters table: add discharge_type column",
+    "description": "Add discharge_type and discharge_ts to the encounters table so reporting can separate discharge against advice from routine discharges. The table has about 9 million rows at Kado so the migration needs care.",
+    "labels": [
+      "database",
+      "migration"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 13,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S02-C1",
+        "author": "U09",
+        "body": "can i just drop the old status text column in the same release since its replaced?"
+      },
+      {
+        "seedCommentId": "T-DATA-S02-C2",
+        "author": "U02",
+        "body": "no. add the new column first, backfill, ship code that reads it, only later drop the old one in a separate release. migrations must stay backward compatible so rollback always works"
+      },
+      {
+        "seedCommentId": "T-DATA-S02-C3",
+        "author": "U09",
+        "body": "understood, expand then contract"
+      },
+      {
+        "seedCommentId": "T-DATA-S02-C4",
+        "author": "U08",
+        "body": "ran dry run on the staging copy, 14 mins for the backfill"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S03",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "NHIA claims export: batch format agreed",
+    "description": "Capturing what was agreed with the NHIA claims desk. Claims are exported as one batch file per site each day and submitted by 18:00, because the NHIA portal throttles real time submission and rejects partial encounters. We do not submit per encounter. The export job selects only closed encounters with complete diagnosis codes.",
+    "labels": [
+      "nhia",
+      "claims"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 17,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S03-C1",
+        "author": "U12",
+        "body": "portal times out if we push more than 20 per minute, thats why batch"
+      },
+      {
+        "seedCommentId": "T-DATA-S03-C2",
+        "author": "U11",
+        "body": "finance ok with the daily cut off"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S04",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Nightly backup to Ikeja DR",
+    "description": "Configure pg_basebackup and WAL shipping from Kado to the Ikeja DR site over the leased line. Backups are encrypted at rest and verified weekly with a test restore. Retention is 35 days.",
+    "labels": [
+      "backup",
+      "dr"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 21,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S04-C1",
+        "author": "U08",
+        "body": "first full backup took 7 hrs over the line, incrementals are fast"
+      },
+      {
+        "seedCommentId": "T-DATA-S04-C2",
+        "author": "U03",
+        "body": "dr drill is scheduled, restore test must be in the report for ndpc"
+      },
+      {
+        "seedCommentId": "T-DATA-S04-C3",
+        "author": "U08",
+        "body": "ok will run restore on staging first"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S05",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Add request id and status code to EMR API logs",
+    "description": "For troubleshooting we want every EMR API call to log a request id, endpoint path, HTTP status and duration. No payloads. The request id is also returned in an X-Request-Id header so support can quote it.",
+    "labels": [
+      "logging",
+      "observability"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 27,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S05-C1",
+        "author": "U09",
+        "body": "shipper config updated"
+      },
+      {
+        "seedCommentId": "T-DATA-S05-C2",
+        "author": "U07",
+        "body": "checked kibana, ids are searchable, nothing sensitive in there"
+      },
+      {
+        "seedCommentId": "T-DATA-S05-C3",
+        "author": "U08",
+        "body": "dashboards show p95 per endpoint now"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S06",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Retire legacy MongoDB reporting copy",
+    "description": "The old reporting prototype still keeps a MongoDB copy of encounters from the 2024 pilot. Migrate the remaining reports to the Postgres reporting schema and shut the Mongo servers down. Remove the copy only after finance confirms the numbers match.",
+    "labels": [
+      "cleanup",
+      "reporting"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 32,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S06-C1",
+        "author": "U09",
+        "body": "3 reports left to port"
+      },
+      {
+        "seedCommentId": "T-DATA-S06-C2",
+        "author": "U08",
+        "body": "will free up 2 vms at kado"
+      },
+      {
+        "seedCommentId": "T-DATA-S06-C3",
+        "author": "U09",
+        "body": "numbers match for 2 of 3 so far"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S07",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Anonymised dataset for university research partnership",
+    "description": "The teaching hospital research partnership requests an anonymised extract of malaria admissions for a study. Data stays in the Kado environment. Researchers get a VPN seat and query a de-identified view, with cell counts below 5 suppressed.",
+    "labels": [
+      "research",
+      "privacy"
+    ],
+    "priority": "Low",
+    "status": "To Do",
+    "createdOrder": 34,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S07-C1",
+        "author": "U09",
+        "body": "view drafted, needs dpo review"
+      },
+      {
+        "seedCommentId": "T-DATA-S07-C2",
+        "author": "U03",
+        "body": "researchers work inside our environment only. i'll review next week"
+      },
+      {
+        "seedCommentId": "T-DATA-S07-C3",
+        "author": "U01",
+        "body": "ethics approval letter received"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S08",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Evaluate Redpanda for event streaming (proposal only)",
+    "description": "Exploring whether Redpanda could replace RabbitMQ for the analytics feed. This is only an evaluation to compare latency and operational cost. Nothing is agreed and no service should depend on it. Results go to the next architecture review.",
+    "labels": [
+      "research",
+      "messaging"
+    ],
+    "priority": "Low",
+    "status": "To Do",
+    "createdOrder": 42,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S08-C1",
+        "author": "U09",
+        "body": "spinning up a test node on staging only"
+      },
+      {
+        "seedCommentId": "T-DATA-S08-C2",
+        "author": "U08",
+        "body": "careful with rack space"
+      },
+      {
+        "seedCommentId": "T-DATA-S08-C3",
+        "author": "U02",
+        "body": "bring numbers to the next review"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S09",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Automate release checklist in the pipeline",
+    "description": "Turn the manual release checklist into pipeline checks: staging sign-off present, migration dry run passed, rollback step documented. The pipeline refuses to promote to production if any check fails. The release window rules on the process page are left unchanged.",
+    "labels": [
+      "ci",
+      "release"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 48,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S09-C1",
+        "author": "U08",
+        "body": "checks 1 to 3 done"
+      },
+      {
+        "seedCommentId": "T-DATA-S09-C2",
+        "author": "U07",
+        "body": "can we show the failed check in slack?"
+      },
+      {
+        "seedCommentId": "T-DATA-S09-C3",
+        "author": "U08",
+        "body": "yes adding a webhook"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S10",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Scale RabbitMQ consumers for the analytics feed",
+    "description": "The message backlog grows in the evening when all four sites push end-of-day events. Add consumer instances and tune prefetch on the self-hosted RabbitMQ cluster at Kado.",
+    "labels": [
+      "messaging",
+      "performance"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 52,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S10-C1",
+        "author": "U08",
+        "body": "added 3 consumers, backlog clears in 20 mins now"
+      },
+      {
+        "seedCommentId": "T-DATA-S10-C2",
+        "author": "U09",
+        "body": "prefetch at 50 works best"
+      },
+      {
+        "seedCommentId": "T-DATA-S10-C3",
+        "author": "U08",
+        "body": "memory on node 2 is high, will watch"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S11",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Bed occupancy dashboard",
+    "description": "Dashboard for the CMIO showing occupied versus available beds per ward and site, refreshed every 15 minutes from the ADT feed. Expected discharges today are shown as a separate line.",
+    "labels": [
+      "dashboard",
+      "bed-management"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 56,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S11-C1",
+        "author": "U09",
+        "body": "adt feed gives bed status, expected discharge comes from the emr"
+      },
+      {
+        "seedCommentId": "T-DATA-S11-C2",
+        "author": "U01",
+        "body": "enugu matron wants this badly"
+      },
+      {
+        "seedCommentId": "T-DATA-S11-C3",
+        "author": "U09",
+        "body": "prototype by next week"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S12",
+    "project": "DATA",
+    "type": "Bug",
+    "summary": "ETL job fails on month-end",
+    "description": "The nightly reporting ETL fails on the last day of each month with a duplicate key error in the billing facts load. Reruns succeed the next day. Probably related to late-arriving invoices.",
+    "labels": [
+      "bug",
+      "etl"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 60,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S12-C1",
+        "author": "U09",
+        "body": "found it: invoices posted at 23:59 get picked twice"
+      },
+      {
+        "seedCommentId": "T-DATA-S12-C2",
+        "author": "U08",
+        "body": "i can move the job to 01:00"
+      },
+      {
+        "seedCommentId": "T-DATA-S12-C3",
+        "author": "U09",
+        "body": "better to fix idempotency, using upsert"
+      }
+    ]
+  },
+  {
+    "seedId": "T-DATA-S13",
+    "project": "DATA",
+    "type": "Task",
+    "summary": "Alerting on API error rates",
+    "description": "Configure alerts when the error rate on the EMR, pharmacy or appointment APIs exceeds 2% for 10 minutes. Alerts go to the on-call phone and the incident channel. Include a link to the rollback step.",
+    "labels": [
+      "monitoring",
+      "alerts"
+    ],
+    "priority": "Medium",
+    "status": "To Do",
+    "createdOrder": 62,
+    "comments": [
+      {
+        "seedCommentId": "T-DATA-S13-C1",
+        "author": "U08",
+        "body": "prometheus rules written"
+      },
+      {
+        "seedCommentId": "T-DATA-S13-C2",
+        "author": "U09",
+        "body": "should we also page after hours or just slack?"
+      },
+      {
+        "seedCommentId": "T-DATA-S13-C3",
+        "author": "U08",
+        "body": "page for sev1 only, rest goes to slack"
+      },
+      {
+        "seedCommentId": "T-DATA-S13-C4",
+        "author": "U02",
+        "body": "lets postpone the decision on the paging rota till we hire the second devops person"
+      }
+    ]
+  }
+]

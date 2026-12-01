@@ -21,6 +21,10 @@ modules:
       response:
         type: dynamic
   trigger:
+    - key: install-trigger
+      function: on-install
+      events:
+        - avi:forge:installed:app
     - key: issue-created-trigger
       function: on-issue-created
       events:
@@ -52,6 +56,8 @@ modules:
   function:
     - key: resolver
       handler: index.handler
+    - key: on-install
+      handler: backfill.onInstall
     - key: on-issue-created
       handler: index.onIssueCreated
     - key: on-comment

@@ -1,0 +1,67 @@
+[
+  {
+    "id": "U01",
+    "name": "Ngozi Adeyemi-Okafor",
+    "handle": "ngozi.a"
+  },
+  {
+    "id": "U02",
+    "name": "Tunde Bakare",
+    "handle": "tunde.b"
+  },
+  {
+    "id": "U03",
+    "name": "Hauwa Musa",
+    "handle": "hauwa.m"
+  },
+  {
+    "id": "U04",
+    "name": "Chidi Eze",
+    "handle": "chidi.e"
+  },
+  {
+    "id": "U05",
+    "name": "Amina Yusuf",
+    "handle": "amina.y"
+  },
+  {
+    "id": "U06",
+    "name": "Segun Olatunji",
+    "handle": "segun.o"
+  },
+  {
+    "id": "U07",
+    "name": "Funmi Adebayo",
+    "handle": "funmi.a"
+  },
+  {
+    "id": "U08",
+    "name": "Ikenna Nwosu",
+    "handle": "ikenna.n"
+  },
+  {
+    "id": "U09",
+    "name": "Zainab Lawal",
+    "handle": "zainab.l"
+  },
+  {
+    "id": "U10",
+    "name": "Emeka Obi",
+    "handle": "emeka.o"
+  },
+  {
+    "id": "U11",
+    "name": "Blessing Okon",
+    "handle": "blessing.o"
+  },
+  {
+    "id": "U12",
+    "name": "Abdul Garba",
+    "handle": "abdul.g"
+  },
+  {
+    "id": "U13",
+    "name": "Kemi Salako",
+    "handle": "kemi.s"
+  }
+]

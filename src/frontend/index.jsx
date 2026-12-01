@@ -8,6 +8,11 @@ const ALERT = {
   accepted: ['success', 'Confirmed conflict'],
   dismissed: ['default', 'Not a conflict'],
 };
+const RELATED = {
+  open: ['default', 'Related decision'],
+  accepted: ['success', 'Helpful reminder'],
+  dismissed: ['default', 'Not relevant'],
+};
 const msg = (e) => String((e && e.message) || e);
 const POLL_MS = 5000;
 const POLL_MAX = 120; // 120 x 5s = 10 minutes, then stop
@@ -56,27 +61,35 @@ const App = () => {
       ? 'Not run yet.'
       : `${backfill.state}: ${backfill.issues || 0} issues, ${backfill.comments || 0} comments, ${backfill.pages || 0} pages, ${backfill.decisions || 0} decisions found${backfill.error ? ` (${backfill.error})` : ''}`;
 
+  // Red conflicts first, quiet reminders after.
+  const ordered = [...alerts.filter((a) => a.tier !== 'related'), ...alerts.filter((a) => a.tier === 'related')];
+
   return (
     <Stack space="space.200">
       {checking && <Text>Checking the latest comment against team decisions...</Text>}
 
-      {alerts.map((a) => {
-        const [appearance, label] = ALERT[a.status] || ALERT.open;
+      {ordered.map((a) => {
+        const related = a.tier === 'related';
+        const [appearance, label] = (related ? RELATED : ALERT)[a.status] || (related ? RELATED : ALERT).open;
         return (
           <Stack key={a.key} space="space.100">
             <Inline space="space.100">
-              <Lozenge appearance={appearance} isBold>{label}</Lozenge>
+              <Lozenge appearance={appearance} isBold={!related}>{label}</Lozenge>
               <Text>{Math.round((a.confidence || 0) * 100)}% {a.origin === 'rules' ? '(keyword rules)' : ''}</Text>
             </Inline>
             <Text>{a.reason}</Text>
-            {a.workEvidence ? <Text>This comment: "{a.workEvidence}"</Text> : null}
+            {a.workEvidence ? <Text>This text: "{a.workEvidence}"</Text> : null}
             <Text>
               Decision{a.decisionIssueKey ? ` (${a.decisionIssueKey})` : ''}: "{a.decisionEvidence || a.decisionText}"
             </Text>
             {a.status === 'open' && (
               <Inline space="space.100">
-                <Button appearance="primary" onClick={() => run('setAlertStatus', { key: a.key, status: 'accepted' })}>Valid conflict</Button>
-                <Button onClick={() => run('setAlertStatus', { key: a.key, status: 'dismissed' })}>Not a conflict</Button>
+                <Button appearance={related ? 'default' : 'primary'} onClick={() => run('setAlertStatus', { key: a.key, status: 'accepted' })}>
+                  {related ? 'Helpful' : 'Valid conflict'}
+                </Button>
+                <Button onClick={() => run('setAlertStatus', { key: a.key, status: 'dismissed' })}>
+                  {related ? 'Not relevant' : 'Not a conflict'}
+                </Button>
               </Inline>
             )}
           </Stack>

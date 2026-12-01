@@ -1,20 +1,20 @@
-// Imports a seed folder into Jira + Confluence. Separate from import-seed.cjs so the dev seed is never touched.
-//   node scripts/import-holdout.cjs --dry
-//   node scripts/import-holdout.cjs
-// Options: --dir=seed/holdout  --space=SFRT  --spacename="Savanna Freight"  --comment-delay=4000
+// Imports a dataset folder into a Jira + Confluence site. Separate from import-seed.cjs.
+//   node scripts/import-holdout.cjs --dry --dir=seed/fresh --site=codegeist-fresh.atlassian.net --space=FRSH
+//   node scripts/import-holdout.cjs        --dir=seed/fresh --site=codegeist-fresh.atlassian.net --space=FRSH --comment-delay=8000
+// Options: --dir  --site  --space  --spacename  --comment-delay (ms between comments)
 // Needs: set ATLASSIAN_EMAIL=...   set ATLASSIAN_TOKEN=...   (never paste or commit them)
 const fs = require('fs');
 const path = require('path');
 
-const SITE = 'https://codegeist-alpha.atlassian.net';
-const EMAIL = process.env.ATLASSIAN_EMAIL;
-const TOKEN = process.env.ATLASSIAN_TOKEN;
 const args = process.argv.slice(2);
 const DRY = args.includes('--dry');
 const opt = (n, d) => { const a = args.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
+const SITE = 'https://' + opt('site', 'codegeist-alpha.atlassian.net').replace(/^https?:\/\//, '').replace(/\/+$/, '');
+const EMAIL = process.env.ATLASSIAN_EMAIL;
+const TOKEN = process.env.ATLASSIAN_TOKEN;
 const DIR = path.resolve(__dirname, '..', opt('dir', 'seed/holdout'));
 const SPACE_KEY = opt('space', 'SFRT');
-const SPACE_NAME = opt('spacename', 'Savanna Freight Engineering');
+const SPACE_NAME = opt('spacename', 'Evaluation Pages');
 const COMMENT_DELAY = Number(opt('comment-delay', 4000)); // lets the app finish each AI check before the next comment
 const mapPath = path.join(DIR, 'import-map.json');
 
@@ -96,7 +96,7 @@ function toStorage(text) {
   return out.join('');
 }
 
-// ---- read the folder by file-name pattern (works for any seed folder) ------------------------
+// ---- read the folder by file-name pattern (works for any dataset folder) ---------------------
 const files = fs.readdirSync(DIR);
 const readJson = (f) => JSON.parse(fs.readFileSync(path.join(DIR, f), 'utf8'));
 const listOf = (d, k) => (Array.isArray(d) ? d : d[k] || []);
@@ -125,11 +125,12 @@ const queue = [
 (async () => {
   const projects = [...new Set(issues.map(projectOf))];
   const nComments = issues.reduce((n, i) => n + (i.comments || []).length, 0);
+  console.log(`Site: ${SITE}`);
   console.log(`Folder: ${DIR}`);
   console.log(`Queue: ${issues.length} issues, ${nComments} comments, ${pages.length} pages`);
   console.log(`Jira projects needed (create them first, same keys): ${projects.join(', ')}`);
   console.log(`Confluence space: ${SPACE_KEY} (${SPACE_NAME})`);
-  console.log(`Estimated time for comments: about ${Math.round((nComments * (COMMENT_DELAY + 400)) / 60000)} minutes`);
+  console.log(`Estimated time: about ${Math.round((nComments * (COMMENT_DELAY + 400)) / 60000)} minutes`);
   if (DRY) {
     console.log('Dry run, nothing sent. First 5 in order:', queue.slice(0, 5).map((q) => q.x.seedId));
     return;
@@ -141,7 +142,7 @@ const queue = [
   const typesByProject = {};
   for (const key of projects) {
     const r = await api('GET', `/rest/api/3/project/${key}`);
-    if (!r.ok) throw new Error(`Jira project ${key} not found (${r.status}). Create it with exactly this key, then rerun.`);
+    if (!r.ok) throw new Error(`Jira project ${key} not found on ${SITE} (${r.status}). Create it with exactly this key, then rerun.`);
     typesByProject[key] = r.data.issueTypes.filter((t) => !t.subtask).map((t) => t.name);
   }
   console.log('Issue types:', typesByProject);
@@ -204,6 +205,7 @@ const queue = [
           const m = t.ok && t.data.transitions.find((tr) => tr.name.toLowerCase() === want || (tr.to && tr.to.name.toLowerCase() === want));
           if (m) await api('POST', `/rest/api/3/issue/${key}/transitions`, { transition: { id: m.id } });
         }
+        await sleep(COMMENT_DELAY); // the app checks each new ticket against the decisions captured so far
       }
 
       for (const c of x.comments || []) {
@@ -215,7 +217,6 @@ const queue = [
         await sleep(COMMENT_DELAY); // the app checks each comment against the decisions captured so far
       }
       console.log('issue', x.seedId, '->', key, `(${(x.comments || []).length} comments)`);
-      await sleep(1000);
     }
   }
 

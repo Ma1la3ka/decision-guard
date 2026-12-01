@@ -1,0 +1,15 @@
+const t = require('fs').readFileSync(process.argv[2] || 'logs-fresh-A.txt', 'utf8');
+const n = (s) => t.split(s).length - 1;
+console.log('lines:', t.split('\n').length);
+console.log('comment triggers      ', n('[trigger] comment issue='));
+console.log('ticket triggers       ', n('[trigger] issue CREATED'));
+console.log('page triggers         ', n('[trigger] page='));
+console.log('decisions saved by AI ', n('via AI |'));
+console.log('decisions saved by rules', n('via rules'));
+console.log('AI extraction down    ', n('AI extraction unavailable'));
+console.log('judge unavailable     ', n('AI judge unavailable'));
+console.log('embeddings unavailable', n('embeddings unavailable'));
+console.log('conflict ALERT        ', n('[conflict] ALERT'));
+console.log('daily limit reached   ', n('Local daily limit'));
+console.log('capture failed        ', n('[capture] failed'));
+console.log('switched to groq      ', n('switching to groq'));

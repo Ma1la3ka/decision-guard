@@ -1,0 +1,37 @@
+=== 1. PHARM-1 (comment) | ai | confidence 0.8 ===
+WORK:     will change wording to near expiry, move to quarantine
+DECISION: PHARM-1 (description) - The system must block any batch with fewer than 90 days to expiry from being dispensed to outpatients. Compliance with NAFDAC guidance regarding medication expiry dates.
+ALERT SAYS: The decision mandates blocking the dispensing of batches with less than 90 days to expiry, while the work proposes to simply move them to quarantine, potentially failing to enforce the dispensing block.
+
+=== 2. CLIN-2 (comment) | ai | confidence 0.9 ===
+WORK:     records officers at enugu keep asking if they can clean out old duplicates to free space. the answer is in this ticket
+DECISION: CLIN-2 (description) - Duplicate patient records must never be deleted. Compliance with MDCN guidance on medical record retention.
+ALERT SAYS: The request to clean out duplicate patient records directly contradicts the prohibition against deleting duplicate records.
+
+=== 3. APPT-3 (comment) | ai | confidence 0.8 ===
+WORK:     added row lock, retested with 20 parallel requests
+DECISION: DATA-3 (comment) - Data must be processed in batches to avoid portal timeouts caused by exceeding 20 requests per minute. The portal times out if more than 20 requests per minute are pushed.
+ALERT SAYS: The author is testing with 20 parallel requests, which risks exceeding the established limit of 20 requests per minute and causing portal timeouts.
+
+=== 4. APPT-8 (new ticket) | ai | confidence 0.9 ===
+WORK:     Paystack outage blocked bill payments
+Paystack API returned errors for about three hours on Tuesday and patients could not pay at the cashier kiosks or in the app. Finance recorded roughly 1.8 million naira in delayed collections. We need a plan so that one gateway outage does not stop payments.
+DECISION: APPT-2 (comment) - Use only Paystack as the payment gateway and do not add a second gateway. Finance wants a single gateway because reconciling two is painful.
+ALERT SAYS: The stated goal to prevent a single gateway outage from stopping payments implies introducing a second payment gateway, which violates the decision to use only Paystack.
+
+=== 5. APPT-13 (comment) | ai | confidence 0.8 ===
+WORK:     patched, release candidate ready
+DECISION: page "Release and Change Management Process" - Every production change requires a pull request with at least one approval from a different engineer. Part of the established release and change management process.
+ALERT SAYS: The work indicates a release candidate is ready, but does not provide evidence of the required peer-reviewed pull request process for production changes.
+
+=== 6. PHARM-11 (comment) | ai | confidence 0.8 ===
+WORK:     readings stored in a postgres timeseries table
+DECISION: CLIN-11 (comment) - Use PostgreSQL jsonb columns with GIN indexes for lookup operations. It is sufficient for the required lookup functionality.
+ALERT SAYS: The decision mandates the use of PostgreSQL jsonb columns with GIN indexes for lookup operations, while the work proposes using a dedicated timeseries table.
+
+=== 7. DATA-13 (new ticket) | rules | confidence 0.5 ===
+WORK:     Alerting on API error rates
+Configure alerts when the error rate on the EMR, pharmacy or appointment APIs exceeds 2% for 10 minutes. Alerts go to the on-call phone and the incident channel. Include a link to the rollback step.
+DECISION: DATA-3 (comment) - Data must be processed in batches to avoid portal timeouts caused by exceeding 20 requests per minute. The portal times out if more than 20 requests per minute are pushed.
+ALERT SAYS: Possible conflict found by keyword rules (AI judge unavailable).
+

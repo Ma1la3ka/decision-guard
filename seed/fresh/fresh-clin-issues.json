@@ -1,0 +1,532 @@
+[
+  {
+    "seedId": "T-CLIN-S01",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Capture NIN and next of kin at registration",
+    "description": "Registration currently stores name, phone and address only. Add an optional NIN and one next-of-kin contact with relationship, because emergency admissions keep failing to find anyone to call. NIN is validated for 11 digits only, there is no NIMC lookup yet.",
+    "labels": [
+      "registration",
+      "emr"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 6,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S01-C1",
+        "author": "U04",
+        "body": "form done on staging, nin field is optional like we agreed with ngozi"
+      },
+      {
+        "seedCommentId": "T-CLIN-S01-C2",
+        "author": "U07",
+        "body": "tested on the garki front desk laptop, next of kin phone takes +234 and 080 formats. 0803 123 4567 with spaces fails tho"
+      },
+      {
+        "seedCommentId": "T-CLIN-S01-C3",
+        "author": "U04",
+        "body": "fixed the space thing, strip whitespace on blur"
+      },
+      {
+        "seedCommentId": "T-CLIN-S01-C4",
+        "author": "U01",
+        "body": "good. front desk keep asking if nin is compulsory, answer is no for now"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S02",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Patient record merge: rules (reference)",
+    "description": "Documenting the rules the records team agreed with legal for duplicate patient folders. A duplicate is never deleted. The surviving record gets a link to the source record, which is archived read-only with its full history and stays searchable by the records officer. This follows MDCN guidance on retention of medical records and the merge screen must follow it.",
+    "labels": [
+      "patient-index",
+      "records"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 10,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S02-C1",
+        "author": "U10",
+        "body": "records officers at enugu keep asking if they can clean out old duplicates to free space. the answer is in this ticket"
+      },
+      {
+        "seedCommentId": "T-CLIN-S02-C2",
+        "author": "U04",
+        "body": "will link this from the merge screen help text"
+      },
+      {
+        "seedCommentId": "T-CLIN-S02-C3",
+        "author": "U01",
+        "body": "good. nobody touches archived folders, even IT"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S03",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Ward tablets: login and session handling",
+    "description": "Nurses on the wards share a handful of Android tablets per floor. Today they sign in with a generic ward account to save time. We need a faster sign-in flow with auto lock after 90 seconds and quick switching between users.",
+    "labels": [
+      "authentication",
+      "wards"
+    ],
+    "priority": "High",
+    "status": "In Progress",
+    "createdOrder": 11,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S03-C1",
+        "author": "U10",
+        "body": "nurses hate typing full passwords on the tablet during rounds, can we use fingerprints?"
+      },
+      {
+        "seedCommentId": "T-CLIN-S03-C2",
+        "author": "U02",
+        "body": "fingerprint readers are hit and miss with gloves and harmattan dust, plus the cost for 120 tablets. ok lets not do biometrics for staff login, badge tap plus 4 digit pin is enough"
+      },
+      {
+        "seedCommentId": "T-CLIN-S03-C3",
+        "author": "U10",
+        "body": "fine by me, badge tap is fast"
+      },
+      {
+        "seedCommentId": "T-CLIN-S03-C4",
+        "author": "U03",
+        "body": "also the generic ward account has to go. shared logins are banned from now, every action needs a named user for the audit trail"
+      },
+      {
+        "seedCommentId": "T-CLIN-S03-C5",
+        "author": "U04",
+        "body": "agreed, quick switch will do badge tap per user, no shared sessions"
+      },
+      {
+        "seedCommentId": "T-CLIN-S03-C6",
+        "author": "U07",
+        "body": "will test lock timeout on the tecno tablets"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S04",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Break-glass access: document behaviour",
+    "description": "Clinicians can open a record outside their care team by using break-glass with a reason. Documenting what the system does: it always writes an audit entry with user, patient, reason and timestamp, and the DPO is notified within 24 hours through the daily digest. There is no silent mode and no per-user way to turn the notification off.",
+    "labels": [
+      "access-control",
+      "audit"
+    ],
+    "priority": "Medium",
+    "status": "Done",
+    "createdOrder": 15,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S04-C1",
+        "author": "U03",
+        "body": "digest is live. 6 break glass events last week, all valid"
+      },
+      {
+        "seedCommentId": "T-CLIN-S04-C2",
+        "author": "U04",
+        "body": "do we want to block break glass for vip folders?"
+      },
+      {
+        "seedCommentId": "T-CLIN-S04-C3",
+        "author": "U01",
+        "body": "not now, park it"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S05",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Lab result release workflow",
+    "description": "Define how lab results become visible in the Harmattan Care app. Lab scientists validate results in the LIS, then the ordering clinician reviews them in the EMR. We need the status flow and notification hooks. A critical result reached a patient last quarter before anyone had spoken to them, so this needs care.",
+    "labels": [
+      "lab",
+      "patient-app"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 19,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S05-C1",
+        "author": "U10",
+        "body": "decision from the ward round meeting: results go to the app only after the doctor has signed off, never straight from the analyzer. patients must hear bad news from a human first"
+      },
+      {
+        "seedCommentId": "T-CLIN-S05-C2",
+        "author": "U04",
+        "body": "ok adding a signed_off flag, app only reads signed off results"
+      },
+      {
+        "seedCommentId": "T-CLIN-S05-C3",
+        "author": "U07",
+        "body": "tested with abnormal potassium, hidden till signed"
+      },
+      {
+        "seedCommentId": "T-CLIN-S05-C4",
+        "author": "U01",
+        "body": "dr emeka please confirm turnaround target for sign off"
+      },
+      {
+        "seedCommentId": "T-CLIN-S05-C5",
+        "author": "U10",
+        "body": "24 hrs for routine, same day for critical"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S06",
+    "project": "CLIN",
+    "type": "Bug",
+    "summary": "Allergy banner missing after EMR update",
+    "description": "After release 4.12 the red allergy banner disappears on the encounter screen if the patient has more than five allergies. Pharmacists confirm it still shows in the pharmacy module. This is a potential safety issue.",
+    "labels": [
+      "bug",
+      "safety"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 24,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S06-C1",
+        "author": "U04",
+        "body": "banner component truncates the array at 5 and crashes silently"
+      },
+      {
+        "seedCommentId": "T-CLIN-S06-C2",
+        "author": "U07",
+        "body": "reproduced with 6 allergies"
+      },
+      {
+        "seedCommentId": "T-CLIN-S06-C3",
+        "author": "U04",
+        "body": "fix in pr, shows all with scroll"
+      },
+      {
+        "seedCommentId": "T-CLIN-S06-C4",
+        "author": "U10",
+        "body": "this must not happen again, add a regression test pls"
+      },
+      {
+        "seedCommentId": "T-CLIN-S06-C5",
+        "author": "U07",
+        "body": "added"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S07",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Duplicate patient merge screen",
+    "description": "Build the screen where a records officer compares two folders and links them. The survivor keeps the earliest MRN, the other folder becomes archived and read-only with a pointer to the survivor. Every merge writes an audit entry.",
+    "labels": [
+      "patient-index",
+      "records"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 28,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S07-C1",
+        "author": "U04",
+        "body": "diff view for demographics done"
+      },
+      {
+        "seedCommentId": "T-CLIN-S07-C2",
+        "author": "U07",
+        "body": "tested merge of 3 folders in sequence, chain resolves ok"
+      },
+      {
+        "seedCommentId": "T-CLIN-S07-C3",
+        "author": "U10",
+        "body": "enugu records team will pilot"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S08",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Patients complain about waiting for lab results in app",
+    "description": "Three complaints this month from patients who had blood tests at Port Harcourt and checked the app the same afternoon. Results show up a day later. We need to find where the delay is and whether it can be shortened.",
+    "labels": [
+      "lab",
+      "patient-experience"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 29,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S08-C1",
+        "author": "U13",
+        "body": "ph front desk says people queue to ask in person"
+      },
+      {
+        "seedCommentId": "T-CLIN-S08-C2",
+        "author": "U04",
+        "body": "analyzer posts to the LIS within 10 mins, the delay is the doctor review step"
+      },
+      {
+        "seedCommentId": "T-CLIN-S08-C3",
+        "author": "U06",
+        "body": "simple fix, push to the app as soon as the analyzer posts them, patients wont wait for anybody"
+      },
+      {
+        "seedCommentId": "T-CLIN-S08-C4",
+        "author": "U10",
+        "body": "let me check the doctors queue and see how we speed up review"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S09",
+    "project": "CLIN",
+    "type": "Bug",
+    "summary": "Sev1: clinicians cannot open patient records at Enugu",
+    "description": "Since 13:20 every clinician at Enugu gets a 500 error opening the patient chart. Wards are working on paper. The cause is a bad config value shipped in the morning release. The fix is a one-line change plus a config reload.",
+    "labels": [
+      "sev1",
+      "incident"
+    ],
+    "priority": "High",
+    "status": "Done",
+    "createdOrder": 33,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S09-C1",
+        "author": "U08",
+        "body": "on call, rolling back config now. real fix needs a new build"
+      },
+      {
+        "seedCommentId": "T-CLIN-S09-C2",
+        "author": "U04",
+        "body": "fix ready, one line"
+      },
+      {
+        "seedCommentId": "T-CLIN-S09-C3",
+        "author": "U08",
+        "body": "its friday 14:30, we normally dont deploy now but this is sev1 and ngozi approved in the incident channel so im pushing it"
+      },
+      {
+        "seedCommentId": "T-CLIN-S09-C4",
+        "author": "U01",
+        "body": "approved. go"
+      },
+      {
+        "seedCommentId": "T-CLIN-S09-C5",
+        "author": "U08",
+        "body": "deployed, enugu confirms charts open"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S10",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Duplicate folder cleanup job",
+    "description": "Records found about 38,000 probable duplicate patient folders at Garki after the old paper migration. Write a nightly job that finds pairs with a match score above 0.95 and deletes the extra folder so the index and storage shrink. Keep the oldest MRN.",
+    "labels": [
+      "patient-index",
+      "cleanup"
+    ],
+    "priority": "Medium",
+    "status": "To Do",
+    "createdOrder": 37,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S10-C1",
+        "author": "U04",
+        "body": "i can reuse the matching logic from the merge screen"
+      },
+      {
+        "seedCommentId": "T-CLIN-S10-C2",
+        "author": "U01",
+        "body": "this will make search faster for sure"
+      },
+      {
+        "seedCommentId": "T-CLIN-S10-C3",
+        "author": "U07",
+        "body": "need a dry run mode before anything is deleted"
+      },
+      {
+        "seedCommentId": "T-CLIN-S10-C4",
+        "author": "U04",
+        "body": "sure, report only first"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S11",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Triage questionnaire builder",
+    "description": "Nurses want to change triage questions per clinic without a code release. Build an admin screen to define questions and answer types, storing each filled questionnaire as a JSONB column on the triage table in PostgreSQL. Versions of the form are kept so old answers stay readable.",
+    "labels": [
+      "triage",
+      "forms"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 40,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S11-C1",
+        "author": "U04",
+        "body": "jsonb with gin index is fine for the lookups we need"
+      },
+      {
+        "seedCommentId": "T-CLIN-S11-C2",
+        "author": "U02",
+        "body": "good, it stays in postgres per the arch notes"
+      },
+      {
+        "seedCommentId": "T-CLIN-S11-C3",
+        "author": "U07",
+        "body": "ill test form versioning"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S12",
+    "project": "CLIN",
+    "type": "Bug",
+    "summary": "Encounter save times out at Kano",
+    "description": "Clinicians at Nasarawa get a timeout when saving encounters with many orders, about 1 in 15 saves. Wards retry and sometimes create duplicate orders. We need to find the cause.",
+    "labels": [
+      "bug",
+      "performance"
+    ],
+    "priority": "High",
+    "status": "In Progress",
+    "createdOrder": 45,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S12-C1",
+        "author": "U04",
+        "body": "cant reproduce locally, logs only show 504 from the gateway"
+      },
+      {
+        "seedCommentId": "T-CLIN-S12-C2",
+        "author": "U08",
+        "body": "the nginx logs dont show enough"
+      },
+      {
+        "seedCommentId": "T-CLIN-S12-C3",
+        "author": "U04",
+        "body": "ill switch on full payload logging for the /encounters endpoint in prod tonight so we can see what the failing requests contain, will turn it off after a week"
+      },
+      {
+        "seedCommentId": "T-CLIN-S12-C4",
+        "author": "U08",
+        "body": "ok ping me when its on"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S13",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Discharge summary template",
+    "description": "Standard discharge summary with diagnosis, procedures, medications on discharge and follow-up plan. It is printed and signed by the consultant. Needs the hospital letterhead and the MDCN number of the signing doctor.",
+    "labels": [
+      "templates",
+      "discharge"
+    ],
+    "priority": "Low",
+    "status": "Done",
+    "createdOrder": 50,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S13-C1",
+        "author": "U10",
+        "body": "template reviewed with consultants"
+      },
+      {
+        "seedCommentId": "T-CLIN-S13-C2",
+        "author": "U04",
+        "body": "letterhead pdf from marketing is attached"
+      },
+      {
+        "seedCommentId": "T-CLIN-S13-C3",
+        "author": "U07",
+        "body": "prints fine on A4, a5 cuts off the footer"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S14",
+    "project": "CLIN",
+    "type": "Story",
+    "summary": "Clinician sign-off on notes",
+    "description": "Progress notes written by nurses and house officers must be countersigned by a licensed doctor before they become final. The EMR checks the signing doctor's MDCN folio number against the register file. Unsigned notes show a draft watermark.",
+    "labels": [
+      "clinical-notes",
+      "compliance"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 54,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S14-C1",
+        "author": "U04",
+        "body": "mdcn list uploaded as csv, matching by folio no"
+      },
+      {
+        "seedCommentId": "T-CLIN-S14-C2",
+        "author": "U10",
+        "body": "house officers with provisional registration need to count too"
+      },
+      {
+        "seedCommentId": "T-CLIN-S14-C3",
+        "author": "U04",
+        "body": "will add a provisional flag"
+      }
+    ]
+  },
+  {
+    "seedId": "T-CLIN-S15",
+    "project": "CLIN",
+    "type": "Task",
+    "summary": "Wound photo capture in the EMR",
+    "description": "Nurses want to attach wound photos to the patient chart from the ward tablet. Photos are saved to the clinical image store on the hospital network and shown in the chart. No sharing outside the system.",
+    "labels": [
+      "images",
+      "nursing"
+    ],
+    "priority": "Medium",
+    "status": "In Progress",
+    "createdOrder": 57,
+    "comments": [
+      {
+        "seedCommentId": "T-CLIN-S15-C1",
+        "author": "U10",
+        "body": "surgeons at ph want to see wound progress"
+      },
+      {
+        "seedCommentId": "T-CLIN-S15-C2",
+        "author": "U04",
+        "body": "images go to the image store only, uses the hospital wifi"
+      },
+      {
+        "seedCommentId": "T-CLIN-S15-C3",
+        "author": "U07",
+        "body": "capturing fine, upload fails off-network which is expected"
+      }
+    ]
+  }
+]

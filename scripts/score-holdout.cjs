@@ -1,11 +1,12 @@
-// Scores the app's live results against the holdout ground truth. Run once, after the import has finished.
-//   set EXPORT_URL=<webtrigger url>?key=<secret>   (then cls)       node scripts/score-holdout.cjs
-//   or: node scripts/score-holdout.cjs --file=export.json
+// Scores the app's results against a dataset's ground truth.
+//   node scripts/score-holdout.cjs --dir=seed/fresh --file=export-fresh-A.json
+//   or set EXPORT_URL=<webtrigger url>?key=<secret> (then cls) and omit --file
 const fs = require('fs');
 const path = require('path');
 
+const flag = (n, d) => { const a = process.argv.find((x) => x.startsWith(`--${n}=`)); return a ? a.slice(n.length + 3) : d; };
 const arr = (v) => (v == null ? [] : Array.isArray(v) ? v.flat(Infinity) : [v]);
-const dir = path.join(__dirname, '..', 'seed', 'holdout');
+const dir = path.join(__dirname, '..', flag('dir', 'seed/holdout'));
 const files = fs.readdirSync(dir);
 const gt = JSON.parse(fs.readFileSync(path.join(dir, files.find((f) => /ground-truth\.json$/.test(f))), 'utf8'));
 const map = JSON.parse(fs.readFileSync(path.join(dir, 'import-map.json'), 'utf8'));
@@ -22,8 +23,8 @@ const decId = (d) => {
 };
 
 async function load() {
-  const f = process.argv.find((a) => a.startsWith('--file='));
-  if (f) return JSON.parse(fs.readFileSync(f.slice(7), 'utf8'));
+  const f = flag('file');
+  if (f) return JSON.parse(fs.readFileSync(f, 'utf8'));
   const url = process.env.EXPORT_URL;
   if (!url) { console.error('Set EXPORT_URL (or pass --file=).'); process.exit(1); }
   const r = await fetch(url);
@@ -44,7 +45,7 @@ async function load() {
         ? data.alerts.filter((a) => a.issueKey === map.issues[loc].key && String(a.commentId).startsWith('issue:'))
         : [];
 
-  // ---- decision capture (live) ----
+  // ---- decision capture ----
   const kind = (l) => (/-C\d+$/.test(l) ? 'comment' : /-CP-|-CP\d/.test(l) ? 'page' : 'issue');
   const byKind = {};
   for (const d of gt.decisions) {
@@ -104,8 +105,8 @@ async function load() {
   }
 
   const n = gt.conflicts.length;
-  console.log('=== HOLDOUT RESULT (live app, one untuned run) ===');
-  console.log(`decisions captured live, by where they live: ${Object.entries(byKind).map(([k, v]) => `${k} ${v.found}/${v.total}`).join(' | ')}`);
+  console.log(`=== RESULT for ${path.basename(dir)} ===`);
+  console.log(`decisions captured, by where they live: ${Object.entries(byKind).map(([k, v]) => `${k} ${v.found}/${v.total}`).join(' | ')}`);
   console.log(`conflicts: exact decision ${exact}/${n} | alert on the right item ${right}/${n} | correct decision captured ${decCaptured}/${n}`);
   console.log(`near-miss false alerts ${nm.filter((r) => r.al.length).length}/${nm.length}`);
   console.log(`new alerts elsewhere (one per issue+decision) ${other.length}, thread continuations folded ${continuations}`);

@@ -1,0 +1,328 @@
+INFO    2026-11-29T07:22:10.843Z e0637fde-2069-4f0f-a8a0-fa7ac95bff82 [capture] new ticket DISP-1: checking against decisions
+INFO    2026-11-29T07:22:16.579Z 86314902-2fc1-4cee-a4a4-1f930c024108 [capture] new ticket FLEET-1: checking against decisions
+INFO    2026-11-29T07:22:22.346Z cb828b28-0574-4bd8-ac76-6c24784170db [capture] new ticket PAYM-1: checking against decisions
+INFO    2026-11-29T07:22:28.225Z d65c5483-e204-4cce-9344-17fe168fe4b5 [capture] new ticket DISP-2: checking against decisions
+INFO    2026-11-29T07:22:28.721Z e0637fde-2069-4f0f-a8a0-fa7ac95bff82 [conflict] semantic: embedded 40 new, top page:2260993=0.76 page:2392087=0.72 page:2392065=0.69
+INFO    2026-11-29T07:22:28.722Z e0637fde-2069-4f0f-a8a0-fa7ac95bff82 [conflict] shortlist: Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | FLEET-9 | INTG-11 | INTG-7 | DISP-5 | PAYM-9
+INFO    2026-11-29T07:22:28.821Z e0637fde-2069-4f0f-a8a0-fa7ac95bff82 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:30.089Z e0637fde-2069-4f0f-a8a0-fa7ac95bff82 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:22:31.098Z 86314902-2fc1-4cee-a4a4-1f930c024108 [conflict] semantic: embedded 33 new, top comment:10265=0.71 page:2392087=0.71 issue:10125=0.69
+INFO    2026-11-29T07:22:31.099Z 86314902-2fc1-4cee-a4a4-1f930c024108 [conflict] shortlist: FLEET-1 | Meeting Notes: Dispatch Review - 18 Jun 2026 | FLEET-9 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Marketplace Integrity Rules | Runbook: Load Lifecycle, Statuses and Cancellations | AUTH-8 | PAY-4 | INTG-11
+INFO    2026-11-29T07:22:31.144Z cb828b28-0574-4bd8-ac76-6c24784170db [conflict] semantic: embedded 16 new, top page:2261015=0.68 page:2392087=0.65 comment:10055=0.64
+INFO    2026-11-29T07:22:31.145Z cb828b28-0574-4bd8-ac76-6c24784170db [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAY-6 | PAY-12 | RFC-006: Mobile Engineering Guidelines | PAY-8 | Runbook: Load Lifecycle, Statuses and Cancellations | PAY-4
+INFO    2026-11-29T07:22:31.177Z 86314902-2fc1-4cee-a4a4-1f930c024108 [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:22:31.181Z d65c5483-e204-4cce-9344-17fe168fe4b5 [conflict] embeddings unavailable (Embedding 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan a), using keyword shortlist
+INFO    2026-11-29T07:22:31.182Z d65c5483-e204-4cce-9344-17fe168fe4b5 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-11 | PAY-4 | DISP-5 | Runbook: Load Lifecycle, Statuses and Cancellations | SCRUM-1 | PAY-3 | PAY-6 | PAY-8 | AUTH-8 | OD-2 | INTG-1
+INFO    2026-11-29T07:22:31.205Z cb828b28-0574-4bd8-ac76-6c24784170db [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:31.227Z d65c5483-e204-4cce-9344-17fe168fe4b5 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:32.401Z d65c5483-e204-4cce-9344-17fe168fe4b5 [conflict] ALERT alert:10094:page:2392087 conf=1 | The proposed work restores auto-assignment, which was explicitly replaced by an offer-based system.
+INFO    2026-11-29T07:22:32.867Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [capture] new ticket FLEET-2: checking against decisions
+INFO    2026-11-29T07:22:34.533Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [conflict] semantic: embedded 0 new, top page:2392087=0.75 issue:10095=0.73 page:2260993=0.73
+INFO    2026-11-29T07:22:34.534Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | FLEET-2 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | Marketplace Integrity Rules | FLEET-1 | PAY-3 | FLEET-8 | PAY-4
+INFO    2026-11-29T07:22:34.625Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:35.647Z cb828b28-0574-4bd8-ac76-6c24784170db [conflict] ALERT alert:10093:comment:10055 conf=0.8 | Implementing a status query mechanism to handle missed results suggests polling, which is explicitly
+WARN    2026-11-29T07:22:37.726Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [llm] gemini-3.1-flash-lite 503 - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:22:38.799Z d84d6d34-513d-4c4d-bbaf-c6a359deb31a [capture] new ticket INTG-1: checking against decisions
+INFO    2026-11-29T07:22:40.548Z d84d6d34-513d-4c4d-bbaf-c6a359deb31a [conflict] semantic: embedded 0 new, top comment:10284=0.78 page:2392087=0.67 page:2260993=0.67
+INFO    2026-11-29T07:22:40.549Z d84d6d34-513d-4c4d-bbaf-c6a359deb31a [conflict] shortlist: INTG-1 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | MOB-13 | INTG-5 | INTG-6 | FLEET-14 | PAYM-9
+INFO    2026-11-29T07:22:40.625Z d84d6d34-513d-4c4d-bbaf-c6a359deb31a [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:40.726Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:41.524Z d84d6d34-513d-4c4d-bbaf-c6a359deb31a [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:22:41.593Z d7f49a57-b8c9-4a2b-889e-ce179a8af891 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:22:45.286Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [capture] new ticket PAYM-2: checking against decisions
+INFO    2026-11-29T07:22:46.840Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [conflict] semantic: embedded 0 new, top page:2261015=0.66 page:2392087=0.65 comment:10055=0.65
+INFO    2026-11-29T07:22:46.841Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAY-6 | PAY-8 | Marketplace Integrity Rules | INTG-1 | INTG-5 | PAYM-9 | SCRUM-1 | PAY-3
+INFO    2026-11-29T07:22:46.925Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:22:48.657Z 86314902-2fc1-4cee-a4a4-1f930c024108 [llm] gemini-3.1-flash-lite 503 - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:22:50.909Z c33a8df7-182d-48f4-a5fc-964b475d841b [capture] new ticket DISP-3: checking against decisions
+INFO    2026-11-29T07:22:51.658Z 86314902-2fc1-4cee-a4a4-1f930c024108 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:52.579Z 86314902-2fc1-4cee-a4a4-1f930c024108 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:22:52.963Z c33a8df7-182d-48f4-a5fc-964b475d841b [conflict] semantic: embedded 0 new, top page:2392087=0.74 page:2260993=0.71 page:622618=0.67
+INFO    2026-11-29T07:22:52.964Z c33a8df7-182d-48f4-a5fc-964b475d841b [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Settlement and Reconciliation | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-4 | RFC-02: Driver and Vehicle Safety Rules | PAY-12 | SCRUM-1 | DISP-5 | NDPR Compliance: Data Residency and Vendor Data Sharing
+INFO    2026-11-29T07:22:53.044Z c33a8df7-182d-48f4-a5fc-964b475d841b [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:54.299Z c33a8df7-182d-48f4-a5fc-964b475d841b [conflict] ALERT alert:10098:page:2392087 conf=0.9 | The work references a 'hard-coded' radius from a prior decision as a basis for the configuration, bu
+INFO    2026-11-29T07:22:56.847Z 9a23db34-ce68-4e2a-8095-089715cb5850 [capture] new ticket PAYM-3: checking against decisions
+WARN    2026-11-29T07:22:58.289Z 9a23db34-ce68-4e2a-8095-089715cb5850 [conflict] embeddings unavailable (Embedding 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan a), using keyword shortlist
+INFO    2026-11-29T07:22:58.290Z 9a23db34-ce68-4e2a-8095-089715cb5850 [conflict] shortlist: FLEET-14 | AUTH-7 | RFC-006: Mobile Engineering Guidelines | Runbook: Driver Payouts, Escrow and M-Pesa Float | INTG-11 | PAY-4 | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAYM-9 | Runbook: Load Lifecycle, Statuses and Cancellations | SCRUM-1 | PAY-3 | PAY-6
+INFO    2026-11-29T07:22:58.330Z 9a23db34-ce68-4e2a-8095-089715cb5850 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:22:59.341Z 9a23db34-ce68-4e2a-8095-089715cb5850 [conflict] judge found no conflict (checked 12 decisions)
+INFO    2026-11-29T07:23:02.872Z 6a3fc74a-9958-4267-9e3d-9adcb238f428 [capture] new ticket PAYM-4: checking against decisions
+WARN    2026-11-29T07:23:04.547Z 6a3fc74a-9958-4267-9e3d-9adcb238f428 [conflict] embeddings unavailable (Embedding 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan a), using keyword shortlist
+INFO    2026-11-29T07:23:04.548Z 6a3fc74a-9958-4267-9e3d-9adcb238f428 [conflict] shortlist: RFC-003: Login, Sessions and OTP Policy | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | DISP-5 | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | FLEET-9 | SCRUM-1 | PAY-3 | PAY-4 | PAY-6 | PAY-8 | AUTH-8
+INFO    2026-11-29T07:23:04.587Z 6a3fc74a-9958-4267-9e3d-9adcb238f428 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:05.388Z 6a3fc74a-9958-4267-9e3d-9adcb238f428 [conflict] judge found no conflict (checked 12 decisions)
+WARN    2026-11-29T07:23:06.925Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:23:09.177Z b7db26e3-e1bb-45aa-a518-d799e02dd959 [capture] new ticket FLEET-3: checking against decisions
+INFO    2026-11-29T07:23:09.925Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:23:10.554Z b7db26e3-e1bb-45aa-a518-d799e02dd959 [conflict] embeddings unavailable (Embedding 429: {
+  "error": {
+    "code": 429,
+    "message": "You exceeded your current quota, please check your plan a), using keyword shortlist
+INFO    2026-11-29T07:23:10.555Z b7db26e3-e1bb-45aa-a518-d799e02dd959 [conflict] shortlist: DISP-5 | AUTH-8 | AUTH-8 | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAY-4 | INTG-11 | FLEET-12 | SCRUM-1 | PAY-3 | PAY-6 | PAY-8 | OD-2
+INFO    2026-11-29T07:23:10.592Z b7db26e3-e1bb-45aa-a518-d799e02dd959 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:10.824Z fce28357-0717-4c5e-bd68-475dfbdd0f9f [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:23:11.456Z b7db26e3-e1bb-45aa-a518-d799e02dd959 [conflict] judge found no conflict (checked 12 decisions)
+INFO    2026-11-29T07:23:14.835Z bf2f527d-fdbc-4468-8d45-22aebd1ed25b [capture] new ticket DISP-4: checking against decisions
+INFO    2026-11-29T07:23:16.620Z bf2f527d-fdbc-4468-8d45-22aebd1ed25b [conflict] semantic: embedded 0 new, top page:2392087=0.77 page:2260993=0.74 page:2392065=0.72
+INFO    2026-11-29T07:23:16.621Z bf2f527d-fdbc-4468-8d45-22aebd1ed25b [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | Marketplace Integrity Rules | RFC-02: Driver and Vehicle Safety Rules | DISP-5
+INFO    2026-11-29T07:23:16.664Z bf2f527d-fdbc-4468-8d45-22aebd1ed25b [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:17.469Z bf2f527d-fdbc-4468-8d45-22aebd1ed25b [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-11-29T07:23:21.042Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [capture] new ticket DISP-5: checking against decisions
+INFO    2026-11-29T07:23:22.859Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [conflict] semantic: embedded 0 new, top issue:10103=0.81 page:2359297=0.75 issue:10143=0.71
+INFO    2026-11-29T07:23:22.860Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [conflict] shortlist: DISP-5 | RFC-02: Driver and Vehicle Safety Rules | FLEET-14 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | RFC-04: Routing, Distance and Location Tracking | INTG-5
+INFO    2026-11-29T07:23:22.924Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:23:23.183Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [llm] gemini-3.1-flash-lite 429 - retrying in 38s (attempt 2/2)
+INFO    2026-11-29T07:23:26.879Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [capture] new ticket FLEET-4: checking against decisions
+INFO    2026-11-29T07:23:28.425Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [conflict] semantic: embedded 0 new, top issue:10120=0.69 page:2326529=0.68 page:2392087=0.68
+INFO    2026-11-29T07:23:28.426Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [conflict] shortlist: FLEET-8 | Marketplace Integrity Rules | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-7 | DISP-5 | PAY-3 | RFC-02: Driver and Vehicle Safety Rules
+INFO    2026-11-29T07:23:28.484Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:23:28.727Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [llm] gemini-3.1-flash-lite 429 - retrying in 32s (attempt 2/2)
+INFO    2026-11-29T07:23:33.077Z 8ecb7655-5ddd-43bf-bf3d-dac17fe9cac7 [capture] new ticket DISP-6: checking against decisions
+INFO    2026-11-29T07:23:34.701Z 8ecb7655-5ddd-43bf-bf3d-dac17fe9cac7 [conflict] semantic: embedded 0 new, top issue:10105=0.83 page:2392065=0.74 issue:10138=0.71
+INFO    2026-11-29T07:23:34.702Z 8ecb7655-5ddd-43bf-bf3d-dac17fe9cac7 [conflict] shortlist: DISP-6 | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | FLEET-9 | INTG-5
+INFO    2026-11-29T07:23:34.802Z 8ecb7655-5ddd-43bf-bf3d-dac17fe9cac7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:35.596Z 8ecb7655-5ddd-43bf-bf3d-dac17fe9cac7 [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-11-29T07:23:38.823Z 7d5d132a-d6af-432f-971a-65cd493d04cd [capture] new ticket PAYM-5: checking against decisions
+INFO    2026-11-29T07:23:40.740Z 7d5d132a-d6af-432f-971a-65cd493d04cd [conflict] semantic: embedded 0 new, top page:2261015=0.67 comment:10085=0.65 page:622618=0.63
+INFO    2026-11-29T07:23:40.741Z 7d5d132a-d6af-432f-971a-65cd493d04cd [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | PAY-8 | Runbook: Settlement and Reconciliation | DATA-7 | FLEET-8 | INTG-6 | INTG-7 | Runbook: Load Lifecycle, Statuses and Cancellations | PAYM-13 | PAY-12
+INFO    2026-11-29T07:23:40.804Z 7d5d132a-d6af-432f-971a-65cd493d04cd [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:41.709Z 7d5d132a-d6af-432f-971a-65cd493d04cd [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:45.540Z 2df11475-7924-4247-a0a5-fde822649725 [capture] new ticket PAYM-6: checking against decisions
+INFO    2026-11-29T07:23:46.165Z 7d5d132a-d6af-432f-971a-65cd493d04cd [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:23:47.198Z 2df11475-7924-4247-a0a5-fde822649725 [conflict] semantic: embedded 0 new, top page:2261015=0.70 page:2392087=0.69 page:2392065=0.66
+INFO    2026-11-29T07:23:47.199Z 2df11475-7924-4247-a0a5-fde822649725 [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Settlement and Reconciliation | INTG-11
+INFO    2026-11-29T07:23:47.302Z 2df11475-7924-4247-a0a5-fde822649725 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:48.675Z 2df11475-7924-4247-a0a5-fde822649725 [conflict] judge found no conflict (checked 6 decisions)
+INFO    2026-11-29T07:23:50.769Z 98848a88-f17e-485c-8776-a6e8aed5fc57 [capture] new ticket INTG-2: checking against decisions
+INFO    2026-11-29T07:23:52.773Z 98848a88-f17e-485c-8776-a6e8aed5fc57 [conflict] semantic: embedded 0 new, top page:2392087=0.71 issue:10113=0.70 page:2260993=0.69
+INFO    2026-11-29T07:23:52.774Z 98848a88-f17e-485c-8776-a6e8aed5fc57 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-4 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-1 | Eng Sync Notes - 12 Jan 2026 (KYC provider + release rules) | DATA-8 | DISP-5 | AUTH-7 | PAY-12 | INTG-5
+INFO    2026-11-29T07:23:52.899Z 98848a88-f17e-485c-8776-a6e8aed5fc57 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:54.612Z 98848a88-f17e-485c-8776-a6e8aed5fc57 [conflict] ALERT alert:10108:issue:10113 conf=0.9 | The decision prohibits the use of external map rendering services or tools for routing or ETA calcul
+INFO    2026-11-29T07:23:56.869Z f30c20ab-5eef-49e0-b5a9-9771995a8ea3 [capture] new ticket FLEET-5: checking against decisions
+INFO    2026-11-29T07:23:58.428Z f30c20ab-5eef-49e0-b5a9-9771995a8ea3 [conflict] semantic: embedded 0 new, top page:2359319=0.80 page:2392087=0.67 issue:10143=0.67
+INFO    2026-11-29T07:23:58.429Z f30c20ab-5eef-49e0-b5a9-9771995a8ea3 [conflict] shortlist: RFC-04: Routing, Distance and Location Tracking | Meeting Notes: Dispatch Review - 18 Jun 2026 | FLEET-14 | PAY-6 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-1 | DISP-5 | PAY-12
+INFO    2026-11-29T07:23:58.466Z f30c20ab-5eef-49e0-b5a9-9771995a8ea3 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:23:59.655Z f30c20ab-5eef-49e0-b5a9-9771995a8ea3 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:24:01.016Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:01.029Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:02.115Z a230b398-8561-4998-9ab8-df7feb4d6cf2 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:24:02.219Z 296c2d6e-7623-4442-ba37-2fdb4e3268c1 [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-11-29T07:24:02.808Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [capture] new ticket INTG-3: checking against decisions
+INFO    2026-11-29T07:24:04.413Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [conflict] semantic: embedded 0 new, top page:2392087=0.72 page:2260993=0.72 issue:10125=0.69
+INFO    2026-11-29T07:24:04.414Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | FLEET-9 | Runbook: Load Lifecycle, Statuses and Cancellations | DISP-6 | INTG-1 | INTG-5 | INTG-11 | PAYM-9
+INFO    2026-11-29T07:24:04.457Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:08.931Z b30f39a0-48f9-4fc7-bed1-002b30617360 [capture] new ticket DISP-7: checking against decisions
+INFO    2026-11-29T07:24:10.880Z b30f39a0-48f9-4fc7-bed1-002b30617360 [conflict] semantic: embedded 0 new, top page:2392065=0.77 issue:10138=0.74 page:2392087=0.73
+INFO    2026-11-29T07:24:10.881Z b30f39a0-48f9-4fc7-bed1-002b30617360 [conflict] shortlist: Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | DISP-5 | RFC-02: Driver and Vehicle Safety Rules | FLEET-9 | FLEET-1 | PAYM-13 | PAY-13
+INFO    2026-11-29T07:24:10.941Z b30f39a0-48f9-4fc7-bed1-002b30617360 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:11.743Z b30f39a0-48f9-4fc7-bed1-002b30617360 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:24:14.920Z 7fd713a2-112c-4d71-af43-d41964cfe1f7 [capture] new ticket FLEET-6: checking against decisions
+INFO    2026-11-29T07:24:16.510Z 7fd713a2-112c-4d71-af43-d41964cfe1f7 [conflict] semantic: embedded 0 new, top page:2392087=0.70 page:2392065=0.68 page:2260993=0.67
+INFO    2026-11-29T07:24:16.511Z 7fd713a2-112c-4d71-af43-d41964cfe1f7 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Marketplace Integrity Rules | Runbook: Settlement and Reconciliation | FLEET-9 | DATA-8 | AUTH-8 | INTG-11
+INFO    2026-11-29T07:24:16.568Z 7fd713a2-112c-4d71-af43-d41964cfe1f7 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:17.453Z 7fd713a2-112c-4d71-af43-d41964cfe1f7 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:24:21.097Z 891578dc-2c5a-4c00-a055-b5309ae14318 [capture] new ticket INTG-4: checking against decisions
+INFO    2026-11-29T07:24:23.061Z 891578dc-2c5a-4c00-a055-b5309ae14318 [conflict] semantic: embedded 0 new, top issue:10113=0.83 comment:10284=0.69 page:2392087=0.69
+INFO    2026-11-29T07:24:23.062Z 891578dc-2c5a-4c00-a055-b5309ae14318 [conflict] shortlist: INTG-4 | INTG-1 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | MOB-13 | INTG-6 | FLEET-1 | FLEET-9 | PAYM-13
+INFO    2026-11-29T07:24:23.108Z 891578dc-2c5a-4c00-a055-b5309ae14318 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:24.081Z 891578dc-2c5a-4c00-a055-b5309ae14318 [conflict] judge found no conflict (checked 10 decisions)
+WARN    2026-11-29T07:24:24.458Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:24:27.030Z 38fb9de6-25f6-46d9-898b-fdc9876e7dc8 [capture] new ticket PAYM-7: checking against decisions
+INFO    2026-11-29T07:24:27.458Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:28.531Z e163caa4-8859-41a3-bbc1-42c8245e1c29 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:24:28.752Z 38fb9de6-25f6-46d9-898b-fdc9876e7dc8 [conflict] semantic: embedded 0 new, top page:2261015=0.75 page:2392087=0.71 page:622618=0.67
+INFO    2026-11-29T07:24:28.753Z 38fb9de6-25f6-46d9-898b-fdc9876e7dc8 [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Settlement and Reconciliation | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Eng Sync Notes - 12 Jan 2026 (KYC provider + release rules) | AUTH-7 | AUTH-8 | PAYM-9
+INFO    2026-11-29T07:24:28.848Z 38fb9de6-25f6-46d9-898b-fdc9876e7dc8 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:30.492Z 38fb9de6-25f6-46d9-898b-fdc9876e7dc8 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:24:33.081Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [capture] new ticket FLEET-7: checking against decisions
+INFO    2026-11-29T07:24:34.713Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [conflict] semantic: embedded 0 new, top page:2359297=0.68 issue:10143=0.67 comment:10284=0.67
+INFO    2026-11-29T07:24:34.714Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [conflict] shortlist: RFC-02: Driver and Vehicle Safety Rules | FLEET-14 | INTG-1 | DISP-5 | Runbook: Load Lifecycle, Statuses and Cancellations | FLEET-8 | INTG-5 | PAY-12 | Meeting Notes: Dispatch Review - 18 Jun 2026 | SCRUM-1
+INFO    2026-11-29T07:24:34.808Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:38.901Z cda6d7c9-97b7-4fc2-8af1-42a9f9401ee4 [capture] new ticket INTG-5: checking against decisions
+INFO    2026-11-29T07:24:40.861Z cda6d7c9-97b7-4fc2-8af1-42a9f9401ee4 [conflict] semantic: embedded 0 new, top issue:10116=0.80 page:2392087=0.73 comment:10284=0.71
+INFO    2026-11-29T07:24:40.862Z cda6d7c9-97b7-4fc2-8af1-42a9f9401ee4 [conflict] shortlist: INTG-5 | Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-1 | FLEET-8 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | PAY-12 | AUTH-8 | PAY-8
+INFO    2026-11-29T07:24:40.901Z cda6d7c9-97b7-4fc2-8af1-42a9f9401ee4 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:41.746Z cda6d7c9-97b7-4fc2-8af1-42a9f9401ee4 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:24:44.809Z 62df23e3-2065-4b96-a54e-1bb3a5f76b1b [capture] new ticket DISP-8: checking against decisions
+INFO    2026-11-29T07:24:46.327Z 62df23e3-2065-4b96-a54e-1bb3a5f76b1b [conflict] semantic: embedded 0 new, top page:2392087=0.65 page:2260993=0.64 page:2359297=0.63
+INFO    2026-11-29T07:24:46.328Z 62df23e3-2065-4b96-a54e-1bb3a5f76b1b [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | RFC-02: Driver and Vehicle Safety Rules | INTG-11 | Runbook: Load Lifecycle, Statuses and Cancellations | DISP-6 | INTG-5 | DISP-5
+INFO    2026-11-29T07:24:46.387Z 62df23e3-2065-4b96-a54e-1bb3a5f76b1b [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:47.961Z 62df23e3-2065-4b96-a54e-1bb3a5f76b1b [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:24:50.841Z fdb58e4e-b7ef-473a-8c81-261d6af40d08 [capture] new ticket PAYM-8: checking against decisions
+INFO    2026-11-29T07:24:52.688Z fdb58e4e-b7ef-473a-8c81-261d6af40d08 [conflict] semantic: embedded 0 new, top issue:10118=0.80 page:2392087=0.69 page:2260993=0.69
+INFO    2026-11-29T07:24:52.689Z fdb58e4e-b7ef-473a-8c81-261d6af40d08 [conflict] shortlist: PAYM-8 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | DISP-6 | Runbook: Driver Payouts, Escrow and M-Pesa Float | Runbook: Load Lifecycle, Statuses and Cancellations | PAY-12 | FLEET-14 | PAY-4 | RFC-04: Routing, Distance and Location Tracking
+INFO    2026-11-29T07:24:52.726Z fdb58e4e-b7ef-473a-8c81-261d6af40d08 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:53.829Z fdb58e4e-b7ef-473a-8c81-261d6af40d08 [conflict] judge found no conflict (checked 10 decisions)
+WARN    2026-11-29T07:24:54.809Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:24:56.795Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [capture] new ticket DISP-9: checking against decisions
+INFO    2026-11-29T07:24:57.810Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:24:58.328Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [conflict] semantic: embedded 0 new, top page:2392087=0.86 page:2260993=0.81 page:2392065=0.77
+INFO    2026-11-29T07:24:58.329Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | FLEET-9 | Marketplace Integrity Rules | NDPR Compliance: Data Residency and Vendor Data Sharing | INTG-5 | FLEET-14
+INFO    2026-11-29T07:24:58.387Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [llm] calling gemini-3.1-flash-lite
+WARN    2026-11-29T07:24:59.835Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [llm] gemini-3.1-flash-lite unavailable (Gemini 503: This model is currently experiencing high demand), switching to groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:24:59.836Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:00.831Z f6d6932b-1ab2-4494-a24e-5eb4fc4b75f0 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:25:03.157Z 6b6cec4a-c14f-4850-a2a1-9a5d6d6ca5ae [capture] new ticket FLEET-8: checking against decisions
+INFO    2026-11-29T07:25:04.679Z 6b6cec4a-c14f-4850-a2a1-9a5d6d6ca5ae [conflict] semantic: embedded 0 new, top issue:10120=0.79 page:2392065=0.75 page:2392087=0.72
+INFO    2026-11-29T07:25:04.680Z 6b6cec4a-c14f-4850-a2a1-9a5d6d6ca5ae [conflict] shortlist: FLEET-8 | Runbook: Load Lifecycle, Statuses and Cancellations | Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-5 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-11 | SCRUM-1
+INFO    2026-11-29T07:25:04.728Z 6b6cec4a-c14f-4850-a2a1-9a5d6d6ca5ae [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:06.191Z 6b6cec4a-c14f-4850-a2a1-9a5d6d6ca5ae [conflict] judge found no conflict (checked 7 decisions)
+WARN    2026-11-29T07:25:08.132Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [llm] gemini-3.1-flash-lite 503 - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:25:08.867Z b61a30c9-28dc-4793-a1a8-74f12ee3639a [capture] new ticket INTG-6: checking against decisions
+INFO    2026-11-29T07:25:10.596Z b61a30c9-28dc-4793-a1a8-74f12ee3639a [conflict] semantic: embedded 0 new, top issue:10121=0.79 page:2260993=0.71 page:2392087=0.70
+INFO    2026-11-29T07:25:10.597Z b61a30c9-28dc-4793-a1a8-74f12ee3639a [conflict] shortlist: INTG-6 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | INTG-5 | AUTH-8 | INTG-4
+INFO    2026-11-29T07:25:10.636Z b61a30c9-28dc-4793-a1a8-74f12ee3639a [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:11.133Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:11.986Z b61a30c9-28dc-4793-a1a8-74f12ee3639a [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:25:12.111Z fda7fdf8-681d-4319-8cef-7945fcdbf488 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:25:15.029Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [capture] new ticket PAYM-9: checking against decisions
+INFO    2026-11-29T07:25:16.530Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [conflict] semantic: embedded 0 new, top issue:10122=0.78 page:2261015=0.70 issue:10125=0.69
+INFO    2026-11-29T07:25:16.531Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [conflict] shortlist: PAYM-9 | Runbook: Driver Payouts, Escrow and M-Pesa Float | FLEET-9 | Marketplace Integrity Rules | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | PAY-3 | PAY-12 | FLEET-2
+INFO    2026-11-29T07:25:16.578Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:20.918Z b936bc8e-f09f-4097-a82e-e16370282254 [capture] new ticket DISP-10: checking against decisions
+WARN    2026-11-29T07:25:21.864Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [llm] gemini-3.1-flash-lite 503 - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:25:22.896Z b936bc8e-f09f-4097-a82e-e16370282254 [conflict] semantic: embedded 0 new, top page:2392087=0.75 page:2260993=0.71 page:2392065=0.71
+INFO    2026-11-29T07:25:22.897Z b936bc8e-f09f-4097-a82e-e16370282254 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | Marketplace Integrity Rules | FLEET-9 | FLEET-2 | PAYM-9
+INFO    2026-11-29T07:25:22.937Z b936bc8e-f09f-4097-a82e-e16370282254 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:24.194Z b936bc8e-f09f-4097-a82e-e16370282254 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:24.864Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:25.846Z bbba2ea7-a45a-4754-a16f-24ad541c75c9 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:25:26.916Z afea198e-20f4-47f7-a19b-753cf58929d2 [capture] new ticket INTG-7: checking against decisions
+INFO    2026-11-29T07:25:26.929Z b936bc8e-f09f-4097-a82e-e16370282254 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:25:28.838Z afea198e-20f4-47f7-a19b-753cf58929d2 [conflict] semantic: embedded 0 new, top issue:10124=0.87 page:2326529=0.77 issue:10125=0.71
+INFO    2026-11-29T07:25:28.839Z afea198e-20f4-47f7-a19b-753cf58929d2 [conflict] shortlist: INTG-7 | Marketplace Integrity Rules | FLEET-9 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-5 | Runbook: Driver Payouts, Escrow and M-Pesa Float | PAY-4
+INFO    2026-11-29T07:25:28.888Z afea198e-20f4-47f7-a19b-753cf58929d2 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:30.133Z afea198e-20f4-47f7-a19b-753cf58929d2 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:25:32.820Z a0660382-2c86-4e89-be1b-4ede7a5f950d [capture] new ticket FLEET-9: checking against decisions
+INFO    2026-11-29T07:25:34.419Z a0660382-2c86-4e89-be1b-4ede7a5f950d [conflict] semantic: embedded 0 new, top issue:10125=0.82 page:2326529=0.73 page:2392087=0.70
+INFO    2026-11-29T07:25:34.420Z a0660382-2c86-4e89-be1b-4ede7a5f950d [conflict] shortlist: FLEET-9 | Marketplace Integrity Rules | Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-7 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | SCRUM-1 | OD-2
+INFO    2026-11-29T07:25:34.468Z a0660382-2c86-4e89-be1b-4ede7a5f950d [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:39.114Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [capture] new ticket PAYM-10: checking against decisions
+INFO    2026-11-29T07:25:40.691Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [conflict] semantic: embedded 0 new, top page:2392065=0.71 page:2392087=0.69 page:2261015=0.67
+INFO    2026-11-29T07:25:40.692Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [conflict] shortlist: Runbook: Load Lifecycle, Statuses and Cancellations | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Driver Payouts, Escrow and M-Pesa Float | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Marketplace Integrity Rules | INTG-11 | FLEET-9 | FLEET-1 | PAYM-13 | PAY-13
+INFO    2026-11-29T07:25:40.748Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:41.962Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:42.018Z a0660382-2c86-4e89-be1b-4ede7a5f950d [conflict] judge found no conflict (checked 8 decisions)
+WARN    2026-11-29T07:25:43.428Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] groq:openai/gpt-oss-120b 429 - retrying in 13s (attempt 2/3)
+INFO    2026-11-29T07:25:44.804Z 89deb1b8-4cca-41ff-8630-02e6afc31edc [capture] new ticket INTG-8: checking against decisions
+INFO    2026-11-29T07:25:46.728Z 89deb1b8-4cca-41ff-8630-02e6afc31edc [conflict] semantic: embedded 0 new, top page:2392087=0.72 page:2260993=0.70 page:2392065=0.68
+INFO    2026-11-29T07:25:46.729Z 89deb1b8-4cca-41ff-8630-02e6afc31edc [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-6 | INTG-1 | FLEET-9 | AUTH-7 | INTG-5 | DISP-5
+INFO    2026-11-29T07:25:46.788Z 89deb1b8-4cca-41ff-8630-02e6afc31edc [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:47.492Z 89deb1b8-4cca-41ff-8630-02e6afc31edc [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:25:51.034Z 271d4a2d-1e94-40e4-b306-34a659a9ee1a [capture] new ticket INTG-9: checking against decisions
+INFO    2026-11-29T07:25:52.517Z 271d4a2d-1e94-40e4-b306-34a659a9ee1a [conflict] semantic: embedded 0 new, top page:2392087=0.73 page:2392065=0.71 page:2260993=0.71
+INFO    2026-11-29T07:25:52.518Z 271d4a2d-1e94-40e4-b306-34a659a9ee1a [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-6 | INTG-11 | INTG-5 | FLEET-14 | PAYM-9
+INFO    2026-11-29T07:25:52.572Z 271d4a2d-1e94-40e4-b306-34a659a9ee1a [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:53.387Z 271d4a2d-1e94-40e4-b306-34a659a9ee1a [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:25:55.929Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:25:56.836Z eec7f458-7dfb-4030-8ad0-fb03c9c20730 [capture] new ticket DISP-11: checking against decisions
+INFO    2026-11-29T07:25:58.507Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:25:58.720Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] groq:openai/gpt-oss-120b 429 - retrying in 2s (attempt 3/3)
+INFO    2026-11-29T07:25:58.798Z eec7f458-7dfb-4030-8ad0-fb03c9c20730 [conflict] semantic: embedded 0 new, top issue:10103=0.78 page:2359297=0.76 page:2392087=0.75
+INFO    2026-11-29T07:25:58.799Z eec7f458-7dfb-4030-8ad0-fb03c9c20730 [conflict] shortlist: DISP-5 | RFC-02: Driver and Vehicle Safety Rules | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-11 | AUTH-8 | INTG-5 | FLEET-14
+INFO    2026-11-29T07:25:58.839Z eec7f458-7dfb-4030-8ad0-fb03c9c20730 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:25:59.951Z eec7f458-7dfb-4030-8ad0-fb03c9c20730 [conflict] ALERT alert:10129:issue:10103 conf=0.95 | The proposed dispatcher override for driver hours directly contradicts the requirement that the driv
+INFO    2026-11-29T07:26:00.220Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:26:02.438Z 55f62950-45f3-46d7-a4e3-3f818cd8d625 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:26:03.034Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [capture] new ticket FLEET-10: checking against decisions
+INFO    2026-11-29T07:26:04.686Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [conflict] semantic: embedded 0 new, top page:2326529=0.77 issue:10125=0.76 issue:10124=0.74
+INFO    2026-11-29T07:26:04.687Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [conflict] shortlist: Marketplace Integrity Rules | FLEET-9 | INTG-7 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | AUTH-8 | PAY-8 | PAYM-9
+INFO    2026-11-29T07:26:04.740Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:26:06.985Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [conflict] ALERT alert:10130:page:2326529 conf=0.95 | Shows the driver’s phone number to the shipper before the booking is confirmed, violating the rule t
+INFO    2026-11-29T07:26:07.028Z d017b7a8-6471-4a34-bd5f-5e7c10a3489e [conflict] ALERT alert:10130:issue:10124 conf=0.95 | By exposing the driver’s real phone number and enabling direct calls, it bypasses the required CallB
+INFO    2026-11-29T07:26:09.074Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [capture] new ticket PAYM-11: checking against decisions
+INFO    2026-11-29T07:26:11.772Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [conflict] semantic: embedded 0 new, top page:2392087=0.75 issue:10125=0.70 page:2261015=0.70
+INFO    2026-11-29T07:26:11.773Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | FLEET-9 | Runbook: Driver Payouts, Escrow and M-Pesa Float | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | Marketplace Integrity Rules | PAY-3 | FLEET-2 | INTG-11
+INFO    2026-11-29T07:26:11.830Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:26:12.095Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [llm] groq:openai/gpt-oss-120b 429 - retrying in 12s (attempt 2/3)
+INFO    2026-11-29T07:26:14.924Z 7b23b286-da24-4e14-9636-71ae9de2ad05 [capture] new ticket DISP-12: checking against decisions
+INFO    2026-11-29T07:26:16.652Z 7b23b286-da24-4e14-9636-71ae9de2ad05 [conflict] semantic: embedded 0 new, top page:2392087=0.81 page:2260993=0.76 page:2392065=0.71
+INFO    2026-11-29T07:26:16.653Z 7b23b286-da24-4e14-9636-71ae9de2ad05 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | Runbook: Settlement and Reconciliation | RFC-02: Driver and Vehicle Safety Rules | Eng Sync Notes - 12 Jan 2026 (KYC provider + release rules) | PAY-12 | NDPR Compliance: Data Residency and Vendor Data Sharing | DISP-5
+INFO    2026-11-29T07:26:16.695Z 7b23b286-da24-4e14-9636-71ae9de2ad05 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:18.225Z 7b23b286-da24-4e14-9636-71ae9de2ad05 [conflict] ALERT alert:10132:page:2392087 conf=0.9 | The decision mandates an offer-based system for load matching, which explicitly replaces the auto-as
+INFO    2026-11-29T07:26:20.822Z a443dba1-fb8e-4729-be7a-7e11b16cd1ee [capture] new ticket INTG-10: checking against decisions
+INFO    2026-11-29T07:26:22.804Z a443dba1-fb8e-4729-be7a-7e11b16cd1ee [conflict] semantic: embedded 0 new, top page:2392087=0.72 issue:10113=0.70 page:2260993=0.69
+INFO    2026-11-29T07:26:22.805Z a443dba1-fb8e-4729-be7a-7e11b16cd1ee [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-4 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-1 | Runbook: Load Lifecycle, Statuses and Cancellations | FLEET-9 | INTG-5 | DISP-5
+INFO    2026-11-29T07:26:22.870Z a443dba1-fb8e-4729-be7a-7e11b16cd1ee [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:23.595Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:26:24.091Z a443dba1-fb8e-4729-be7a-7e11b16cd1ee [conflict] ALERT alert:10133:issue:10113 conf=0.9 | The decision prohibits using hosted vector tile providers for ETA calculations, but the work propose
+INFO    2026-11-29T07:26:25.530Z 2c3a0659-c31b-4dbf-9187-45f6a552de17 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:26:26.959Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [capture] new ticket FLEET-11: checking against decisions
+INFO    2026-11-29T07:26:28.634Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [conflict] semantic: embedded 0 new, top issue:10027=0.63 page:262571=0.63 page:2392087=0.62
+INFO    2026-11-29T07:26:28.635Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [conflict] shortlist: AUTH-8 | Meeting Notes: Payments and Identity Review - 23 Jun 2026 | Meeting Notes: Dispatch Review - 18 Jun 2026 | AUTH-8 | PAY-8 | RFC-02: Driver and Vehicle Safety Rules | PAY-3 | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | SCRUM-1
+INFO    2026-11-29T07:26:28.695Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:26:28.984Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [llm] groq:openai/gpt-oss-120b 429 - retrying in 13s (attempt 2/3)
+INFO    2026-11-29T07:26:32.843Z 0ce97fdc-92ef-4f77-91c7-20026f095680 [capture] new ticket DISP-13: checking against decisions
+INFO    2026-11-29T07:26:34.422Z 0ce97fdc-92ef-4f77-91c7-20026f095680 [conflict] semantic: embedded 0 new, top page:2392087=0.76 page:2260993=0.73 page:2392065=0.71
+INFO    2026-11-29T07:26:34.423Z 0ce97fdc-92ef-4f77-91c7-20026f095680 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | Marketplace Integrity Rules | FLEET-9 | RFC-02: Driver and Vehicle Safety Rules | Auth decisions | INTG-11 | SCRUM-1
+INFO    2026-11-29T07:26:34.469Z 0ce97fdc-92ef-4f77-91c7-20026f095680 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:35.672Z 0ce97fdc-92ef-4f77-91c7-20026f095680 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:26:38.901Z bbc108c1-5862-4179-bc2f-978f1e565231 [capture] new ticket FLEET-12: checking against decisions
+INFO    2026-11-29T07:26:40.604Z bbc108c1-5862-4179-bc2f-978f1e565231 [conflict] semantic: embedded 0 new, top page:2392087=0.78 issue:10136=0.76 page:2260993=0.74
+INFO    2026-11-29T07:26:40.605Z bbc108c1-5862-4179-bc2f-978f1e565231 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | FLEET-12 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | Marketplace Integrity Rules | FLEET-9 | DISP-5 | PAY-3
+INFO    2026-11-29T07:26:40.731Z bbc108c1-5862-4179-bc2f-978f1e565231 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:41.485Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:26:41.713Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [llm] groq:openai/gpt-oss-120b 429 - retrying in 2s (attempt 3/3)
+INFO    2026-11-29T07:26:43.052Z bbc108c1-5862-4179-bc2f-978f1e565231 [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:26:43.214Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:26:44.793Z 464deeee-f3ad-4bf9-ace7-92ff51e38295 [capture] new ticket PAYM-12: checking against decisions
+INFO    2026-11-29T07:26:45.430Z 5c3adef1-7527-497c-96c3-4e277c295cf2 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:26:46.435Z 464deeee-f3ad-4bf9-ace7-92ff51e38295 [conflict] semantic: embedded 0 new, top page:2261015=0.69 page:2392087=0.66 comment:10085=0.65
+INFO    2026-11-29T07:26:46.436Z 464deeee-f3ad-4bf9-ace7-92ff51e38295 [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAY-8 | Runbook: Settlement and Reconciliation | Marketplace Integrity Rules | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-7 | PAYM-13 | INTG-11
+INFO    2026-11-29T07:26:46.490Z 464deeee-f3ad-4bf9-ace7-92ff51e38295 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:47.237Z 464deeee-f3ad-4bf9-ace7-92ff51e38295 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:26:50.848Z 39619b4a-37b7-4b71-9101-de1c19f2ca9d [capture] new ticket INTG-11: checking against decisions
+INFO    2026-11-29T07:26:52.788Z 39619b4a-37b7-4b71-9101-de1c19f2ca9d [conflict] semantic: embedded 0 new, top issue:10138=0.78 page:2392065=0.73 page:2260993=0.71
+INFO    2026-11-29T07:26:52.789Z 39619b4a-37b7-4b71-9101-de1c19f2ca9d [conflict] shortlist: INTG-11 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Meeting Notes: Dispatch Review - 18 Jun 2026 | INTG-7 | Marketplace Integrity Rules | PAY-3
+INFO    2026-11-29T07:26:52.851Z 39619b4a-37b7-4b71-9101-de1c19f2ca9d [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:53.798Z 39619b4a-37b7-4b71-9101-de1c19f2ca9d [conflict] judge found no conflict (checked 7 decisions)
+INFO    2026-11-29T07:26:56.821Z 9c277b77-bd9a-49e2-9528-44a2594f399c [capture] new ticket DISP-14: checking against decisions
+INFO    2026-11-29T07:26:58.490Z 9c277b77-bd9a-49e2-9528-44a2594f399c [conflict] semantic: embedded 0 new, top page:2392087=0.73 page:2392065=0.70 page:2260993=0.70
+INFO    2026-11-29T07:26:58.491Z 9c277b77-bd9a-49e2-9528-44a2594f399c [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | PAY-8 | FLEET-9 | INTG-6 | PAY-12 | INTG-11 | PAYM-9
+INFO    2026-11-29T07:26:58.532Z 9c277b77-bd9a-49e2-9528-44a2594f399c [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:26:59.946Z 9c277b77-bd9a-49e2-9528-44a2594f399c [conflict] ALERT alert:10139:issue:10121 conf=0.8 | Replacing IN_TRANSIT with new statuses contradicts the requirement to maintain a fixed numerical sta
+INFO    2026-11-29T07:27:03.088Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [capture] new ticket FLEET-13: checking against decisions
+INFO    2026-11-29T07:27:04.913Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [conflict] semantic: embedded 0 new, top page:2392087=0.73 page:2260993=0.72 issue:10136=0.68
+INFO    2026-11-29T07:27:04.914Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | FLEET-12 | INTG-1 | Runbook: Load Lifecycle, Statuses and Cancellations | Marketplace Integrity Rules | FLEET-14 | PAY-4 | PAYM-9
+INFO    2026-11-29T07:27:04.954Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:27:09.150Z 0f957fe0-49bd-4abe-a91c-5af7985880e8 [capture] new ticket PAYM-13: checking against decisions
+INFO    2026-11-29T07:27:10.793Z 0f957fe0-49bd-4abe-a91c-5af7985880e8 [conflict] semantic: embedded 0 new, top issue:10125=0.65 page:2392087=0.65 issue:10118=0.64
+INFO    2026-11-29T07:27:10.794Z 0f957fe0-49bd-4abe-a91c-5af7985880e8 [conflict] shortlist: FLEET-9 | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAYM-8 | Marketplace Integrity Rules | Runbook: Load Lifecycle, Statuses and Cancellations | Runbook: Driver Payouts, Escrow and M-Pesa Float | PAY-8 | AUTH-7 | PAYM-9 | SCRUM-1
+INFO    2026-11-29T07:27:10.835Z 0f957fe0-49bd-4abe-a91c-5af7985880e8 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:27:12.420Z 0f957fe0-49bd-4abe-a91c-5af7985880e8 [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:27:15.209Z b111b20e-c486-4bed-a8be-db23cbb4a7ac [capture] new ticket INTG-12: checking against decisions
+INFO    2026-11-29T07:27:16.722Z b111b20e-c486-4bed-a8be-db23cbb4a7ac [conflict] semantic: embedded 0 new, top issue:10121=0.71 comment:10085=0.68 page:2392087=0.66
+INFO    2026-11-29T07:27:16.723Z b111b20e-c486-4bed-a8be-db23cbb4a7ac [conflict] shortlist: INTG-6 | PAY-8 | Meeting Notes: Dispatch Review - 18 Jun 2026 | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11 | SCRUM-1 | PAY-3
+INFO    2026-11-29T07:27:16.765Z b111b20e-c486-4bed-a8be-db23cbb4a7ac [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:27:18.156Z b111b20e-c486-4bed-a8be-db23cbb4a7ac [conflict] judge found no conflict (checked 8 decisions)
+INFO    2026-11-29T07:27:21.004Z 00717501-48e3-4325-8248-b62b5653486f [capture] new ticket FLEET-14: checking against decisions
+INFO    2026-11-29T07:27:22.569Z 00717501-48e3-4325-8248-b62b5653486f [conflict] semantic: embedded 0 new, top issue:10143=0.85 issue:10055=0.67 page:2359319=0.67
+INFO    2026-11-29T07:27:22.570Z 00717501-48e3-4325-8248-b62b5653486f [conflict] shortlist: FLEET-14 | DATA-12 | RFC-04: Routing, Distance and Location Tracking | Meeting Notes: Dispatch Review - 18 Jun 2026 | Runbook: Load Lifecycle, Statuses and Cancellations | FLEET-8 | PAY-13 | PAYM-13 | FLEET-9 | FLEET-1
+INFO    2026-11-29T07:27:22.613Z 00717501-48e3-4325-8248-b62b5653486f [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:27:22.799Z 00717501-48e3-4325-8248-b62b5653486f [llm] groq:openai/gpt-oss-120b 429 - retrying in 2s (attempt 2/3)
+INFO    2026-11-29T07:27:24.299Z 00717501-48e3-4325-8248-b62b5653486f [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:27:24.956Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [llm] gemini-3.1-flash-lite timeout - retrying in 3s (attempt 2/2)
+INFO    2026-11-29T07:27:26.537Z 00717501-48e3-4325-8248-b62b5653486f [conflict] judge found no conflict (checked 10 decisions)
+INFO    2026-11-29T07:27:27.148Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [capture] new ticket PAYM-14: checking against decisions
+INFO    2026-11-29T07:27:27.957Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:27:28.989Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [conflict] semantic: embedded 0 new, top page:2261015=0.72 page:622618=0.70 page:2392087=0.70
+INFO    2026-11-29T07:27:28.990Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [conflict] shortlist: Runbook: Driver Payouts, Escrow and M-Pesa Float | Runbook: Settlement and Reconciliation | Meeting Notes: Dispatch Review - 18 Jun 2026 | PAY-8 | Eng Sync Notes - 12 Jan 2026 (KYC provider + release rules) | Runbook: Load Lifecycle, Statuses and Cancellations | INTG-11
+INFO    2026-11-29T07:27:29.030Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [llm] calling groq:openai/gpt-oss-120b
+WARN    2026-11-29T07:27:29.251Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [llm] groq:openai/gpt-oss-120b 429 - retrying in 11s (attempt 2/3)
+INFO    2026-11-29T07:27:31.135Z 78cae861-bb42-4ec2-b648-c5d9f3b08cbb [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:27:33.267Z 0fca9922-6da1-42b6-a951-ae0bdce027c2 [capture] new ticket INTG-13: checking against decisions
+INFO    2026-11-29T07:27:34.918Z 0fca9922-6da1-42b6-a951-ae0bdce027c2 [conflict] semantic: embedded 0 new, top page:2392087=0.72 page:2326529=0.71 page:753665=0.71
+INFO    2026-11-29T07:27:34.919Z 0fca9922-6da1-42b6-a951-ae0bdce027c2 [conflict] shortlist: Meeting Notes: Dispatch Review - 18 Jun 2026 | Marketplace Integrity Rules | Auth decisions | Ops Sync Notes - 14 Jan 2026 (load matching + late cancellations) | INTG-1 | INTG-7 | RFC-003: Login, Sessions and OTP Policy | INTG-11 | SCRUM-1
+INFO    2026-11-29T07:27:34.973Z 0fca9922-6da1-42b6-a951-ae0bdce027c2 [llm] calling gemini-3.1-flash-lite
+INFO    2026-11-29T07:27:39.751Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [llm] calling groq:openai/gpt-oss-120b
+INFO    2026-11-29T07:27:39.836Z 0fca9922-6da1-42b6-a951-ae0bdce027c2 [conflict] judge found no conflict (checked 9 decisions)
+INFO    2026-11-29T07:27:41.127Z 0ecaf739-81dc-4c9f-b894-0a73c7f9f0a3 [conflict] judge found no conflict (checked 7 decisions)

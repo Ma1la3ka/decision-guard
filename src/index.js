@@ -6,7 +6,7 @@ import { analyseText, DEFAULT_THRESHOLD } from './engine/detector';
 import { Corpus } from './engine/text';
 import { DecisionStore } from './engine/store';
 import { findConflicts } from './engine/retrieval';
-import { judgeConflicts } from './engine/llm/tasks';
+import { extractDecisions, judgeConflicts } from './engine/llm/tasks';
 import { setStore, configure } from './engine/llm/client';
 import { embedQuery, ensureVectors, rankBySimilarity } from './engine/embed';
 import { kvsStore } from './store/llmstore';
@@ -22,9 +22,20 @@ const queue = new Queue({ key: 'capture-queue' });
 const SEMANTIC_K = 6;
 const LEXICAL_K = 4;
 const FALLBACK_K = 12;
+const EXTRACT_BUDGET_MS = 40000;
+const JUDGE_BUDGET_MS = 65000;
+
 const clip = (s, n) => (String(s || '').length > n ? String(s).slice(0, n) : String(s || ''));
 const withTimeout = (p, ms, label) =>
   Promise.race([p, new Promise((_, rej) => setTimeout(() => rej(new Error(`${label} timed out after ${ms / 1000}s`)), ms))]);
+
+// Text not worth an AI call: very short, or a bare acknowledgement.
+const TRIVIAL = /^(ok|okay|thanks|thank you|thx|noted|done|lgtm|\+1|sounds good|agreed|yes|yep|no|ack|will do|got it)\b[\s.!,]*$/i;
+const stripName = (s) => String(s || '').replace(/^\s*\[[^\]]{1,40}\]\s*/, '').trim();
+const isTrivial = (t) => {
+  const s = stripName(t);
+  return s.length < 25 || TRIVIAL.test(s);
+};
 
 // "Checking" marker: lets the panel show progress while a job runs. Best effort only.
 const markChecking = async (issueId) => {
@@ -98,7 +109,7 @@ async function fetchIssue(issueId) {
   return { key: data.key || null, summary: (data.fields && data.fields.summary) || '' };
 }
 
-// A whole ticket: title + description, for the check on newly created tickets.
+// A whole ticket: title + description.
 async function fetchIssueFull(issueId) {
   const res = await api.asApp().requestJira(route`/rest/api/3/issue/${issueId}?fields=summary,description`);
   if (!res.ok) throw new Error(`Jira issue fetch ${res.status}`);
@@ -116,14 +127,74 @@ async function fetchPage(pageId) {
   return { text: flattenAdf(value), title: data.title || '' }; // body only: the title is kept separately
 }
 
+// ---- Capture: AI first, rules as the fallback --------------------------------------------------
+// kind: 'comment' | 'issue' | 'page'. Returns { ok, team }. ok=false means the AI could not run.
+async function aiExtract(kind, text) {
+  try {
+    const { decisions } = await withTimeout(
+      extractDecisions([{ id: 'u', kind, text, prev: '' }], { batchSize: 1 }),
+      EXTRACT_BUDGET_MS,
+      'AI extraction'
+    );
+    const team = (decisions.get('u') || []).find((d) => d.kind === 'team_decision') || null;
+    return { ok: true, team };
+  } catch (e) {
+    console.warn(`[capture] AI extraction unavailable (${String(e.message).slice(0, 80)}), using rules`);
+    return { ok: false, team: null };
+  }
+}
+
+// A stored decision whose source no longer reads as a decision is removed.
+// force = true when the AI itself judged the new text (so AI-found decisions can be dropped too).
+async function dropIfStale(src, force) {
+  const key = decisionKey(src);
+  const existing = await kvs.get(key);
+  if (!existing) return;
+  if (!force && existing.origin === 'ai') return; // the rules cannot judge AI-found decisions
+  await removeDecision(key);
+  console.log(`[remove] ${key} is no longer a decision after the edit, removed`);
+}
+
+async function captureText(src, text, kind, title) {
+  if (isTrivial(text)) {
+    console.log(`[capture] ${decisionKey(src)}: skipped (trivial text)`);
+    if (kind !== 'issue') await dropIfStale(src, false);
+    return;
+  }
+
+  const ai = await aiExtract(kind, kind === 'page' && title ? `${title}\n${text}` : text);
+  if (ai.ok) {
+    if (ai.team) {
+      const t = `${ai.team.summary}${ai.team.rationale ? ' ' + ai.team.rationale : ''}`.trim();
+      const out = await saveDecision(src, { text: t, score: ai.team.confidence, reasons: ['AI extracted'], origin: 'ai' });
+      console.log(`[store] ${out.saved ? (out.updated ? 'updated' : 'saved') : 'duplicate skipped'} ${out.key} via AI | ${t.slice(0, 80)}`);
+    } else {
+      console.log(`[capture] ${decisionKey(src)}: AI found no team decision`);
+      if (kind !== 'issue') await dropIfStale(src, true);
+    }
+    return;
+  }
+
+  // Fallback: the keyword rules. Ticket descriptions are never saved by rules (they mostly request work).
+  if (kind === 'issue') return;
+  const r = analyseText(text);
+  if (r.score >= DEFAULT_THRESHOLD) {
+    const out = await saveDecision(src, { text: String(r.best), score: r.score, reasons: r.reasons, origin: 'rules' });
+    console.log(`[store] ${out.saved ? (out.updated ? 'updated' : 'saved') : 'duplicate skipped'} ${out.key} via rules score=${r.score}`);
+  } else {
+    console.log(`[capture] ${decisionKey(src)}: rules found no decision score=${r.score}`);
+    await dropIfStale(src, false);
+  }
+}
+
 // ---- Shortlist: meaning (embeddings) + keywords, with a keyword-only fallback -----------------
-async function shortlist(decs, workText, commentId) {
+async function shortlist(decs, workText, workId) {
   const corpus = new Corpus();
   decs.forEach((d) => corpus.addDoc(d.text));
   corpus.addDoc(workText);
   const ds = new DecisionStore(corpus);
   decs.forEach((d) => ds.add({ id: d.key, location: d.key, order: Date.parse(d.createdAt) || 0, text: d.text, context: '' }));
-  const ranked = findConflicts(ds, { text: workText, order: Date.now(), location: `work:${commentId}`, kind: 'comment' });
+  const ranked = findConflicts(ds, { text: workText, order: Date.now(), location: `work:${workId}`, kind: 'comment' });
   const rankedIds = ranked.map((x) => x.decision.id);
   const allIds = decs.map((d) => d.key);
 
@@ -146,10 +217,10 @@ async function shortlist(decs, workText, commentId) {
 
 // ---- Conflict check: shortlist earlier decisions -> LLM judge (rules as last resort) ------------
 // commentId is a comment id, or "issue:<id>" when the work is a newly created ticket.
-async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
+// ownKey is the work item's own decision key, so it is never checked against itself.
+async function checkConflicts({ issueId, issueKey, summary, commentId, text, ownKey }) {
   if (text.length < 20) return;
-  const own = `dec:comment:${commentId}`;
-  const decs = (await listDecisions(99)).filter((d) => d.key !== own && d.status !== 'dismissed');
+  const decs = (await listDecisions(99)).filter((d) => d.key !== ownKey && d.status !== 'dismissed');
   if (!decs.length) {
     console.log('[conflict] no earlier decisions to check against');
     return;
@@ -168,10 +239,10 @@ async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
   );
   const workText = `${summary ? `Issue: ${summary}\n` : ''}${text}`;
 
-  const make = (id, f, origin) => {
+  const make = (id, f, origin, tier) => {
     const d = byKey.get(id);
     return {
-      issueId, issueKey, commentId, origin,
+      issueId, issueKey, commentId, origin, tier,
       decisionKey: id,
       decisionText: d.text,
       decisionIssueKey: (d.source && d.source.issueKey) || null,
@@ -185,24 +256,25 @@ async function checkConflicts({ issueId, issueKey, summary, commentId, text }) {
   try {
     const { findings } = await withTimeout(
       judgeConflicts([{ id: 'w', text: workText, candidates: topIds }], forJudge, { batchSize: 1 }),
-      90000,
+      JUDGE_BUDGET_MS,
       'AI judge'
     );
     const list = findings.get('w') || [];
     for (const f of list) {
-      const out = await saveAlert(make(f.decision_id, f, 'ai'));
-      console.log(`[conflict] ${out.saved ? 'ALERT' : 'already alerted'} ${out.key} conf=${f.confidence} | ${String(f.reason).slice(0, 100)}`);
+      const tier = f.strength === 'related' ? 'related' : 'conflict';
+      const out = await saveAlert(make(f.decision_id, f, 'ai', tier));
+      console.log(`[conflict] ${out.saved ? tier.toUpperCase() : 'already alerted'} ${out.key} conf=${f.confidence} | ${String(f.reason).slice(0, 100)}`);
     }
     if (!list.length) console.log(`[conflict] judge found no conflict (checked ${topIds.length} decisions)`);
   } catch (e) {
-    // Both providers down or out of quota: fall back to the rules matcher (alert tier only).
+    // Both providers down or out of quota: keyword rules can only suggest a related decision, never a red alert.
     console.warn(`[conflict] AI judge unavailable (${String(e.message).slice(0, 80)}), using rules`);
     const best = ranked[0];
     if (best && best.tier === 'alert') {
       const out = await saveAlert(
-        make(best.decision.id, { confidence: 0.5, reason: 'Possible conflict found by keyword rules (AI judge unavailable).' }, 'rules')
+        make(best.decision.id, { confidence: 0.5, reason: 'Possibly related decision found by keyword rules (AI judge unavailable).' }, 'rules', 'related')
       );
-      console.log(`[conflict] rules ${out.saved ? 'ALERT' : 'already alerted'} ${out.key}`);
+      console.log(`[conflict] rules RELATED ${out.saved ? 'saved' : 'already there'} ${out.key}`);
     }
   }
 }
@@ -219,18 +291,7 @@ async function handleRemove(job) {
   }
 }
 
-// A re-read text that is no longer a decision: drop the old record. AI-found page decisions are kept
-// (the rules cannot judge them). A comment's text only changes through an edit, so it is dropped.
-async function dropIfStale(src) {
-  const key = decisionKey(src);
-  const existing = await kvs.get(key);
-  if (!existing) return;
-  if (src.type === 'page' && existing.origin === 'ai') return;
-  await removeDecision(key);
-  console.log(`[remove] ${key} is no longer a decision after the edit, removed`);
-}
-
-// ---- Consumer: fetch text, capture decisions, check conflicts ---------------------------------
+// ---- Consumer: fetch text, capture decisions (AI first), check conflicts ----------------------
 export async function onCapture(event) {
   const job = event.body || {};
   if (job.type === 'remove') {
@@ -243,12 +304,16 @@ export async function onCapture(event) {
     return;
   }
 
-  // A newly created ticket: check it against the decisions on file (its own text is not captured here).
+  // A newly created ticket: capture a decision from its description, then check it against the register.
   if (job.type === 'issue') {
     try {
       const it = await fetchIssueFull(job.issueId);
-      console.log(`[capture] new ticket ${it.key}: checking against decisions`);
-      await checkConflicts({ issueId: job.issueId, issueKey: it.key, summary: '', commentId: `issue:${job.issueId}`, text: it.text });
+      console.log(`[capture] new ticket ${it.key}: capturing and checking`);
+      await captureText({ type: 'issue', issueId: job.issueId, issueKey: it.key }, it.text, 'issue');
+      await checkConflicts({
+        issueId: job.issueId, issueKey: it.key, summary: '', commentId: `issue:${job.issueId}`, text: it.text,
+        ownKey: `dec:issue:${job.issueId}`,
+      });
     } catch (e) {
       console.error(`[capture] failed for ${JSON.stringify(job)}: ${e.message}`);
       throw e;
@@ -261,23 +326,18 @@ export async function onCapture(event) {
   const isComment = job.type === 'comment';
   try {
     const doc = isComment ? await fetchComment(job.issueId, job.commentId) : await fetchPage(job.pageId);
-    const r = analyseText(doc.text);
     const issue = isComment ? await fetchIssue(job.issueId) : null;
     const src = isComment
       ? { type: 'comment', issueId: job.issueId, commentId: job.commentId, issueKey: issue.key }
       : { type: 'page', pageId: job.pageId, title: doc.title };
 
-    if (r.score >= DEFAULT_THRESHOLD) {
-      const out = await saveDecision(src, { text: String(r.best), score: r.score, reasons: r.reasons, origin: 'rules' });
-      const what = out.saved ? (out.updated ? 'updated' : 'saved') : 'duplicate skipped';
-      console.log(`[store] ${what} ${out.key} score=${r.score} | ${String(r.best).slice(0, 80)}`);
-    } else {
-      console.log(`[capture] ${job.type} ${job.commentId || job.pageId}: no decision score=${r.score}`);
-      await dropIfStale(src);
-    }
+    await captureText(src, doc.text, isComment ? 'comment' : 'page', doc.title);
 
     if (isComment) {
-      await checkConflicts({ issueId: job.issueId, issueKey: issue.key, summary: issue.summary, commentId: job.commentId, text: doc.text });
+      await checkConflicts({
+        issueId: job.issueId, issueKey: issue.key, summary: issue.summary, commentId: job.commentId, text: doc.text,
+        ownKey: `dec:comment:${job.commentId}`,
+      });
     }
   } catch (e) {
     console.error(`[capture] failed for ${JSON.stringify(job)}: ${e.message}`);
