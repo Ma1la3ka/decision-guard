@@ -17,7 +17,6 @@ const App = () => {
   const [ai, setAi] = useState(null);
   const [filter, setFilter] = useState('all');
   const [note, setNote] = useState('');
-  const [confirmClear, setConfirmClear] = useState(false);
   const [error, setError] = useState(null);
 
   const load = () =>
@@ -51,21 +50,6 @@ const App = () => {
     }
   };
 
-  const clearAll = async () => {
-    if (!confirmClear) {
-      setConfirmClear(true);
-      return;
-    }
-    try {
-      const r = await invoke('clearAll');
-      setNote(`Deleted ${r.removed} decisions and their alerts.`);
-      setConfirmClear(false);
-      await load();
-    } catch (e) {
-      setError(msg(e));
-    }
-  };
-
   if (error) return <Text>Could not load: {error}</Text>;
   if (!items) return <Text>Loading...</Text>;
 
@@ -85,10 +69,6 @@ const App = () => {
       <Inline space="space.100">
         <Button onClick={() => sample('loadSample')}>Load sample workspace</Button>
         {hasSample && <Button onClick={() => sample('clearSample')}>Remove sample decisions</Button>}
-        <Button appearance={confirmClear ? 'danger' : 'default'} onClick={clearAll}>
-          {confirmClear ? 'Click again to delete everything' : 'Clear all decisions (test reset)'}
-        </Button>
-        {confirmClear && <Button onClick={() => setConfirmClear(false)}>Cancel</Button>}
       </Inline>
       {note ? <Text>{note}</Text> : null}
       {hasSample && (

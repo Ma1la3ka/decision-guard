@@ -36,7 +36,8 @@ export async function getBackfillStatus() {
 
 async function patchStatus(fn) {
   const cur = (await kvs.get(STATUS_KEY)) || {};
-  const next = { ...cur, ...fn(cur), updatedAt: new Date().toISOString() };
+  // A successful update clears an old error (a retry may have recovered); the catch block sets a new one.
+  const next = { ...cur, error: null, ...fn(cur), updatedAt: new Date().toISOString() };
   await kvs.set(STATUS_KEY, next);
   return next;
 }
@@ -193,7 +194,8 @@ export async function onBackfill(event) {
     else await issuesJob(job.token);
   } catch (e) {
     console.error(`[backfill] failed ${JSON.stringify(job)}: ${e.message}`);
-    await patchStatus(() => ({ state: 'error', error: String(e.message).slice(0, 200) }));
+    const notReady = /Confluence pages 403/.test(e.message);
+    await patchStatus(() => ({ state: 'error', error: notReady ? 'Confluence is not ready yet on this new site; retrying automatically.' : String(e.message).slice(0, 200) }));
     throw e; // Forge retries; saved decisions are not duplicated and AI answers are cached
   }
 }

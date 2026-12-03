@@ -1,6 +1,6 @@
 import Resolver from '@forge/resolver';
 import { kvs } from '@forge/kvs';
-import { listDecisions, listAllDecisions, setStatus, removeDecision } from '../store/decisions';
+import { listDecisions, listAllDecisions, setStatus } from '../store/decisions';
 import { listAlerts, setAlertStatus } from '../store/alerts';
 import { startBackfill, getBackfillStatus } from '../backfill';
 import { canView, visibleMap } from '../store/access';
@@ -97,13 +97,6 @@ resolver.define('getAiStatus', async () => {
 
 resolver.define('loadSample', async () => loadSample());
 resolver.define('clearSample', async () => clearSample());
-
-// TEST RESET ONLY: deletes every decision with its vector and alerts. Remove before submission.
-resolver.define('clearAll', async () => {
-  const all = await listAllDecisions();
-  for (const d of all) await removeDecision(d.key);
-  return { removed: all.length };
-});
 
 resolver.define('startBackfill', async () => startBackfill());
 

@@ -15,11 +15,6 @@ modules:
       render: native
       title: Decision register
       route: decision-register
-  webtrigger:
-    - key: export-results
-      function: export-fn
-      response:
-        type: dynamic
   trigger:
     - key: install-trigger
       function: on-install
@@ -74,8 +69,6 @@ modules:
     - key: backfill-fn
       handler: backfill.onBackfill
       timeoutSeconds: 120
-    - key: export-fn
-      handler: export.onExport
 resources:
   - key: main
     path: src/frontend/index.jsx

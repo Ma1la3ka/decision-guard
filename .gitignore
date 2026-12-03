@@ -52,3 +52,5 @@ Thumbs.db
 /.forge/
 .cache/
 .env
+logs*.txt
+audit*.txt
